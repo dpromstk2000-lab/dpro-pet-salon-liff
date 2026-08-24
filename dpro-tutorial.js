@@ -1,4 +1,4 @@
-/* DPRO TUTORIAL STANDARD V1.0 / generic in-app runtime
+/* DPRO TUTORIAL STANDARD V1.1 / generic in-app runtime / DRAG-CARD-V1.1-20260824
  * PHASE 4: PET SALON first 10 minutes.
  * Safety: no fetch, no form submit, no business-action auto click.
  */
@@ -20,7 +20,7 @@
   const tutorialId = String(content.tutorial.id || "first10");
   const progressKey = `dpro_tutorial_progress:${content.productId || "SYSTEM"}:${facility}:owner`;
   const sessionPrefix = `dpro_tutorial_session:${content.productId || "SYSTEM"}:${facility}`;
-  const state = { active:false, index:0, target:null, focusTarget:null, lastFocus:null, repositionRaf:0, missing:[], anchors:new Map() };
+  const state = { active:false, index:0, target:null, focusTarget:null, lastFocus:null, repositionRaf:0, missing:[], anchors:new Map(), drag:null, manuallyPlaced:false };
 
   const safeParse = value => { try { return JSON.parse(value || "null"); } catch { return null; } };
   const readProgress = () => safeParse(localStorage.getItem(progressKey)) || { state:"NOT_STARTED", guide_version:guideVersion, step_index:0 };
@@ -96,6 +96,7 @@
       <section class="dpro-tutorial-card" id="dproTutorialCard" role="dialog" aria-modal="true" aria-labelledby="dproTutorialTitle">
         <div class="dpro-tutorial-card-top">
           <div><div class="dpro-tutorial-kicker" id="dproTutorialKicker"></div><h2 id="dproTutorialTitle"></h2></div>
+          <span class="dpro-tutorial-drag-handle" id="dproTutorialDragHandle" aria-label="説明カードを移動" title="ドラッグして移動">↕ 移動</span>
           <button class="dpro-tutorial-close" id="dproTutorialClose" type="button" aria-label="ガイドを閉じる">×</button>
         </div>
         <p id="dproTutorialBody"></p>
@@ -108,6 +109,7 @@
 
     launcher.addEventListener("click", openWelcome);
     document.getElementById("dproTutorialClose").addEventListener("click", closeTour);
+    installCardDrag();
     window.addEventListener("resize", queuePosition, {passive:true});
     window.addEventListener("scroll", queuePosition, {passive:true});
     document.addEventListener("keydown", onKeyDown, true);
@@ -149,6 +151,7 @@
   function startTour(index=0) {
     document.getElementById("dproTutorialWelcome").hidden=true;
     state.lastFocus=document.activeElement;
+    resetCardDrag();
     state.active=true;
     state.index=Math.max(0,Math.min(Number(index)||0,content.tutorial.steps.length-1));
     document.getElementById("dproTutorialLayer").hidden=false;
@@ -158,6 +161,7 @@
   }
   function closeTour() {
     if (!state.active) return;
+    stopCardDrag();
     cleanupTarget();
     state.active=false;
     document.getElementById("dproTutorialLayer").hidden=true;
@@ -247,6 +251,74 @@
   function button(label,variant,fn){const b=document.createElement("button");b.type="button";b.className=`dpro-tutorial-btn ${variant||""}`.trim();b.textContent=label;b.addEventListener("click",fn);return b;}
   function goTo(next){state.index=Math.max(0,Math.min(next,content.tutorial.steps.length-1));writeProgress({state:"IN_PROGRESS",step_index:state.index});writeSession(state.index);renderStep();}
 
+  function viewportBox(){
+    const vv=window.visualViewport;
+    return {left:vv?.offsetLeft||0,top:vv?.offsetTop||0,width:vv?.width||innerWidth,height:vv?.height||innerHeight};
+  }
+  function clampDraggedCard(card,left=null,top=null){
+    if(!card)return null;
+    const margin=innerWidth<=760?8:10;
+    const vp=viewportBox();
+    const r=card.getBoundingClientRect();
+    const rawLeft=left==null?r.left:left,rawTop=top==null?r.top:top;
+    const maxLeft=vp.left+Math.max(margin,vp.width-r.width-margin);
+    const maxTop=vp.top+Math.max(margin,vp.height-r.height-margin);
+    const nextLeft=Math.min(Math.max(rawLeft,vp.left+margin),maxLeft);
+    const nextTop=Math.min(Math.max(rawTop,vp.top+margin),maxTop);
+    card.style.setProperty("left",`${Math.round(nextLeft)}px`,"important");
+    card.style.setProperty("top",`${Math.round(nextTop)}px`,"important");
+    card.style.setProperty("right","auto","important");
+    card.style.setProperty("bottom","auto","important");
+    card.style.setProperty("transform","none","important");
+    return {left:nextLeft,top:nextTop};
+  }
+  function stopCardDrag(pointerId=null){
+    if(!state.drag)return;
+    if(pointerId!=null&&state.drag.pointerId!==pointerId)return;
+    const {handle,pointerId:activePointerId}=state.drag;
+    state.drag=null;
+    document.getElementById("dproTutorialCard")?.classList.remove("is-dragging");
+    try{if(handle?.hasPointerCapture?.(activePointerId))handle.releasePointerCapture(activePointerId);}catch{}
+  }
+  function resetCardDrag(){
+    stopCardDrag();
+    state.manuallyPlaced=false;
+    const card=document.getElementById("dproTutorialCard");
+    if(!card)return;
+    card.classList.remove("is-dragged","is-dragging");
+    for(const prop of ["left","top","right","bottom","transform","width"])card.style.removeProperty(prop);
+  }
+  function installCardDrag(){
+    const card=document.getElementById("dproTutorialCard"),handle=document.getElementById("dproTutorialDragHandle");
+    if(!card||!handle||handle.dataset.dproDragReady==="1")return;
+    handle.dataset.dproDragReady="1";
+    handle.addEventListener("pointerdown",event=>{
+      if(!event.isPrimary||(event.pointerType==="mouse"&&event.button!==0))return;
+      const r=card.getBoundingClientRect();
+      state.manuallyPlaced=true;
+      card.classList.add("is-dragged","is-dragging");
+      card.style.setProperty("width",`${Math.min(r.width,viewportBox().width-16)}px`,"important");
+      const start=clampDraggedCard(card,r.left,r.top);
+      state.drag={pointerId:event.pointerId,handle,offsetX:event.clientX-start.left,offsetY:event.clientY-start.top};
+      try{handle.setPointerCapture(event.pointerId);}catch{}
+      event.preventDefault();event.stopPropagation();
+    });
+    handle.addEventListener("pointermove",event=>{
+      if(!state.drag||state.drag.pointerId!==event.pointerId)return;
+      clampDraggedCard(card,event.clientX-state.drag.offsetX,event.clientY-state.drag.offsetY);
+      event.preventDefault();event.stopPropagation();
+    });
+    const finish=event=>{
+      if(!state.drag||state.drag.pointerId!==event.pointerId)return;
+      clampDraggedCard(card);stopCardDrag(event.pointerId);
+      event.preventDefault();event.stopPropagation();
+    };
+    handle.addEventListener("pointerup",finish);
+    handle.addEventListener("pointercancel",finish);
+    handle.addEventListener("lostpointercapture",event=>stopCardDrag(event.pointerId));
+    window.visualViewport?.addEventListener("resize",queuePosition,{passive:true});
+  }
+
   function queuePosition(){if(!state.active)return;cancelAnimationFrame(state.repositionRaf);state.repositionRaf=requestAnimationFrame(positionUi);}
   function clamp(v,min,max){ return Math.max(min,Math.min(max,v)); }
   function intersectionArea(a,b,pad=0){
@@ -260,6 +332,7 @@
     const target=state.focusTarget || state.target;
     if (!target || !target.isConnected) {
       focus.className="dpro-tutorial-focus is-fallback";
+      if(state.manuallyPlaced){clampDraggedCard(card);return;}
       card.dataset.placement="center";
       card.style.left="50%";card.style.top="50%";card.style.right="auto";card.style.bottom="auto";card.style.transform="translate(-50%,-50%)";
       return;
@@ -270,6 +343,7 @@
     focus.style.left=`${Math.max(4,r.left-pad)}px`;focus.style.top=`${Math.max(4,r.top-pad)}px`;
     focus.style.width=`${Math.max(18,Math.min(innerWidth-8,r.width+pad*2))}px`;focus.style.height=`${Math.max(18,Math.min(innerHeight-8,r.height+pad*2))}px`;
 
+    if(state.manuallyPlaced){clampDraggedCard(card);return;}
     const vp=10,gap=18;
     const cw=Math.min(card.offsetWidth||380,innerWidth-vp*2);
     const ch=Math.min(card.offsetHeight||300,innerHeight-vp*2);
@@ -349,7 +423,7 @@
   async function boot(){
     bindTargets();buildUi();
     await waitForAuthUi();bindTargets();
-    window.DPRO_TUTORIAL={version:"DPRO-TUTORIAL-STANDARD-V1.0-R2-NO-OVERLAP",product:content.productId,guideVersion,progressKey,start:()=>startTour(0),resume:()=>startTour(Number(readProgress().step_index)||0),open:openWelcome,bindTargets};
+    window.DPRO_TUTORIAL={version:"DPRO-TUTORIAL-STANDARD-V1.1-R2-NO-OVERLAP-DRAG-CARD-V1.1-20260824",product:content.productId,guideVersion,progressKey,start:()=>startTour(0),resume:()=>startTour(Number(readProgress().step_index)||0),open:openWelcome,bindTargets};
     maybeShowWelcome();
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();

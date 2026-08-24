@@ -1,4 +1,4 @@
-/* DPRO TUTORIAL STANDARD V1.0 / In-App Runtime */
+/* DPRO TUTORIAL STANDARD V1.1 / In-App Runtime / DRAG-CARD-V1.1-20260824 */
 :root{
   --dpro-guide-bg:#fff;
   --dpro-guide-ink:#2f2722;
@@ -98,10 +98,13 @@
   transition:left .12s ease,top .12s ease,bottom .12s ease;
   overscroll-behavior:contain;
 }
-.dpro-tutorial-card-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.dpro-tutorial-card-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:flex-start}
 .dpro-tutorial-kicker{font-size:11px;font-weight:1000;color:var(--dpro-guide-brand);letter-spacing:.05em}
 .dpro-tutorial-card h2{font-size:19px;line-height:1.4;margin:5px 0 0}
 .dpro-tutorial-card p{font-size:13px;line-height:1.75;color:var(--dpro-guide-muted);margin:10px 0 0}
+.dpro-tutorial-card.is-dragging{user-select:none}
+.dpro-tutorial-drag-handle{display:inline-flex;align-items:center;justify-content:center;min-width:70px;min-height:34px;padding:6px 9px;border:1px dashed #c18a66;border-radius:999px;background:var(--dpro-guide-soft);color:var(--dpro-guide-brand);font-size:11px;font-weight:1000;line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.dpro-tutorial-card.is-dragging .dpro-tutorial-drag-handle{cursor:grabbing;background:#f9e8dc}
 .dpro-tutorial-close{
   flex:0 0 auto;width:36px;height:36px;border:0;border-radius:999px;
   background:#f2ece7;color:#5e4b40;font-size:20px;font-weight:900;cursor:pointer;
@@ -146,6 +149,10 @@
   .dpro-tutorial-focus{transition:none}
 }
 @media(max-width:420px){
+  .dpro-tutorial-card-top{grid-template-columns:minmax(0,1fr) auto}
+  .dpro-tutorial-drag-handle{grid-column:1/-1;grid-row:1;justify-self:end}
+  .dpro-tutorial-card-top>div:first-child{grid-column:1;grid-row:2}
+  .dpro-tutorial-close{grid-column:2;grid-row:2}
   .dpro-tutorial-actions{display:grid;grid-template-columns:1fr 1fr}
   .dpro-tutorial-actions .dpro-tutorial-btn:first-child:last-child{grid-column:1/-1}
   .dpro-tutorial-btn{width:100%}
