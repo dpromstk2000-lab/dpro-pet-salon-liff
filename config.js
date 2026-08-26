@@ -1,9 +1,13 @@
-// STEP PETSALON-BRUSHUP-7 + DPRO-AUTH-5-R5 + DPRO-TUTORIAL-PHASE4-R2-NO-OVERLAP + DPRO-GUIDE-CENTER-PHASE5-V1
+// STEP PETSALON-BRUSHUP-7 + DPRO-AUTH-5-R5 + DPRO-TUTORIAL-PHASE4-R2-NO-OVERLAP + DPRO-GUIDE-CENTER-PHASE5-V1 + PRODUCT-READY-R2
 window.DPRO_PETSALON_CONFIG = Object.freeze({
   SHOP_CODE: "pet_salon_demo",
   LEGACY_WORKER_BASE_URL: "https://dpro-pet-salon-api.dpromstk2000.workers.dev",
   EXTENSION_WORKER_BASE_URL: "https://dpro-pet-salon-next-api.dpromstk2000.workers.dev",
   DEMO_ADMIN_CODE: "1234",
+  LIFF_ID: "",
+  FRONTEND_VERSION: "PETSALON-PR-R2-FRONT-20260826",
+  LEGACY_WORKER_VERSION_EXPECTED: "PETSALON-PR-R2-LEGACY-20260826",
+  EXTENSION_WORKER_VERSION_EXPECTED: "PETSALON-PR-R2-EXTENSION-20260826",
   PUBLIC_CHECKIN_PAGE: "checkin.html",
   RECEPTION_PAGE: "reception.html",
   CHECKIN_QR_IMAGE: "checkin-qr.png",
@@ -46,7 +50,7 @@ window.DPRO_PETSALON_CONFIG = Object.freeze({
   }
 
   if (!document.querySelector('script[src*="dpro-auth-guard.js"]')) {
-    document.write('<script src="./dpro-auth-guard.js?v=DPRO-AUTH-5-R5-20260809"><\/script>');
+    document.write('<script src="./dpro-auth-guard.js?v=DPRO-AUTH-5-R5-20260809"><\\/script>');
   }
 })();
 

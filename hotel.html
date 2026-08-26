@@ -4,6 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="./config.js"></script>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <title>DPROペットサロン｜ペットホテル申込</title>
   <style>
@@ -335,6 +336,7 @@
       }
     }
   </style>
+  <meta name="dpro-frontend-version" content="PETSALON-PR-R2-FRONT-20260826" />
 </head>
 <body>
   <div class="wrap">
@@ -531,12 +533,13 @@
     const CONFIG = {
       WORKER_BASE_URL: "https://dpro-pet-salon-api.dpromstk2000.workers.dev",
       SHOP_CODE: "pet_salon_demo",
-      LIFF_ID: ""
+      LIFF_ID: window.DPRO_PETSALON_CONFIG?.LIFF_ID || ""
     };
 
     const state = {
       profile: {
-        line_user_id: "",
+        
+        line_id_token: "",
         line_display_name: ""
       },
       settings: null,
@@ -560,6 +563,61 @@
     };
 
     const $ = id => document.getElementById(id);
+
+
+    // PRODUCT READY R2 / STEP PETSALON-PHONE-4:
+    // Customer-facing phone handling is aligned with index/member.
+    function normalizePhoneText(value){
+      return String(value || "")
+        .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/[－ー―‐‑‒–—]/g, "-")
+        .replace(/[（]/g, "(")
+        .replace(/[）]/g, ")")
+        .replace(/[\u00A0\u3000]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function normalizePhoneDigits(value){
+      let text = normalizePhoneText(value);
+      let hasPlus81 = /^\+\s*81/.test(text);
+      let digits = text.replace(/\D/g, "");
+      if(hasPlus81 && digits.startsWith("81")){
+        digits = `0${digits.slice(2)}`;
+      }else if(digits.startsWith("0081") && digits.length >= 12){
+        digits = `0${digits.slice(4)}`;
+      }else if(digits.startsWith("81") && digits.length >= 11 && !digits.startsWith("810")){
+        digits = `0${digits.slice(2)}`;
+      }
+      return digits;
+    }
+
+    function phoneForApi(value){
+      const digits = normalizePhoneDigits(value);
+      return digits || normalizePhoneText(value);
+    }
+
+    function phoneForUrl(value){
+      return phoneForApi(value);
+    }
+
+    function normalizeCustomerQueryParams(params){
+      const next = { ...(params || {}) };
+      if(next.phone !== undefined && next.phone !== null){
+        next.phone = phoneForApi(next.phone);
+      }
+      return next;
+    }
+
+    function setupPhoneNormalization(ids){
+      (ids || []).forEach(id => {
+        const el = $(id);
+        if(!el) return;
+        el.addEventListener("blur", () => {
+          el.value = normalizePhoneText(el.value);
+        });
+      });
+    }
 
     // STEP PETSALON-20B:
     // owner.html と hotel.html で「現在のホテル申込」の判定を揃える。
@@ -660,10 +718,13 @@
           return;
         }
 
-        const profile = await liff.getProfile();
-        state.profile.line_user_id = profile.userId || "";
+        const idToken = typeof liff.getIDToken === "function" ? liff.getIDToken() : "";
+        if(!idToken) throw new Error("LINE ID Tokenを取得できませんでした。");
+        state.profile.line_id_token = idToken;
+        state.profile.line_user_id = "";
+        const profile = await liff.getProfile().catch(() => ({}));
         state.profile.line_display_name = profile.displayName || "";
-        $("lineState").textContent = `LINE連携：${state.profile.line_display_name || "取得OK"}`;
+        $("lineState").textContent = `LINE連携：${state.profile.line_display_name || "本人確認OK"}`;
       }catch(e){
         console.warn(e);
         $("lineState").textContent = "LINE未連携";
@@ -707,8 +768,8 @@
     async function tryAutoLoadExistingCustomer(){
       showRegisteredBox("", false);
 
-      if(state.profile.line_user_id){
-        const found = await loadCustomer({ line_user_id: state.profile.line_user_id }, "LINE登録情報");
+      if(state.profile.line_id_token){
+        const found = await loadCustomer({}, "LINE登録情報");
         if(found) return;
       }
 
@@ -788,9 +849,8 @@
       $("phoneSearch").value = customer.phone || "";
       $("email").value = customer.email || "";
 
-      if(!state.profile.line_user_id && customer.line_user_id){
-        state.profile.line_user_id = customer.line_user_id || "";
-      }
+      // Production identity stays tied to the current verified LINE ID Token.
+      state.profile.line_user_id = "";
       if(!state.profile.line_display_name && customer.line_display_name){
         state.profile.line_display_name = customer.line_display_name || "";
       }
@@ -832,7 +892,7 @@
       state.ignoreLineProfileForSubmit = false;
 
       if(cache.profile){
-        state.profile.line_user_id = state.profile.line_user_id || cache.profile.line_user_id || "";
+        state.profile.line_user_id = "";
         state.profile.line_display_name = state.profile.line_display_name || cache.profile.line_display_name || "";
       }
 
@@ -1420,7 +1480,8 @@
       if($("checkoutDateSelect")) $("checkoutDate").value = $("checkoutDateSelect").value || $("checkoutDate").value;
       return {
         shop_code: CONFIG.SHOP_CODE,
-        line_user_id: state.ignoreLineProfileForSubmit ? "" : state.profile.line_user_id,
+        line_id_token: state.ignoreLineProfileForSubmit ? "" : state.profile.line_id_token,
+          
         line_display_name: state.ignoreLineProfileForSubmit ? "" : state.profile.line_display_name,
         owner_name: $("ownerName").value.trim(),
         owner_kana: $("ownerKana").value.trim(),
@@ -1514,7 +1575,7 @@
             owner_kana: payload.owner_kana,
             phone: payload.phone,
             email: payload.email,
-            line_user_id: payload.line_user_id,
+            
             line_display_name: payload.line_display_name
           },
           pets: payload.pets,
@@ -1681,20 +1742,37 @@
     async function apiGet(path){
       const url = new URL(CONFIG.WORKER_BASE_URL + path);
       url.searchParams.set("shop_code", CONFIG.SHOP_CODE);
-      const res = await fetch(url.toString());
+      // Product Ready R2: bearer identity never travels in a URL.
+      url.searchParams.delete("line_id_token");
+      url.searchParams.delete("line_user_id");
+      const headers = {};
+      if(state.profile.line_id_token) headers["X-Line-ID-Token"] = state.profile.line_id_token;
+      const res = await fetch(url.toString(), { headers, cache:"no-store" });
       const json = await res.json().catch(() => null);
-      if(!res.ok || !json || json.ok === false) throw new Error(formatApiError(json, res.status));
+      if(!res.ok || !json || json.ok === false){
+        const detail = typeof json?.detail === "string" ? json.detail : (json?.detail?.message || json?.detail?.hint || "");
+        throw new Error(detail || json?.error || json?.message || `APIエラー ${res.status}`);
+      }
       return json;
     }
 
     async function apiPost(path, body){
+      const payload = { shop_code: CONFIG.SHOP_CODE, ...(body || {}) };
+      delete payload.line_id_token;
+      delete payload.line_user_id;
+      const headers = { "Content-Type":"application/json" };
+      if(state.profile.line_id_token) headers["X-Line-ID-Token"] = state.profile.line_id_token;
       const res = await fetch(CONFIG.WORKER_BASE_URL + path, {
         method:"POST",
-        headers:{ "Content-Type":"application/json" },
-        body: JSON.stringify(body)
+        headers,
+        body: JSON.stringify(payload),
+        cache:"no-store"
       });
       const json = await res.json().catch(() => null);
-      if(!res.ok || !json || json.ok === false) throw new Error(formatApiError(json, res.status));
+      if(!res.ok || !json || json.ok === false){
+        const detail = typeof json?.detail === "string" ? json.detail : (json?.detail?.message || json?.detail?.hint || "");
+        throw new Error(detail || json?.error || json?.message || `APIエラー ${res.status}`);
+      }
       return json;
     }
 

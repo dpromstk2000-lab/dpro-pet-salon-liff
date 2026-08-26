@@ -5,6 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>DPROペットサロン｜写真つきペット会員証</title>
+  <script src="./config.js"></script>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
     :root{
@@ -602,6 +603,7 @@
     }
     .hidden{display:none!important}
   </style>
+  <meta name="dpro-frontend-version" content="PETSALON-PR-R2-FRONT-20260826" />
 </head>
 <body>
   <div class="wrap">
@@ -847,7 +849,7 @@
 
       // LINE DevelopersでLIFF IDを作成したらここに入れてください。
       // 未設定でも通常ブラウザでデモできます。
-      LIFF_ID: "",
+      LIFF_ID: window.DPRO_PETSALON_CONFIG?.LIFF_ID || "",
 
       // STEP PETSALON-PHOTO-1C:
       // 画像は画面側で小さくしてからWorkerへ送ります。Worker側の上限は512KBです。
@@ -856,7 +858,8 @@
 
     const state = {
       profile: {
-        line_user_id: "",
+        
+        line_id_token: "",
         line_display_name: ""
       },
       customer: null,
@@ -893,6 +896,8 @@
       let digits = text.replace(/\D/g, "");
       if(hasPlus81 && digits.startsWith("81")){
         digits = `0${digits.slice(2)}`;
+      }else if(digits.startsWith("0081") && digits.length >= 12){
+        digits = `0${digits.slice(4)}`;
       }else if(digits.startsWith("81") && digits.length >= 11 && !digits.startsWith("810")){
         digits = `0${digits.slice(2)}`;
       }
@@ -960,10 +965,13 @@
           return;
         }
 
-        const profile = await liff.getProfile();
-        state.profile.line_user_id = profile.userId || "";
+        const idToken = typeof liff.getIDToken === "function" ? liff.getIDToken() : "";
+        if(!idToken) throw new Error("LINE ID Tokenを取得できませんでした。");
+        state.profile.line_id_token = idToken;
+        state.profile.line_user_id = "";
+        const profile = await liff.getProfile().catch(() => ({}));
         state.profile.line_display_name = profile.displayName || "";
-        $("lineState").textContent = `LINE連携：${state.profile.line_display_name || "取得OK"}`;
+        $("lineState").textContent = `LINE連携：${state.profile.line_display_name || "本人確認OK"}`;
       }catch(e){
         console.warn(e);
         $("lineState").textContent = "LINE未連携";
@@ -982,8 +990,8 @@
           $("phoneSearch").value = normalizePhoneText(urlPhone);
         }
 
-        if(state.profile.line_user_id){
-          await loadCustomer({ line_user_id: state.profile.line_user_id });
+        if(state.profile.line_id_token){
+          await loadCustomer({});
         }else if(urlPhone){
           $("customerState").textContent = "電話番号で自動確認中";
           await loadCustomer({ phone: phoneForApi(urlPhone), allow_phone: "1" });
@@ -1314,7 +1322,8 @@
         const res = await apiPost("/api/public/pets/photo/update", {
           pet_id: petId,
           phone: phoneForApi(state.customer?.phone || $("phoneSearch")?.value || ""),
-          line_user_id: state.profile.line_user_id || "",
+          
+          
           allow_phone: "1",
           photo_data_url: photoDataUrl
         });
@@ -1356,7 +1365,8 @@
         const res = await apiPost("/api/public/pets/photo/delete", {
           pet_id: petId,
           phone: phoneForApi(state.customer?.phone || $("phoneSearch")?.value || ""),
-          line_user_id: state.profile.line_user_id || "",
+          
+          
           allow_phone: "1"
         });
 
@@ -1679,8 +1689,7 @@ function findReservationById(id){
           new_reservation_date: newDate,
           new_reservation_time: newTime,
           reason,
-          phone: phoneForApi(state.customer?.phone || $("phoneSearch").value || ""),
-          line_user_id: state.profile.line_user_id || ""
+          phone: phoneForApi(state.customer?.phone || $("phoneSearch").value || "")
         };
         await apiPost("/api/reservations/change", payload);
         showOk("予約変更希望を送信しました。サロン確認後に確定します。");
@@ -1699,8 +1708,7 @@ function findReservationById(id){
         const payload = {
           reservation_id: r.id,
           reason,
-          phone: phoneForApi(state.customer?.phone || $("phoneSearch").value || ""),
-          line_user_id: state.profile.line_user_id || ""
+          phone: phoneForApi(state.customer?.phone || $("phoneSearch").value || "")
         };
         await apiPost("/api/reservations/cancel", payload);
         showOk("キャンセル希望を送信しました。必要に応じてサロンからLINEまたはお電話でご連絡します。");
@@ -1710,8 +1718,8 @@ function findReservationById(id){
     }
 
     async function reloadCurrentCustomer(){
-      if(state.profile.line_user_id){
-        await loadCustomer({ line_user_id: state.profile.line_user_id });
+      if(state.profile.line_id_token){
+        await loadCustomer({});
       }else if(state.customer && state.customer.phone){
         await loadCustomer({ phone: phoneForApi(state.customer.phone), allow_phone: "1" });
       }else{
@@ -1928,7 +1936,8 @@ function buildHotelConsultText(h, petNames){
         const payload = {
           customer_id: state.customer.id,
           phone: phoneForApi(state.customer.phone || $("phoneSearch").value),
-          line_user_id: state.profile.line_user_id || state.customer.line_user_id || "",
+          
+          
           pet_name: petName,
           species: "dog",
           breed: $("addPetBreed").value.trim(),
@@ -1949,8 +1958,8 @@ function buildHotelConsultText(h, petNames){
         closeAddPetPanel();
         showOk(res.message || `${petName}ちゃんを追加しました。`);
 
-        if(state.profile.line_user_id){
-          await loadCustomer({ line_user_id: state.profile.line_user_id });
+        if(state.profile.line_id_token){
+          await loadCustomer({});
         }else{
           await loadCustomer({ phone: phoneForApi(state.customer.phone || $("phoneSearch").value), allow_phone: "1" });
         }
@@ -2034,31 +2043,38 @@ function buildHotelConsultText(h, petNames){
     }
 
     async function apiGet(path){
-      const joiner = path.includes("?") ? "&" : "?";
-      const url = `${CONFIG.WORKER_BASE_URL}${path}${joiner}shop_code=${encodeURIComponent(CONFIG.SHOP_CODE)}`;
-      const res = await fetch(url);
+      const url = new URL(CONFIG.WORKER_BASE_URL + path);
+      url.searchParams.set("shop_code", CONFIG.SHOP_CODE);
+      // Product Ready R2: bearer identity never travels in a URL.
+      url.searchParams.delete("line_id_token");
+      url.searchParams.delete("line_user_id");
+      const headers = {};
+      if(state.profile.line_id_token) headers["X-Line-ID-Token"] = state.profile.line_id_token;
+      const res = await fetch(url.toString(), { headers, cache:"no-store" });
       const json = await res.json().catch(() => null);
       if(!res.ok || !json || json.ok === false){
-        throw new Error(json && errorMessageFromApi(json) ? errorMessageFromApi(json) : `APIエラー ${res.status}`);
+        const detail = typeof json?.detail === "string" ? json.detail : (json?.detail?.message || json?.detail?.hint || "");
+        throw new Error(detail || json?.error || json?.message || `APIエラー ${res.status}`);
       }
       return json;
     }
 
-
-    async function apiPost(path, payload){
-      const url = `${CONFIG.WORKER_BASE_URL}${path}`;
-      const body = {
-        shop_code: CONFIG.SHOP_CODE,
-        ...(payload || {})
-      };
-      const res = await fetch(url, {
+    async function apiPost(path, body){
+      const payload = { shop_code: CONFIG.SHOP_CODE, ...(body || {}) };
+      delete payload.line_id_token;
+      delete payload.line_user_id;
+      const headers = { "Content-Type":"application/json" };
+      if(state.profile.line_id_token) headers["X-Line-ID-Token"] = state.profile.line_id_token;
+      const res = await fetch(CONFIG.WORKER_BASE_URL + path, {
         method:"POST",
-        headers:{ "Content-Type":"application/json" },
-        body: JSON.stringify(body)
+        headers,
+        body: JSON.stringify(payload),
+        cache:"no-store"
       });
       const json = await res.json().catch(() => null);
       if(!res.ok || !json || json.ok === false){
-        throw new Error(json && errorMessageFromApi(json) ? errorMessageFromApi(json) : `APIエラー ${res.status}`);
+        const detail = typeof json?.detail === "string" ? json.detail : (json?.detail?.message || json?.detail?.hint || "");
+        throw new Error(detail || json?.error || json?.message || `APIエラー ${res.status}`);
       }
       return json;
     }
