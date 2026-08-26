@@ -50,7 +50,7 @@ window.DPRO_PETSALON_CONFIG = Object.freeze({
   }
 
   if (!document.querySelector('script[src*="dpro-auth-guard.js"]')) {
-    document.write('<script src="./dpro-auth-guard.js?v=DPRO-AUTH-5-R5-20260809"><\\/script>');
+    document.write('<script src="./dpro-auth-guard.js?v=DPRO-AUTH-5-R5-20260809"><\/script>');
   }
 })();
 
