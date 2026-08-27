@@ -217,6 +217,7 @@
     .footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
   </style>
   <meta name="dpro-frontend-version" content="PETSALON-PR-R2-FRONT-20260826" />
+  <meta name="dpro-frontend-alignment" content="PETSALON-PR-R2.1-FRONT-ALIGN-20260827" />
 </head>
 <body>
   <div class="wrap">
@@ -323,13 +324,13 @@
 
   <script>
     const CONFIG = {
-      WORKER_BASE_URL: "https://dpro-pet-salon-api.dpromstk2000.workers.dev",
-      SHOP_CODE: "pet_salon_demo",
+      WORKER_BASE_URL: String(window.DPRO_PETSALON_CONFIG?.LEGACY_WORKER_BASE_URL || "https://dpro-pet-salon-api.dpromstk2000.workers.dev").replace(/\/$/, ""),
+      SHOP_CODE: String(window.DPRO_PETSALON_CONFIG?.SHOP_CODE || "pet_salon_demo"),
       LIFF_ID: window.DPRO_PETSALON_CONFIG?.LIFF_ID || ""
     };
 
     const state = {
-      profile: {  line_id_token: "", line_display_name: "" },
+      profile: { line_user_id: "", line_id_token: "", line_display_name: "" },
       customer: null,
       pets: [],
       reservations: [],
@@ -391,7 +392,7 @@
         renderTimes();
 
         if(state.profile.line_id_token){
-          await loadCustomer({});
+          await loadCustomer({ line_id_token: state.profile.line_id_token });
         }
       }catch(e){
         console.error(e);
@@ -620,8 +621,8 @@
           shop_code: CONFIG.SHOP_CODE,
           reservation_id: r.id,
           phone: $("phoneSearch").value.trim(),
-          
-          
+          line_id_token: state.profile.line_id_token,
+          line_user_id: "",
           new_reservation_date: state.selectedDate,
           new_reservation_time: state.selectedTime,
           reason: $("changeReason").value.trim()
@@ -655,8 +656,8 @@
           shop_code: CONFIG.SHOP_CODE,
           reservation_id: r.id,
           phone: $("phoneSearch").value.trim(),
-          
-          
+          line_id_token: state.profile.line_id_token,
+          line_user_id: "",
           reason: $("cancelReason").value.trim()
         });
 
@@ -673,23 +674,19 @@
     async function reloadCurrentCustomer(){
       const phone = $("phoneSearch").value.trim();
       if(phone) await loadCustomer({ phone });
-      else if(state.profile.line_id_token) await loadCustomer({});
+      else if(state.profile.line_id_token) await loadCustomer({ line_id_token: state.profile.line_id_token });
     }
 
     async function apiGet(path){
-      const url = new URL(CONFIG.WORKER_BASE_URL + path);
-      url.searchParams.set("shop_code", CONFIG.SHOP_CODE);
-      // Product Ready R2: bearer identity never travels in a URL.
+      const joiner = path.includes("?") ? "&" : "?";
+      const url = new URL(`${CONFIG.WORKER_BASE_URL}${path}${joiner}shop_code=${encodeURIComponent(CONFIG.SHOP_CODE)}`);
       url.searchParams.delete("line_id_token");
       url.searchParams.delete("line_user_id");
       const headers = {};
       if(state.profile.line_id_token) headers["X-Line-ID-Token"] = state.profile.line_id_token;
       const res = await fetch(url.toString(), { headers, cache:"no-store" });
       const json = await res.json().catch(() => null);
-      if(!res.ok || !json || json.ok === false){
-        const detail = typeof json?.detail === "string" ? json.detail : (json?.detail?.message || json?.detail?.hint || "");
-        throw new Error(detail || json?.error || json?.message || `APIエラー ${res.status}`);
-      }
+      if(!res.ok || !json || json.ok === false) throw new Error(json && json.error ? json.error : `APIエラー ${res.status}`);
       return json;
     }
 
@@ -699,17 +696,14 @@
       delete payload.line_user_id;
       const headers = { "Content-Type":"application/json" };
       if(state.profile.line_id_token) headers["X-Line-ID-Token"] = state.profile.line_id_token;
-      const res = await fetch(CONFIG.WORKER_BASE_URL + path, {
+      const res = await fetch(`${CONFIG.WORKER_BASE_URL}${path}`, {
         method:"POST",
         headers,
         body: JSON.stringify(payload),
         cache:"no-store"
       });
       const json = await res.json().catch(() => null);
-      if(!res.ok || !json || json.ok === false){
-        const detail = typeof json?.detail === "string" ? json.detail : (json?.detail?.message || json?.detail?.hint || "");
-        throw new Error(detail || json?.error || json?.message || `APIエラー ${res.status}`);
-      }
+      if(!res.ok || !json || json.ok === false) throw new Error(json && json.error ? json.error : `APIエラー ${res.status}`);
       return json;
     }
 

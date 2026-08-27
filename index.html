@@ -430,6 +430,7 @@
 
   </style>
   <meta name="dpro-frontend-version" content="PETSALON-PR-R2-FRONT-20260826" />
+  <meta name="dpro-frontend-alignment" content="PETSALON-PR-R2.1-FRONT-ALIGN-20260827" />
 </head>
 <body>
   <div class="wrap">
@@ -675,8 +676,8 @@
     // =========================================================
 
     const CONFIG = {
-      WORKER_BASE_URL: "https://dpro-pet-salon-api.dpromstk2000.workers.dev",
-      SHOP_CODE: "pet_salon_demo",
+      WORKER_BASE_URL: String(window.DPRO_PETSALON_CONFIG?.LEGACY_WORKER_BASE_URL || "https://dpro-pet-salon-api.dpromstk2000.workers.dev").replace(/\/$/, ""),
+      SHOP_CODE: String(window.DPRO_PETSALON_CONFIG?.SHOP_CODE || "pet_salon_demo"),
       LIFF_ID: window.DPRO_PETSALON_CONFIG?.LIFF_ID || ""
     };
 
@@ -684,7 +685,7 @@
 
     const state = {
       profile: {
-        
+        line_user_id: "",
         line_id_token: "",
         line_display_name: ""
       },
@@ -835,7 +836,7 @@
     async function tryLoadExistingCustomerForReservation(){
       try{
         if(state.profile.line_id_token){
-          const found = await loadExistingCustomer({}, "LINE登録情報");
+          const found = await loadExistingCustomer({ line_id_token: state.profile.line_id_token }, "LINE登録情報");
           if(found) return;
         }
 
@@ -1292,6 +1293,8 @@
 
         const body = {
           shop_code: CONFIG.SHOP_CODE,
+          line_id_token: state.ignoreLineProfileForSubmit ? "" : state.profile.line_id_token,
+          line_user_id: "",
           line_display_name: state.ignoreLineProfileForSubmit ? "" : state.profile.line_display_name,
 
           owner_name: ownerName,
@@ -1313,7 +1316,7 @@
             owner_kana: body.owner_kana,
             phone: body.phone,
             email: body.email,
-            
+            line_user_id: "",
             line_display_name: body.line_display_name
           },
           pets: res.pets || body.pets || [],
@@ -1414,8 +1417,7 @@
       const res = await fetch(url.toString(), { headers, cache:"no-store" });
       const json = await res.json().catch(() => null);
       if(!res.ok || !json || json.ok === false){
-        const detail = typeof json?.detail === "string" ? json.detail : (json?.detail?.message || json?.detail?.hint || "");
-        throw new Error(detail || json?.error || json?.message || `APIエラー ${res.status}`);
+        throw new Error(json && json.error ? json.error : `APIエラー ${res.status}`);
       }
       return json;
     }
@@ -1426,7 +1428,7 @@
       delete payload.line_user_id;
       const headers = { "Content-Type":"application/json" };
       if(state.profile.line_id_token) headers["X-Line-ID-Token"] = state.profile.line_id_token;
-      const res = await fetch(CONFIG.WORKER_BASE_URL + path, {
+      const res = await fetch(`${CONFIG.WORKER_BASE_URL}${path}`, {
         method:"POST",
         headers,
         body: JSON.stringify(payload),
@@ -1434,8 +1436,8 @@
       });
       const json = await res.json().catch(() => null);
       if(!res.ok || !json || json.ok === false){
-        const detail = typeof json?.detail === "string" ? json.detail : (json?.detail?.message || json?.detail?.hint || "");
-        throw new Error(detail || json?.error || json?.message || `APIエラー ${res.status}`);
+        const msg = json && json.error ? json.error : `APIエラー ${res.status}`;
+        throw new Error(msg);
       }
       return json;
     }

@@ -1,0 +1,1876 @@
+<!doctype html>
+<!-- STEP PETSALON-PHONE-4 / hotel.html / ホテル申込電話番号正規化対応 完全版 -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="./config.js"></script>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <title>DPROペットサロン｜ペットホテル申込</title>
+  <style>
+    :root{
+      --bg:#fbf6ef;
+      --card:#fffdf9;
+      --main:#8f5d3d;
+      --main2:#b98055;
+      --text:#2d2119;
+      --muted:#7f6d61;
+      --line:#ead9ca;
+      --soft:#fff1e5;
+      --ok:#21836a;
+      --blue:#23699a;
+      --danger:#b94444;
+      --shadow:0 18px 45px rgba(86,55,35,.10);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+      background:linear-gradient(180deg,#fffaf4 0%,var(--bg) 100%);
+      color:var(--text);
+      padding:18px 14px 96px;
+    }
+    .wrap{max-width:860px;margin:0 auto}
+    .hero{
+      background:linear-gradient(135deg,#6d422d,#b77c51);
+      color:white;
+      border-radius:24px;
+      padding:24px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+      margin-bottom:16px;
+    }
+    .hero:after{
+      content:"";
+      width:210px;height:210px;
+      border-radius:50%;
+      background:rgba(255,255,255,.13);
+      position:absolute;right:-54px;top:-82px;
+    }
+    .pill{
+      display:inline-flex;align-items:center;gap:6px;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.25);
+      border-radius:999px;
+      padding:6px 12px;
+      font-size:12px;
+      font-weight:800;
+      margin-bottom:12px;
+    }
+    h1{font-size:25px;margin:0 0 8px;letter-spacing:.02em}
+    h2{font-size:18px;margin:0 0 6px}
+    h3{font-size:15px;margin:0 0 10px}
+    p{margin:0}
+    .lead{font-size:13px;color:var(--muted);line-height:1.65}
+    .hero .lead{color:rgba(255,255,255,.86)}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .chip{
+      background:rgba(255,255,255,.15);
+      color:white;
+      border:1px solid rgba(255,255,255,.28);
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:12px;
+      font-weight:800;
+    }
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .grid.three{grid-template-columns:1fr 1fr 1fr}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+      margin-bottom:14px;
+    }
+    .section-title{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}
+    .num{
+      width:26px;height:26px;border-radius:50%;
+      background:var(--main);
+      color:white;
+      display:grid;place-items:center;
+      font-size:13px;font-weight:900;
+      flex:0 0 auto;
+    }
+    label{display:block;font-size:12px;font-weight:900;margin:12px 0 6px}
+    .req{color:#bd3e3e;font-size:11px;margin-left:4px}
+    input,select,textarea{
+      width:100%;
+      border:1px solid var(--line);
+      background:white;
+      border-radius:12px;
+      padding:12px;
+      font-size:15px;
+      outline:none;
+      color:var(--text);
+    }
+    textarea{min-height:86px;resize:vertical;line-height:1.55}
+    input:focus,select:focus,textarea:focus{border-color:var(--main2);box-shadow:0 0 0 3px rgba(185,128,85,.15)}
+    .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+    .check{
+      display:flex;gap:8px;align-items:center;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px;
+      background:var(--soft);
+      font-size:13px;
+      font-weight:800;
+    }
+    .check input{width:auto}
+    .pet-card{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:linear-gradient(180deg,#fff8f0,#fffdf9);
+      padding:14px;
+      margin-top:12px;
+    }
+    .pet-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+    .pet-title{font-weight:900;color:var(--main)}
+    .btns{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    .btn{
+      border:0;
+      border-radius:12px;
+      padding:12px 16px;
+      font-weight:900;
+      cursor:pointer;
+      color:white;
+      background:var(--main);
+      box-shadow:0 8px 18px rgba(143,93,61,.18);
+    }
+    .btn.secondary{background:white;color:var(--main);border:1px solid var(--line);box-shadow:none}
+    .btn.ok{background:var(--ok)}
+    .btn.blue{background:var(--blue)}
+    .btn.danger{background:var(--danger)}
+    .btn.small{padding:8px 10px;font-size:12px}
+    .btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+    .notice{
+      background:var(--soft);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.65;
+    }
+    .alert{display:none;border-radius:14px;padding:12px;margin:12px 0;font-size:13px;font-weight:800}
+    .alert.ok{background:#eefaf5;color:#17664f;border:1px solid #c8eadb}
+    .alert.err{background:#fff0f0;color:#a13333;border:1px solid #efc9c9}
+    .summary{
+      white-space:pre-wrap;
+      background:white;
+      border:1px dashed var(--line);
+      border-radius:14px;
+      padding:14px;
+      line-height:1.65;
+      font-size:13px;
+    }
+    .footer{text-align:center;color:#aa9a90;font-size:11px;margin:26px 0}
+    .bottom{
+      position:fixed;left:0;right:0;bottom:0;
+      background:rgba(255,250,244,.94);
+      backdrop-filter:blur(10px);
+      border-top:1px solid var(--line);
+      padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+      z-index:10;
+    }
+    .bottom-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+    .resume-box{
+      border:1px solid #d8eadf;
+      background:linear-gradient(135deg,#eefaf5,#fffdf9);
+      border-radius:16px;
+      padding:13px;
+      margin:12px 0;
+      color:#195f4c;
+      font-size:13px;
+      line-height:1.65;
+    }
+    .resume-title{font-weight:1000;color:#17664f;margin-bottom:4px}
+    .phone-search{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:9px;
+      align-items:end;
+      margin:12px 0 4px;
+    }
+
+    .registered-confirm{
+      border:1px solid #cce9db;
+      background:linear-gradient(135deg,#eefaf5,#fffdf9);
+      border-radius:16px;
+      padding:13px;
+      margin:12px 0;
+      color:#195f4c;
+      line-height:1.65;
+    }
+    .registered-confirm.warning{
+      border-color:#f0d5a8;
+      background:linear-gradient(135deg,#fff7e7,#fffdf9);
+      color:#765019;
+    }
+    .confirm-title{font-weight:1000;margin-bottom:4px}
+    .confirm-text{font-size:13px;white-space:pre-wrap}
+    .existing-list{display:grid;gap:7px;margin-top:9px}
+    .existing-item{
+      border:1px solid rgba(0,0,0,.07);
+      background:rgba(255,255,255,.78);
+      border-radius:12px;
+      padding:9px 10px;
+      font-size:12px;
+      line-height:1.55;
+    }
+    .confirm-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .hidden{display:none!important}
+    .registered-pets{
+      display:none;
+      background:#f3fbf7;
+      border:1px solid #cce9db;
+      border-radius:16px;
+      padding:13px;
+      margin-bottom:12px;
+    }
+    .pet-chip-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .pet-chip-saved{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      border:1px solid #cce9db;
+      background:white;
+      color:#17664f;
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:12px;
+      font-weight:900;
+    }
+
+    .hotel-action-note{
+      margin-top:10px;
+      border:1px solid #f0d5a8;
+      background:#fff8e8;
+      color:#765019;
+      border-radius:14px;
+      padding:10px 12px;
+      font-size:12px;
+      line-height:1.6;
+      font-weight:800;
+    }
+    .hotel-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .registered-pet-select-list{display:grid;gap:8px;margin-top:10px}
+    .registered-pet-select{
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:10px;
+      align-items:start;
+      border:1px solid #cce9db;
+      background:white;
+      border-radius:14px;
+      padding:10px 12px;
+      cursor:pointer;
+    }
+    .registered-pet-select input{width:auto;margin-top:3px}
+    .registered-pet-select.checked{border-color:#1d866b;background:#eefaf5}
+    .registered-pet-main{font-weight:1000;color:#195f4c;font-size:13px}
+    .registered-pet-sub{font-size:12px;color:var(--muted);line-height:1.55;margin-top:2px}
+    .pet-status-badge{
+      display:inline-flex;
+      margin-left:6px;
+      border-radius:999px;
+      padding:2px 7px;
+      font-size:10px;
+      font-weight:1000;
+      background:#fff4dd;
+      color:#8a5a11;
+      border:1px solid #efd09a;
+      vertical-align:middle;
+    }
+    .pet-selection-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .field-error{border-color:#d85d5d!important;background:#fff7f7!important}
+    .error-summary-list{margin:8px 0 0 0;padding-left:18px;line-height:1.75}
+    .selection-warning{
+      margin-top:10px;
+      border:1px solid #efc9c9;
+      background:#fff4f4;
+      color:#963232;
+      border-radius:14px;
+      padding:10px 12px;
+      font-size:12px;
+      line-height:1.6;
+      font-weight:800;
+    }
+
+    .muted-small{font-size:12px;color:var(--muted);line-height:1.55}
+    .date-help{margin-top:6px;font-size:11px;color:var(--muted);line-height:1.55}
+    .date-select{
+      appearance:none;
+      -webkit-appearance:none;
+      background-image:linear-gradient(45deg,transparent 50%,var(--main) 50%),linear-gradient(135deg,var(--main) 50%,transparent 50%);
+      background-position:calc(100% - 18px) calc(50% - 3px),calc(100% - 12px) calc(50% - 3px);
+      background-size:6px 6px,6px 6px;
+      background-repeat:no-repeat;
+      padding-right:38px;
+      font-weight:900;
+    }
+    @media(max-width:760px){
+      .grid,.grid.three{grid-template-columns:1fr}
+      .checks{grid-template-columns:1fr}
+      .phone-search{grid-template-columns:1fr}
+      body{padding:12px 10px 18px}
+      .hero{padding:20px}
+      .bottom{
+        position:static;
+        width:auto;
+        background:transparent;
+        backdrop-filter:none;
+        border-top:0;
+        padding:0 10px 24px;
+      }
+      .bottom-inner{
+        max-width:860px;
+        grid-template-columns:1fr;
+      }
+      .bottom .btn{
+        width:100%;
+        padding:14px 16px;
+      }
+    }
+  </style>
+  <meta name="dpro-frontend-version" content="PETSALON-PR-R2-FRONT-20260826" />
+  <meta name="dpro-frontend-alignment" content="PETSALON-PR-R2.1-FRONT-ALIGN-20260827" />
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="pill">🏨 ペットホテル申込</div>
+      <h1 id="shopName">DPROペットサロン</h1>
+      <p class="lead">ホテル申込専用の画面です。登録済み情報がある場合は、現在の申込を確認してから進みます。同じペット・同じ期間の重複申込はできません。</p>
+      <div class="notice" style="margin-top:12px"><b>ホテルは定員があります</b><br>ご希望日が定員に達している場合は、別日をご案内します。当日は普段のごはん・必要なお薬・リード・ワクチン証明書などをご持参ください。</div>
+      <div class="notice" id="hotelPriceBox" style="margin-top:10px;display:none"></div>
+      <div class="chips">
+        <span class="chip" id="apiState">API確認中</span>
+        <span class="chip" id="lineState">LINE確認中</span>
+        <span class="chip">ホテルは仮申込</span>
+        <span class="chip">電話確認後に確定</span>
+      </div>
+    </section>
+
+    <div class="alert err" id="errorBox"></div>
+    <div class="alert ok" id="okBox"></div>
+
+    <section class="current-hotels" id="currentHotelsBox">
+      <div class="confirm-title">🏨 現在のペットホテル申込</div>
+      <div class="confirm-text" id="currentHotelsText">現在のホテル申込を確認中です。</div>
+      <div id="currentHotelsList"></div>
+      <div class="confirm-actions">
+        <a class="btn small secondary" href="./member.html" id="memberLinkFromHotel">ペット会員証で確認する</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <div class="num">1</div>
+        <div>
+          <h2>飼い主さま情報</h2>
+          <p class="lead">LINE内では自動取得、通常ブラウザでは電話番号で確認できます。</p>
+        </div>
+      </div>
+
+      <div class="notice" id="customerHint">
+        以前にトリミング予約や会員登録をしている場合は、登録済みの飼い主さま情報・ペット情報を自動で呼び出します。
+      </div>
+
+      <div class="resume-box" id="registeredBox" style="display:none"></div>
+
+      <div class="registered-confirm hidden" id="registeredConfirmBox">
+        <div class="confirm-title">✅ 登録済み情報が見つかりました</div>
+        <div class="confirm-text" id="registeredConfirmText"></div>
+        <div class="existing-list" id="existingReservationList"></div>
+        <div class="confirm-actions">
+          <button class="btn small ok" type="button" id="useRegisteredHotelBtn">選んだペットで新規申込へ</button>
+          <button class="btn small secondary" type="button" id="goReservationBtn">通常予約へ進む</button>
+          <button class="btn small secondary" type="button" id="clearRegisteredHotelBtn">別の飼い主情報で入力する</button>
+        </div>
+      </div>
+
+      <div class="phone-search">
+        <div>
+          <label>登録済み情報を電話番号で呼び出す</label>
+          <input id="phoneSearch" placeholder="例：090-0000-0000" inputmode="tel" />
+        </div>
+        <button class="btn secondary" type="button" id="phoneSearchBtn">登録情報を確認</button>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label>飼い主さま氏名<span class="req">必須</span></label>
+          <input id="ownerName" placeholder="例：佐藤 花子" />
+        </div>
+        <div>
+          <label>ふりがな</label>
+          <input id="ownerKana" placeholder="例：さとう はなこ" />
+        </div>
+        <div>
+          <label>電話番号<span class="req">必須</span></label>
+          <input id="phone" placeholder="例：090-0000-0000" inputmode="tel" />
+        </div>
+        <div>
+          <label>メールアドレス</label>
+          <input id="email" placeholder="任意" inputmode="email" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <div class="num">2</div>
+        <div>
+          <h2>宿泊日時</h2>
+          <p class="lead">お預かり・お迎えの希望日時を入力してください。</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label>チェックイン日<span class="req">必須</span></label>
+          <select id="checkinDateSelect" class="date-select"></select>
+          <input id="checkinDate" type="hidden" />
+          <div class="date-help">今日以降の日付だけを表示します。</div>
+        </div>
+        <div>
+          <label>チェックイン時間<span class="req">必須</span></label>
+          <select id="checkinTime"></select>
+        </div>
+        <div>
+          <label>チェックアウト日<span class="req">必須</span></label>
+          <select id="checkoutDateSelect" class="date-select"></select>
+          <input id="checkoutDate" type="hidden" />
+          <div class="date-help">チェックイン日より前の日付は選択肢に出ません。</div>
+        </div>
+        <div>
+          <label>チェックアウト時間<span class="req">必須</span></label>
+          <select id="checkoutTime"></select>
+        </div>
+      </div>
+
+      <label>お迎え・送迎などの希望</label>
+      <textarea id="pickupNote" placeholder="例：夕方のお迎え希望 / 家族が迎えに来ます"></textarea>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <div class="num">3</div>
+        <div>
+          <h2>お預かりするペット</h2>
+          <p class="lead">登録済みのペット情報を使い、ホテル宿泊時だけ必要な確認事項をペットごとに入力します。</p>
+        </div>
+      </div>
+
+      <div class="registered-pets" id="registeredPetsBox"></div>
+
+      <div id="petList"></div>
+
+      <div class="btns" style="margin-top:14px">
+        <button class="btn secondary" type="button" id="addPetBtn">＋ 2頭目を追加</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <div class="num">4</div>
+        <div>
+          <h2>緊急連絡先・確認事項</h2>
+          <p class="lead">ホテル申込は仮受付です。サロン確認後、LINEまたは電話で確定します。</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label>緊急連絡先の名前</label>
+          <input id="emergencyName" placeholder="例：佐藤 太郎" />
+        </div>
+        <div>
+          <label>緊急連絡先の電話番号<span class="req">必須</span></label>
+          <input id="emergencyPhone" placeholder="例：090-1111-2222" inputmode="tel" />
+        </div>
+      </div>
+
+      <div class="checks">
+        <label class="check"><input id="vaccineConfirmed" type="checkbox">混合ワクチン接種済み</label>
+        <label class="check"><input id="rabiesConfirmed" type="checkbox">狂犬病ワクチン接種済み</label>
+        <label class="check"><input id="termsAccepted" type="checkbox">お預かり確認事項に同意する<span class="req">必須</span></label>
+      </div>
+
+      <label>その他の希望・連絡事項</label>
+      <textarea id="requestNote" placeholder="例：初めてのホテルなので様子をLINEで教えてほしいです"></textarea>
+
+      <div class="notice" style="margin-top:12px">
+        これは予約確定ではなく「ホテル申込」です。お部屋の空き状況・健康状態・ワクチン確認後、サロンからの連絡で確定します。
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <div class="num">✓</div>
+        <div>
+          <h2>送信前確認</h2>
+          <p class="lead">内容を確認してから送信してください。</p>
+        </div>
+      </div>
+      <div class="summary" id="summaryBox"></div>
+    </section>
+
+    <div class="footer">DPRO PET SALON LINE SYSTEM / ペットホテル申込</div>
+  </div>
+
+  <div class="bottom">
+    <div class="bottom-inner">
+      <button class="btn secondary" type="button" id="reviewBtn">内容を再確認</button>
+      <button class="btn" type="button" id="submitBtn" disabled>ホテル申込を送信する</button>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      WORKER_BASE_URL: String(window.DPRO_PETSALON_CONFIG?.LEGACY_WORKER_BASE_URL || "https://dpro-pet-salon-api.dpromstk2000.workers.dev").replace(/\/$/, ""),
+      SHOP_CODE: String(window.DPRO_PETSALON_CONFIG?.SHOP_CODE || "pet_salon_demo"),
+      LIFF_ID: window.DPRO_PETSALON_CONFIG?.LIFF_ID || ""
+    };
+
+    const state = {
+      profile: {
+        line_user_id: "",
+        line_id_token: "",
+        line_display_name: ""
+      },
+      settings: null,
+      maxPets: 3,
+      hotelServices: [],
+      petCount: 1,
+      customer: null,
+      pets: [],
+      loadedFrom: "",
+      activeReservations: [],
+      activeHotels: [],
+      confirmedReuse: true,
+      selectedRegisteredPetKeys: [],
+      // STEP PETSALON-20F:
+      // スマホ実機確認で、登録済みペットを申込欄に反映した後でも
+      // 送信前確認に「ペット情報：未入力」と出るケースがあったため、
+      // 反映済みペットを安全に保持する。
+      appliedHotelPets: [],
+      ignoreLineProfileForSubmit: false,
+      reviewConfirmed: false
+    };
+
+    const $ = id => document.getElementById(id);
+
+
+    // PRODUCT READY R2 / STEP PETSALON-PHONE-4:
+    // Customer-facing phone handling is aligned with index/member.
+    function normalizePhoneText(value){
+      return String(value || "")
+        .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/[－ー―‐‑‒–—]/g, "-")
+        .replace(/[（]/g, "(")
+        .replace(/[）]/g, ")")
+        .replace(/[\u00A0\u3000]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function normalizePhoneDigits(value){
+      let text = normalizePhoneText(value);
+      let hasPlus81 = /^\+\s*81/.test(text);
+      let digits = text.replace(/\D/g, "");
+      if(hasPlus81 && digits.startsWith("81")){
+        digits = `0${digits.slice(2)}`;
+      }else if(digits.startsWith("0081") && digits.length >= 12){
+        digits = `0${digits.slice(4)}`;
+      }else if(digits.startsWith("81") && digits.length >= 11 && !digits.startsWith("810")){
+        digits = `0${digits.slice(2)}`;
+      }
+      return digits;
+    }
+
+    function phoneForApi(value){
+      const digits = normalizePhoneDigits(value);
+      return digits || normalizePhoneText(value);
+    }
+
+    function phoneForUrl(value){
+      return phoneForApi(value);
+    }
+
+    function normalizeCustomerQueryParams(params){
+      const next = { ...(params || {}) };
+      if(next.phone !== undefined && next.phone !== null){
+        next.phone = phoneForApi(next.phone);
+      }
+      return next;
+    }
+
+    function setupPhoneNormalization(ids){
+      (ids || []).forEach(id => {
+        const el = $(id);
+        if(!el) return;
+        el.addEventListener("blur", () => {
+          el.value = normalizePhoneText(el.value);
+        });
+      });
+    }
+
+    // STEP PETSALON-20B:
+    // owner.html と hotel.html で「現在のホテル申込」の判定を揃える。
+    // 表示対象：申込受付中・確認待ち・確認済み・確定済み・お預かり中。
+    // 非表示対象：完了・お迎え済み・キャンセル・取消。
+    function isActiveHotelApplicationStatus(status){
+      const s = String(status || "requested").trim();
+      const inactive = ["checked_out", "cancelled", "completed", "no_show", "完了", "キャンセル", "取消", "お迎え済み"];
+      if(inactive.includes(s)) return false;
+      const active = ["requested", "confirmed", "checked_in", "申込受付中", "確認待ち", "確認済み", "確定済み", "お預かり中", "その場で申込済み"];
+      return active.includes(s) || !s;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      bindEvents();
+      setupPhoneNormalization(["phoneSearch", "phone", "emergencyPhone"]);
+      fillTimeOptions();
+      setDefaultDates();
+      renderPets();
+      resetReviewState("必要事項を入力後、『内容を再確認』を押すと送信前確認が表示されます。");
+      await initLiff();
+      await boot();
+    });
+
+    function bindEvents(){
+      $("addPetBtn").addEventListener("click", addPet);
+      $("reviewBtn").addEventListener("click", reviewHotelApplication);
+      $("submitBtn").addEventListener("click", submitHotelApplication);
+      $("phoneSearchBtn").addEventListener("click", searchCustomerByPhone);
+      $("useRegisteredHotelBtn").addEventListener("click", confirmRegisteredForHotel);
+      $("clearRegisteredHotelBtn").addEventListener("click", clearRegisteredForHotel);
+      $("goReservationBtn").addEventListener("click", goReservationWithRegisteredCustomer);
+
+      document.addEventListener("click", e => {
+        const applyBtn = e.target.closest("#applySelectedRegisteredPetsBtn");
+        if(applyBtn){
+          applySelectedRegisteredPetsToForm(true);
+          return;
+        }
+        const consultBtn = e.target.closest("[data-hotel-consult]");
+        if(consultBtn){
+          copyHotelConsultText(consultBtn.dataset.hotelConsult || "");
+          return;
+        }
+        const newHotelBtn = e.target.closest("#startNewHotelFromExistingBtn");
+        if(newHotelBtn){
+          confirmRegisteredForHotel();
+          return;
+        }
+      });
+
+      document.addEventListener("change", e => {
+        if(e.target.matches("[data-registered-pet-check]")){
+          syncRegisteredPetSelectionState();
+          updateSummary();
+        }
+      });
+
+      // STEP PETSALON-18J:
+      // ブラウザ標準のdate入力では端末によって過去日が見えてしまうため、
+      // 実際に選べる日付だけをselectに出す。
+      $("checkinDateSelect").addEventListener("change", () => {
+        $("checkinDate").value = $("checkinDateSelect").value;
+        refreshCheckoutDateOptions(true);
+        updateSummary();
+      });
+      $("checkoutDateSelect").addEventListener("change", () => {
+        $("checkoutDate").value = $("checkoutDateSelect").value;
+        syncCheckoutDateWithCheckin(true);
+        updateSummary();
+      });
+
+      document.addEventListener("input", e => {
+        if(e.target.matches("input,textarea,select")){
+          markReviewDirty();
+          updateSummary();
+        }
+      });
+      document.addEventListener("change", e => {
+        if(e.target.matches("input,textarea,select")){
+          markReviewDirty();
+          updateSummary();
+        }
+      });
+    }
+
+    async function initLiff(){
+      try{
+        if(!CONFIG.LIFF_ID){
+          $("lineState").textContent = "通常ブラウザ表示";
+          return;
+        }
+
+        await liff.init({ liffId: CONFIG.LIFF_ID });
+
+        if(!liff.isLoggedIn()){
+          liff.login();
+          return;
+        }
+
+        const idToken = typeof liff.getIDToken === "function" ? liff.getIDToken() : "";
+        if(!idToken) throw new Error("LINE ID Tokenを取得できませんでした。");
+        state.profile.line_id_token = idToken;
+        state.profile.line_user_id = "";
+        const profile = await liff.getProfile().catch(() => ({}));
+        state.profile.line_display_name = profile.displayName || "";
+        $("lineState").textContent = `LINE連携：${state.profile.line_display_name || "本人確認OK"}`;
+      }catch(e){
+        console.warn(e);
+        $("lineState").textContent = "LINE未連携";
+      }
+    }
+
+    async function boot(){
+      try{
+        const status = await apiGet("/api/public/status");
+        state.settings = status;
+        state.maxPets = Number(status.max_pets_per_group || 3);
+        $("shopName").textContent = status.shop_name || "DPROペットサロン";
+        $("apiState").textContent = "API接続OK";
+        await loadHotelPriceInfo();
+        renderPets();
+        await tryAutoLoadExistingCustomer();
+        updateSummary();
+      }catch(e){
+        console.error(e);
+        $("apiState").textContent = "API未確認";
+        showError(e.message || "API確認に失敗しました。");
+      }
+    }
+
+    async function loadHotelPriceInfo(){
+      const box = $("hotelPriceBox");
+      if(!box) return;
+      try{
+        const res = await apiGet("/api/public/services?category=hotel");
+        const services = res.services || [];
+        state.hotelServices = services;
+        if(!services.length){ box.style.display = "none"; return; }
+        box.style.display = "block";
+        box.innerHTML = `<b>ホテル料金目安</b><br>${services.map(s => `${escapeHtml(s.service_name || "ホテル")}: ${Number(s.base_price || 0).toLocaleString()}円〜${s.description ? `（${escapeHtml(s.description)}）` : ""}`).join("<br>")}<br><span style="font-size:11px">実際の料金は犬種・サイズ・日数・オプションにより変わる場合があります。</span>`;
+      }catch(e){
+        console.warn(e);
+        box.style.display = "none";
+      }
+    }
+
+    async function tryAutoLoadExistingCustomer(){
+      showRegisteredBox("", false);
+
+      if(state.profile.line_id_token){
+        const found = await loadCustomer({ line_id_token: state.profile.line_id_token }, "LINE登録情報");
+        if(found) return;
+      }
+
+      const url = new URL(window.location.href);
+      const phoneFromUrl = (url.searchParams.get("phone") || "").trim();
+      if(phoneFromUrl){
+        $("phoneSearch").value = normalizePhoneText(phoneFromUrl);
+        const found = await loadCustomer({ phone: phoneForApi(phoneFromUrl), allow_phone: "1" }, "電話番号検索");
+        if(found) return;
+      }
+
+      const cache = readCustomerCache();
+      if(cache){
+        applyCachedCustomer(cache);
+        // STEP PETSALON-20B:
+        // localStorageの前回入力情報だけでは、現在のホテル申込が空になりやすい。
+        // 電話番号が分かる場合は必ずWorkerへ再確認し、owner.htmlと同じ現在申込を表示する。
+        const cachedPhone = cache.customer && cache.customer.phone ? cache.customer.phone : "";
+        if(cachedPhone){
+          await loadCustomer({ phone: phoneForApi(cachedPhone), allow_phone: "1" }, "前回入力情報の再確認");
+        }
+        return;
+      }
+
+      showRegisteredBox("初めての方はそのまま入力してください。以前に予約した方は、電話番号で登録情報を呼び出せます。", true);
+    }
+
+    async function searchCustomerByPhone(){
+      const phone = phoneForApi($("phoneSearch").value || $("phone").value || "");
+      if(!phone){
+        showError("電話番号を入力してください。");
+        return;
+      }
+      $("phoneSearch").value = normalizePhoneText($("phoneSearch").value || $("phone").value || phone);
+      const found = await loadCustomer({ phone, allow_phone: "1" }, "電話番号検索");
+      if(!found){
+        showError("登録情報が見つかりませんでした。初めての方はそのまま入力してください。");
+      }
+    }
+
+    async function loadCustomer(params, sourceLabel){
+      try{
+        showError("");
+        const query = new URLSearchParams(normalizeCustomerQueryParams(params)).toString();
+        const res = await apiGet(`/api/public/customer?${query}`);
+        if(!res.found){
+          return false;
+        }
+
+        state.customer = res.customer || null;
+        state.pets = res.pets || [];
+        state.activeReservations = Array.isArray(res.reservations) ? res.reservations : [];
+        state.activeHotels = Array.isArray(res.active_hotels) ? res.active_hotels : (Array.isArray(res.hotel_applications) ? res.hotel_applications : []);
+        state.loadedFrom = sourceLabel || "登録情報";
+        state.confirmedReuse = false;
+        state.ignoreLineProfileForSubmit = false;
+        applyExistingCustomer(state.customer, state.pets, state.loadedFrom, state.activeReservations, state.activeHotels);
+        saveCustomerCache({
+          source: sourceLabel || "public_customer",
+          customer: state.customer,
+          pets: state.pets,
+          profile: state.profile
+        });
+        return true;
+      }catch(e){
+        console.warn(e);
+        return false;
+      }
+    }
+
+    function applyExistingCustomer(customer, pets, sourceLabel, reservations = [], activeHotels = []){
+      if(!customer) return;
+
+      $("ownerName").value = customer.owner_name || "";
+      $("ownerKana").value = customer.owner_kana || "";
+      $("phone").value = customer.phone || "";
+      $("phoneSearch").value = customer.phone || "";
+      $("email").value = customer.email || "";
+
+      // Production identity stays tied to the current verified LINE ID Token.
+      state.profile.line_user_id = "";
+      if(!state.profile.line_display_name && customer.line_display_name){
+        state.profile.line_display_name = customer.line_display_name || "";
+      }
+
+      // STEP PETSALON-20B:
+      // 登録済みペットを全頭いきなり申込欄へ展開すると、
+      // 「現在の申込に追加なのか」「全頭を新規申込するのか」が分かりにくい。
+      // まずは今回預けるペットを選ばせ、選んだ子だけ入力欄へ反映する。
+      state.selectedRegisteredPetKeys = [];
+      state.appliedHotelPets = [];
+      if((pets || []).length){
+        state.petCount = 0;
+        renderPets([]);
+      }
+
+      renderRegisteredPetsBox(customer, pets || [], sourceLabel);
+      showRegisteredBox([
+        `登録済み情報を呼び出しました（${sourceLabel || "登録情報"}）。`,
+        `飼い主さま：${customer.owner_name || "-"}`,
+        `電話番号：${customer.phone || "-"}`,
+        (pets && pets.length) ? `登録ペット：${pets.map(p => petDisplayName(p.pet_name || "ペット")).join("、")}` : "登録ペット：なし"
+      ].join("\n"), false);
+
+      // STEP PETSALON-18Cの確認導線を確実に表示する。
+      renderRegisteredConfirmForHotel(customer, pets || [], sourceLabel, reservations || [], state.activeHotels || []);
+      renderCurrentHotelApplications(state.activeHotels || []);
+      updateSummary();
+    }
+
+    function applyCachedCustomer(cache){
+      const customer = cache.customer || {};
+      const pets = Array.isArray(cache.pets) ? cache.pets : [];
+      state.customer = customer;
+      state.pets = pets;
+      state.activeReservations = [];
+      state.activeHotels = [];
+      state.loadedFrom = "前回入力情報";
+      state.confirmedReuse = false;
+      state.ignoreLineProfileForSubmit = false;
+
+      if(cache.profile){
+        state.profile.line_user_id = "";
+        state.profile.line_display_name = state.profile.line_display_name || cache.profile.line_display_name || "";
+      }
+
+      applyExistingCustomer(customer, pets, "前回入力情報", [], []);
+    }
+
+
+    function renderRegisteredConfirmForHotel(customer, pets, sourceLabel, reservations, activeHotels = []){
+      const box = $("registeredConfirmBox");
+      const text = $("registeredConfirmText");
+      const list = $("existingReservationList");
+      const hasReservations = Array.isArray(reservations) && reservations.length > 0;
+      box.classList.remove("hidden");
+      box.classList.toggle("warning", hasReservations);
+
+      const hasHotels = Array.isArray(activeHotels) && activeHotels.length > 0;
+      text.textContent = [
+        `${sourceLabel || "登録情報"}を呼び出しました。`,
+        `飼い主さま：${customer.owner_name || "-"}`,
+        `電話番号：${customer.phone || "-"}`,
+        pets && pets.length ? `登録ペット：${pets.map(p => petDisplayName(p.pet_name || "ペット")).join("、")}` : "登録ペット：なし",
+        hasHotels ? "現在のホテル申込があります。上の『現在のペットホテル申込』で確認できます。" : "この情報で申し込む場合は、下のボタンを押すと『使用中』に切り替わります。"
+      ].join("\n");
+
+      if(hasReservations){
+        list.innerHTML = reservations.slice(0, 4).map(r => {
+          const petName = r.pet && r.pet.pet_name ? r.pet.pet_name : (r.pet_name || "ペット");
+          return `<div class="existing-item">📅 ${escapeHtml(r.reservation_date || "-")} ${escapeHtml(String(r.reservation_time || "").slice(0,5))}<br>${escapeHtml(petDisplayName(petName))} / ${escapeHtml(r.service_name || "予約")}</div>`;
+        }).join("");
+      }else{
+        list.innerHTML = "";
+      }
+    }
+
+    function confirmRegisteredForHotel(){
+      if(state.customer && Array.isArray(state.pets) && state.pets.length){
+        if(!getSelectedRegisteredPets().length){
+          showError("今回お預かりするペットを選んでから、新規ホテル申込へ進んでください。");
+          const target = $("registeredPetsBox");
+          if(target) target.scrollIntoView({ behavior:"smooth", block:"center" });
+          return;
+        }
+        applySelectedRegisteredPetsToForm(false);
+      }
+      state.confirmedReuse = true;
+      const box = $("registeredConfirmBox");
+      const title = box ? box.querySelector(".confirm-title") : null;
+      const btn = $("useRegisteredHotelBtn");
+
+      if(box) box.classList.add("reuse-using");
+      if(title) title.textContent = "✅ この登録済み情報を使用中です";
+      if(btn){
+        btn.textContent = "使用中：選んだペットで新規申込します";
+        btn.disabled = true;
+      }
+
+      $("registeredConfirmText").textContent = [
+        "登録済み情報を使用中です。",
+        `飼い主さま：${$("ownerName").value || "-"}`,
+        `電話番号：${$("phone").value || "-"}`,
+        "これは既存申込への追加ではなく、別日程の新規ホテル申込です。宿泊日と必要事項を確認してください。"
+      ].join("\n");
+
+      showOk("選んだペットで新規ホテル申込を開始しました。既存申込と重なる日程は送信時に止まります。");
+      const target = $("checkinDateSelect");
+      if(target) target.scrollIntoView({ behavior:"smooth", block:"center" });
+    }
+
+    function clearRegisteredForHotel(){
+      state.customer = null;
+      state.pets = [];
+      state.activeReservations = [];
+      state.activeHotels = [];
+      state.loadedFrom = "";
+      state.confirmedReuse = true;
+      state.selectedRegisteredPetKeys = [];
+      state.appliedHotelPets = [];
+      state.ignoreLineProfileForSubmit = true;
+      localStorage.removeItem(cacheKey());
+      $("registeredConfirmBox").classList.add("hidden");
+      $("registeredPetsBox").style.display = "none";
+      renderCurrentHotelApplications([]);
+      showRegisteredBox("別の飼い主さま情報で入力できます。LINE登録情報は今回の送信には使いません。", true);
+
+      ["ownerName","ownerKana","phone","phoneSearch","email","emergencyName","emergencyPhone"].forEach(id => { if($(id)) $(id).value = ""; });
+      state.petCount = 1;
+      renderPets([{}]);
+      updateSummary();
+    }
+
+    function goReservationWithRegisteredCustomer(){
+      const phone = phoneForUrl($("phone").value);
+      const qs = phone ? `?phone=${encodeURIComponent(phone)}` : "";
+      window.location.href = `index.html${qs}`;
+    }
+
+    function mapExistingPetToHotelPet(p){
+      return {
+        pet_id: p.id || p.pet_id || "",
+        pet_name: p.pet_name || "",
+        breed: p.breed || "",
+        age_label: p.age_label || "",
+        weight: p.weight || "",
+        sex: p.sex || "unknown",
+        neutered: p.neutered === true ? "true" : (p.neutered === false ? "false" : ""),
+        meal_amount: p.meal_amount || "",
+        medicine_detail: p.medicine_detail || "",
+        allergy_detail: p.allergy_detail || "",
+        health_detail: p.health_notes || p.health_detail || p.skin_condition || "",
+        caution_note: [p.personality_notes, p.dislike_notes].filter(Boolean).join(" / ")
+      };
+    }
+
+    function renderRegisteredPetsBox(customer, pets, sourceLabel){
+      const box = $("registeredPetsBox");
+      if(!pets || !pets.length){
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+
+      box.style.display = "block";
+      const activeHotels = Array.isArray(state.activeHotels) ? state.activeHotels : [];
+      const petCards = pets.map((p, idx) => {
+        const key = registeredPetKey(p, idx);
+        const hotelSummaries = hotelsForPet(p, activeHotels);
+        const status = hotelSummaries.length ? `<span class="pet-status-badge">現在申込あり</span>` : "";
+        const sub = [
+          p.breed ? `犬種：${escapeHtml(p.breed)}` : "",
+          p.age_label ? `年齢：${escapeHtml(p.age_label)}` : "",
+          p.weight ? `体重：${escapeHtml(p.weight)}kg` : "",
+          hotelSummaries.length ? `現在の申込：${hotelSummaries.map(h => `${escapeHtml(h.checkin_date || "-")}〜${escapeHtml(h.checkout_date || "-")}`).join(" / ")}` : "現在のホテル申込なし"
+        ].filter(Boolean).join("　");
+        return `
+          <label class="registered-pet-select" data-registered-pet-card="${escapeAttr(key)}">
+            <input type="checkbox" data-registered-pet-check value="${escapeAttr(key)}" />
+            <span>
+              <span class="registered-pet-main">🐾 ${escapeHtml(petDisplayName(p.pet_name || "ペット"))}${status}</span>
+              <span class="registered-pet-sub">${sub}</span>
+            </span>
+          </label>
+        `;
+      }).join("");
+
+      box.innerHTML = `
+        <div class="resume-title">今回お預かりするペットを選んでください</div>
+        <div class="muted-small">
+          ${escapeHtml(sourceLabel || "登録情報")}から登録済みペットを読み込みました。<br>
+          すでにホテル申込がある場合は、同じペット・重なる日程では新規申込できません。<br>
+          同じ日程で別のペットを追加したい場合も、新規申込ではなくサロンへ追加相談してください。
+        </div>
+        <div class="registered-pet-select-list">${petCards}</div>
+        <div class="pet-selection-actions">
+          <button class="btn ok small" type="button" id="applySelectedRegisteredPetsBtn">選んだペットを申込欄に反映</button>
+          <button class="btn secondary small" type="button" data-hotel-consult="current">変更・追加相談文をコピー</button>
+        </div>
+        <div class="selection-warning" id="petSelectionWarning" style="display:none"></div>
+      `;
+      syncRegisteredPetSelectionState();
+    }
+
+    function registeredPetKey(p, idx){
+      return String(p.id || p.pet_id || `${normalizePetNameForCompare(p.pet_name)}_${idx}`);
+    }
+
+    function getSelectedRegisteredPets(){
+      const checked = [...document.querySelectorAll("[data-registered-pet-check]:checked")].map(el => el.value);
+      state.selectedRegisteredPetKeys = checked;
+      const pets = Array.isArray(state.pets) ? state.pets : [];
+      return pets.filter((p, idx) => checked.includes(registeredPetKey(p, idx)));
+    }
+
+    function syncRegisteredPetSelectionState(){
+      const checkedPets = getSelectedRegisteredPets();
+      document.querySelectorAll("[data-registered-pet-card]").forEach(card => {
+        const input = card.querySelector("[data-registered-pet-check]");
+        card.classList.toggle("checked", Boolean(input && input.checked));
+      });
+      const warning = $("petSelectionWarning");
+      if(warning){
+        if(!checkedPets.length){
+          warning.style.display = "block";
+          warning.textContent = "まだ今回お預かりするペットが選ばれていません。多頭飼いの場合も、今回預ける子だけを選んでください。";
+        }else{
+          warning.style.display = "none";
+          warning.textContent = "";
+        }
+      }
+    }
+
+    function applySelectedRegisteredPetsToForm(showMessage){
+      const selected = getSelectedRegisteredPets();
+      if(!selected.length){
+        showError("今回お預かりするペットを選択してください。");
+        return false;
+      }
+      const mappedPets = selected.slice(0, state.maxPets).map(mapExistingPetToHotelPet);
+      state.petCount = mappedPets.length;
+      state.appliedHotelPets = mappedPets.map(p => ({ ...p }));
+      renderPets(mappedPets);
+
+      // STEP PETSALON-20F:
+      // renderPets() 内の再描画後も、選択済みペット情報を確実に保持する。
+      // スマホ実機で「申込欄には反映済みなのに、送信前確認だけ未入力」と見える事故を防ぐ。
+      state.appliedHotelPets = mappedPets.map(p => ({ ...p }));
+      markReviewDirty();
+      updateSummary();
+      if(showMessage){
+        showOk(`${mappedPets.map(p => petDisplayName(p.pet_name || "ペット")).join("、")}を申込欄に反映しました。送信前確認にもペット情報が表示されます。`);
+      }
+      const target = $("petList");
+      if(target && showMessage) target.scrollIntoView({ behavior:"smooth", block:"start" });
+      return true;
+    }
+
+    function hotelsForPet(p, hotels){
+      const name = normalizePetNameForCompare(p.pet_name);
+      const id = String(p.id || p.pet_id || "");
+      return (hotels || []).filter(h => ["requested","confirmed","checked_in"].includes(h.status || "requested") && Array.isArray(h.pets) && h.pets.some(hp => {
+        const hpId = String(hp.pet_id || hp.id || "");
+        const hpName = normalizePetNameForCompare(hp.pet_name);
+        return (id && hpId && id === hpId) || (name && hpName && name === hpName);
+      }));
+    }
+
+    function copyHotelConsultText(kind){
+      const customerName = $("ownerName")?.value || state.customer?.owner_name || "";
+      const phone = phoneForApi($("phone")?.value || state.customer?.phone || "");
+      const hotels = Array.isArray(state.activeHotels) ? state.activeHotels.filter(h => ["requested","confirmed","checked_in"].includes(h.status || "requested")) : [];
+      const hotelLines = hotels.map(h => {
+        const pets = Array.isArray(h.pets) ? h.pets.map(p => petDisplayName(p.pet_name || "ペット")).join("、") : "対象ペット";
+        return `・${h.checkin_date || "-"}〜${h.checkout_date || "-"} ${pets}`;
+      }).join("\n");
+      const text = [
+        `${customerName || "お客様"}、ペットホテルのお申込みについて確認させてください。`,
+        phone ? `電話番号：${phone}` : "",
+        hotelLines ? `現在の申込：\n${hotelLines}` : "",
+        "変更・キャンセル、または同じ日程への別ペット追加をご希望の場合は、このLINEにご返信ください。"
+      ].filter(Boolean).join("\n");
+      navigator.clipboard?.writeText(text).then(() => showOk("ホテル変更・追加相談文をコピーしました。LINE公式チャットに貼り付けて送れます。"));
+    }
+
+    function showRegisteredBox(message, isNoticeOnly){
+      const box = $("registeredBox");
+      if(!message){
+        box.style.display = "none";
+        box.textContent = "";
+        return;
+      }
+      box.style.display = "block";
+      box.style.background = isNoticeOnly ? "#fffaf4" : "linear-gradient(135deg,#eefaf5,#fffdf9)";
+      box.style.borderColor = isNoticeOnly ? "var(--line)" : "#cce9db";
+      box.textContent = message;
+    }
+
+    function setDefaultDates(){
+      const today = todayYmd();
+      $("checkinDate").value = today;
+      $("checkoutDate").value = addDays(today, 1);
+      fillHotelDateSelects();
+      syncCheckoutDateWithCheckin(false);
+    }
+
+    function fillHotelDateSelects(){
+      const today = todayYmd();
+      fillDateSelect({
+        selectId: "checkinDateSelect",
+        startDate: today,
+        days: 60,
+        selectedDate: $("checkinDate").value || today
+      });
+      $("checkinDate").value = $("checkinDateSelect").value || today;
+      refreshCheckoutDateOptions(false);
+    }
+
+    function refreshCheckoutDateOptions(showNotice){
+      const today = todayYmd();
+      const checkin = $("checkinDate").value || today;
+      const previousCheckout = $("checkoutDate").value || addDays(checkin, 1);
+      const adjusted = previousCheckout < checkin ? checkin : previousCheckout;
+
+      fillDateSelect({
+        selectId: "checkoutDateSelect",
+        startDate: checkin,
+        days: 61,
+        selectedDate: adjusted
+      });
+
+      $("checkoutDate").value = $("checkoutDateSelect").value || checkin;
+
+      if(showNotice && previousCheckout < checkin){
+        showOk("チェックアウト日はチェックイン日以降から選ぶ形にしました。");
+      }
+    }
+
+    function fillDateSelect({ selectId, startDate, days, selectedDate }){
+      const select = $(selectId);
+      if(!select) return;
+
+      const options = [];
+      for(let i = 0; i < days; i++){
+        const date = addDays(startDate, i);
+        options.push(`<option value="${date}">${formatDateOption(date)}</option>`);
+      }
+      select.innerHTML = options.join("");
+
+      const endDate = addDays(startDate, days - 1);
+      const safeSelected = selectedDate && selectedDate >= startDate && selectedDate <= endDate
+        ? selectedDate
+        : startDate;
+      select.value = safeSelected;
+    }
+
+    function formatDateOption(ymd){
+      const today = todayYmd();
+      const tomorrow = addDays(today, 1);
+      const d = new Date(`${ymd}T00:00:00+09:00`);
+      const weekdays = ["日", "月", "火", "水", "木", "金", "土"];
+      const label = `${ymd}（${weekdays[d.getDay()]}）`;
+      if(ymd === today) return `${label} 今日`;
+      if(ymd === tomorrow) return `${label} 明日`;
+      return label;
+    }
+
+    function syncCheckoutDateWithCheckin(showNotice){
+      const today = todayYmd();
+      const checkin = $("checkinDate").value || today;
+      const checkout = $("checkoutDate").value || checkin;
+
+      if(checkout < checkin){
+        $("checkoutDate").value = checkin;
+        if($("checkoutDateSelect")) $("checkoutDateSelect").value = checkin;
+        if(showNotice){
+          showOk("チェックアウト日はチェックイン日以降に自動調整しました。");
+        }
+      }
+    }
+
+    function fillTimeOptions(){
+      const times = ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00"];
+      $("checkinTime").innerHTML = times.map(t => `<option value="${t}">${t}</option>`).join("");
+      $("checkoutTime").innerHTML = times.map(t => `<option value="${t}">${t}</option>`).join("");
+      $("checkinTime").value = "10:00";
+      $("checkoutTime").value = "10:00";
+    }
+
+    function addPet(){
+      if(state.petCount >= state.maxPets){
+        showError(`一度に申込できる頭数は最大${state.maxPets}頭までです。`);
+        return;
+      }
+      state.petCount++;
+      renderPets();
+      updateSummary();
+    }
+
+    function removePet(index){
+      if(state.petCount <= 1) return;
+      const current = collectPets();
+      current.splice(index, 1);
+      state.petCount--;
+      renderPets(current);
+      updateSummary();
+    }
+
+    function renderPets(existing = null){
+      const values = existing || collectPets();
+      const count = Math.max(0, state.petCount);
+      let html = "";
+
+      if(count === 0){
+        state.appliedHotelPets = [];
+        $("petList").innerHTML = `<div class="notice">今回お預かりするペットを選択してから、上の「選んだペットを申込欄に反映」を押してください。選択した子だけ入力欄に表示されます。</div>`;
+        updateAddPetButton();
+        return;
+      }
+
+      for(let i=0; i<count; i++){
+        const v = values[i] || {};
+        html += `
+          <div class="pet-card" data-pet-index="${i}">
+            <input type="hidden" data-pet-field="pet_id" value="${escapeAttr(v.pet_id || "")}" />
+            <div class="pet-head">
+              <div class="pet-title">${i + 1}頭目の情報</div>
+              ${i > 0 ? `<button class="btn danger small" type="button" onclick="removePet(${i})">この申込から外す</button>` : ""}
+            </div>
+
+            <div class="grid three">
+              <div>
+                <label>ペット名<span class="req">必須</span></label>
+                <input data-pet-field="pet_name" value="${escapeAttr(v.pet_name || "")}" placeholder="例：モコ" />
+              </div>
+              <div>
+                <label>犬種</label>
+                <input data-pet-field="breed" value="${escapeAttr(v.breed || "")}" placeholder="例：トイプードル" />
+              </div>
+              <div>
+                <label>年齢</label>
+                <input data-pet-field="age_label" value="${escapeAttr(v.age_label || "")}" placeholder="例：3歳" />
+              </div>
+              <div>
+                <label>体重 kg</label>
+                <input data-pet-field="weight" value="${escapeAttr(v.weight || "")}" placeholder="例：3.8" inputmode="decimal" />
+              </div>
+              <div>
+                <label>性別</label>
+                <select data-pet-field="sex">
+                  ${option("unknown","未選択",v.sex)}
+                  ${option("male","男の子",v.sex)}
+                  ${option("female","女の子",v.sex)}
+                </select>
+              </div>
+              <div>
+                <label>避妊・去勢</label>
+                <select data-pet-field="neutered">
+                  ${option("","未選択",v.neutered)}
+                  ${option("true","済み",v.neutered)}
+                  ${option("false","未実施",v.neutered)}
+                </select>
+              </div>
+            </div>
+
+            <div class="notice" style="margin:14px 0 12px">
+              ここから下は、通常のトリミング予約ではなく、ペットホテル宿泊時だけ確認する内容です。
+            </div>
+
+            <div class="grid">
+              <div>
+                <label>宿泊中のごはん量</label>
+                <input data-pet-field="meal_amount" value="${escapeAttr(v.meal_amount || "")}" placeholder="例：朝晩30gずつ / 持参フードあり" />
+              </div>
+              <div>
+                <label>宿泊中のお薬</label>
+                <input data-pet-field="medicine_detail" value="${escapeAttr(v.medicine_detail || "")}" placeholder="例：なし / 朝1錠" />
+              </div>
+              <div>
+                <label>アレルギー・食べられないもの</label>
+                <input data-pet-field="allergy_detail" value="${escapeAttr(v.allergy_detail || "")}" placeholder="例：なし / 鶏肉NG" />
+              </div>
+              <div>
+                <label>宿泊前の健康状態</label>
+                <input data-pet-field="health_detail" value="${escapeAttr(v.health_detail || "")}" placeholder="例：良好 / 皮膚が弱い" />
+              </div>
+            </div>
+
+            <label>宿泊中の注意点</label>
+            <textarea data-pet-field="caution_note" placeholder="例：他の犬が苦手、ケージが少し苦手、寂しがり">${escapeHtml(v.caution_note || "")}</textarea>
+          </div>
+        `;
+      }
+
+      $("petList").innerHTML = html;
+      state.appliedHotelPets = collectPets();
+      updateAddPetButton();
+    }
+
+    function updateAddPetButton(){
+      const btn = $("addPetBtn");
+      if(!btn) return;
+
+      if(state.petCount <= 0){
+        btn.style.display = "none";
+        btn.disabled = true;
+        btn.textContent = "＋ 2頭目を追加";
+        return;
+      }
+
+      btn.style.display = "inline-flex";
+      const next = state.petCount + 1;
+      btn.textContent = state.petCount >= state.maxPets
+        ? `最大${state.maxPets}頭まで入力済み`
+        : `＋ ${next}頭目を追加`;
+      btn.disabled = state.petCount >= state.maxPets;
+    }
+
+    // 20C版の一部処理で古い関数名が残っても画面を止めない安全網。
+    function updateAddButton(){
+      updateAddPetButton();
+    }
+
+    function collectPets(){
+      const cards = [...document.querySelectorAll("#petList .pet-card")];
+      const pets = cards.map(card => readPetCardData(card)).filter(p => isPetDataPresent(p));
+
+      // STEP PETSALON-20F:
+      // 1) まず画面上の申込欄から読む
+      // 2) 申込欄がスマホ再描画などで読めない場合は、反映済みペット情報を使う
+      // 3) それでも無い場合は、チェック済みの登録ペットから最低限の情報を作る
+      if(pets.length){
+        state.appliedHotelPets = pets.map(p => ({ ...p }));
+        return pets;
+      }
+
+      if(Array.isArray(state.appliedHotelPets) && state.appliedHotelPets.length){
+        return state.appliedHotelPets.map(p => ({ ...p }));
+      }
+
+      const checkedRegisteredPets = getCheckedRegisteredPetsForSummary();
+      if(checkedRegisteredPets.length){
+        const mapped = checkedRegisteredPets.slice(0, state.maxPets).map(mapExistingPetToHotelPet);
+        state.appliedHotelPets = mapped.map(p => ({ ...p }));
+        return mapped;
+      }
+
+      return [];
+    }
+
+    function readPetCardData(card){
+      const data = {};
+      card.querySelectorAll("[data-pet-field]").forEach(el => {
+        data[el.dataset.petField] = el.value;
+      });
+      return data;
+    }
+
+    function isPetDataPresent(p){
+      if(!p) return false;
+      return [
+        p.pet_id, p.pet_name, p.breed, p.age_label, p.weight, p.sex, p.neutered,
+        p.meal_amount, p.medicine_detail, p.allergy_detail, p.health_detail, p.caution_note
+      ].some(v => String(v || "").trim() !== "");
+    }
+
+    function getCheckedRegisteredPetsForSummary(){
+      const checked = [...document.querySelectorAll("[data-registered-pet-check]:checked")].map(el => el.value);
+      if(!checked.length) return [];
+      state.selectedRegisteredPetKeys = checked;
+      const pets = Array.isArray(state.pets) ? state.pets : [];
+      return pets.filter((p, idx) => checked.includes(registeredPetKey(p, idx)));
+    }
+
+
+    function resetReviewState(message){
+      state.reviewConfirmed = false;
+      const submitBtn = $("submitBtn");
+      if(submitBtn) submitBtn.disabled = true;
+      const box = $("summaryBox");
+      if(box){
+        box.textContent = message || "必要事項を入力後、『内容を再確認』を押すと送信前確認が表示されます。";
+        box.dataset.reviewReady = "0";
+      }
+    }
+
+    function markReviewDirty(){
+      if(state.reviewConfirmed){
+        resetReviewState("入力内容が変更されました。もう一度『内容を再確認』を押すと、送信前確認が更新されます。");
+      }
+    }
+
+    function focusValidationTarget(fieldId){
+      if(!fieldId) return;
+      const el = $(fieldId);
+      if(!el) return;
+      el.scrollIntoView({ behavior:"smooth", block:"center" });
+      if(typeof el.focus === "function") setTimeout(() => el.focus({ preventScroll:true }), 250);
+    }
+
+    function reviewHotelApplication(){
+      try{
+        showError("");
+        showOk("");
+        syncCheckoutDateWithCheckin(false);
+        const payload = buildPayload();
+        if(state.customer && !state.confirmedReuse){
+          throw validationError("登録済み情報が見つかっています。先に『選んだペットで新規申込へ』を押して、使用中にしてください。", "registeredConfirmBox");
+        }
+        validatePayload(payload);
+        state.reviewConfirmed = true;
+        updateSummary();
+        const submitBtn = $("submitBtn");
+        if(submitBtn) submitBtn.disabled = false;
+        showOk("送信前確認が完了しました。内容に問題なければ『ホテル申込を送信する』を押してください。");
+        const summary = $("summaryBox");
+        if(summary) summary.scrollIntoView({ behavior:"smooth", block:"center" });
+      }catch(e){
+        console.error(e);
+        resetReviewState("入力が不足しています。赤い案内に従って必要項目を入力してください。入力が完了するまで、送信前確認の内容は表示されません。");
+        showError(e.message || "入力内容を確認してください。");
+        focusValidationTarget(e.fieldId);
+      }
+    }
+
+    function buildPayload(){
+      if($("checkinDateSelect")) $("checkinDate").value = $("checkinDateSelect").value || $("checkinDate").value;
+      if($("checkoutDateSelect")) $("checkoutDate").value = $("checkoutDateSelect").value || $("checkoutDate").value;
+      return {
+        shop_code: CONFIG.SHOP_CODE,
+        line_id_token: state.ignoreLineProfileForSubmit ? "" : state.profile.line_id_token,
+          line_user_id: "",
+        line_display_name: state.ignoreLineProfileForSubmit ? "" : state.profile.line_display_name,
+        owner_name: $("ownerName").value.trim(),
+        owner_kana: $("ownerKana").value.trim(),
+        phone: phoneForApi($("phone").value),
+        email: $("email").value.trim(),
+        checkin_date: $("checkinDate").value,
+        checkin_time: $("checkinTime").value,
+        checkout_date: $("checkoutDate").value,
+        checkout_time: $("checkoutTime").value,
+        pickup_note: $("pickupNote").value.trim(),
+        meal_note: "",
+        medicine_note: "",
+        allergy_note: "",
+        health_note: "",
+        personality_note: "",
+        emergency_contact_name: $("emergencyName").value.trim(),
+        emergency_contact_phone: phoneForApi($("emergencyPhone").value),
+        vaccine_confirmed: $("vaccineConfirmed").checked,
+        rabies_confirmed: $("rabiesConfirmed").checked,
+        terms_accepted: $("termsAccepted").checked,
+        request_note: $("requestNote").value.trim(),
+        pets: collectPets()
+      };
+    }
+
+    function updateSummary(){
+      const box = $("summaryBox");
+      if(!state.reviewConfirmed){
+        if(box && box.dataset.reviewReady !== "0"){
+          box.textContent = "必要事項を入力後、『内容を再確認』を押すと送信前確認が表示されます。";
+          box.dataset.reviewReady = "0";
+        }
+        return;
+      }
+      const p = buildPayload();
+      const pets = p.pets.map((pet, i) => {
+        const optionalLines = [
+          pet.meal_amount ? `ごはん：${pet.meal_amount}` : "",
+          pet.medicine_detail ? `お薬：${pet.medicine_detail}` : "",
+          pet.allergy_detail ? `アレルギー：${pet.allergy_detail}` : "",
+          pet.health_detail ? `健康状態：${pet.health_detail}` : "",
+          pet.caution_note ? `宿泊中の注意点：${pet.caution_note}` : ""
+        ].filter(Boolean);
+        return [
+          `【${i + 1}頭目】${petDisplayName(pet.pet_name || "未入力")}`,
+          `犬種：${pet.breed || "未入力"} / 年齢：${pet.age_label || "未入力"} / 体重：${pet.weight || "未入力"}kg`,
+          ...(optionalLines.length ? optionalLines : ["ホテル宿泊メモ：未入力"])
+        ].join("\n");
+      }).join("\n\n");
+
+      box.dataset.reviewReady = "1";
+      box.textContent = [
+        "【新規ホテル申込】",
+        `飼い主さま：${p.owner_name || "未入力"}`,
+        `電話番号：${p.phone || "未入力"}`,
+        `お預かり：${p.checkin_date || "未入力"} ${p.checkin_time || ""}`,
+        `お迎え：${p.checkout_date || "未入力"} ${p.checkout_time || ""}`,
+        `緊急連絡先：${p.emergency_contact_phone || "未入力"}`,
+        "",
+        pets || "ペット情報：未入力",
+        "",
+        p.request_note ? `その他希望：${p.request_note}` : "その他希望：なし",
+        "",
+        `確認事項：${p.terms_accepted ? "同意済み" : "未同意"}`
+      ].join("\n");
+    }
+
+    async function submitHotelApplication(){
+      try{
+        showError("");
+        showOk("");
+        syncCheckoutDateWithCheckin(false);
+
+        const payload = buildPayload();
+        if(!state.reviewConfirmed){
+          throw validationError("先に『内容を再確認』を押して、送信前確認を完了してください。", "reviewBtn");
+        }
+        if(state.customer && !state.confirmedReuse){
+          throw new Error("登録済み情報が見つかっています。誤送信を防ぐため、先に上部の『この情報でホテル申込をはじめる』ボタンを押して、使用中にしてください。");
+        }
+        validatePayload(payload);
+
+        $("submitBtn").disabled = true;
+        $("submitBtn").textContent = "送信中...";
+
+        const res = await apiPost("/api/hotel/applications/create", payload);
+        saveCustomerCache({
+          source: "hotel_application",
+          customer: res.customer || {
+            owner_name: payload.owner_name,
+            owner_kana: payload.owner_kana,
+            phone: payload.phone,
+            email: payload.email,
+            line_user_id: "",
+            line_display_name: payload.line_display_name
+          },
+          pets: payload.pets,
+          profile: state.profile
+        });
+
+        if(res.application){
+          state.activeHotels = [res.application, ...(state.activeHotels || [])];
+          renderCurrentHotelApplications(state.activeHotels);
+        }
+        resetReviewState("ホテル申込を受け付けました。次に別日程で申し込む場合は、必要事項を確認してから『内容を再確認』を押してください。");
+        showOk("別日程の新規ホテル申込を受け付けました。上部の『現在のペットホテル申込』とペット会員証で確認できます。");
+        window.scrollTo({ top:0, behavior:"smooth" });
+
+      }catch(e){
+        console.error(e);
+        showError(e.message || "送信に失敗しました。");
+      }finally{
+        $("submitBtn").disabled = !state.reviewConfirmed;
+        $("submitBtn").textContent = "ホテル申込を送信する";
+      }
+    }
+
+    function renderCurrentHotelApplications(hotels){
+      const box = $("currentHotelsBox");
+      const text = $("currentHotelsText");
+      const list = $("currentHotelsList");
+      if(!box || !text || !list) return;
+
+      const active = Array.isArray(hotels) ? hotels.filter(h => isActiveHotelApplicationStatus(h.status)) : [];
+      if(!active.length){
+        box.classList.remove("show");
+        text.textContent = state.customer
+          ? "現在のホテル申込はありません。別日程で新規申込できます。"
+          : "現在のホテル申込を確認するには、LINE内で開くか電話番号で登録情報を確認してください。";
+        list.innerHTML = "";
+        return;
+      }
+
+      box.classList.add("show");
+      text.textContent = "現在受付中・確定済み・お預かり中のホテル申込です。変更やキャンセルはLINEまたは電話でサロンへご相談ください。同じペットで期間が重なる申込は送信できません。";
+      list.innerHTML = active.map(h => {
+        const pets = Array.isArray(h.pets) ? h.pets : [];
+        const petNames = pets.length ? pets.map(p => `${escapeHtml(petDisplayName(p.pet_name || "ペット"))}`).join("、") : "対象ペット未取得";
+        return `
+          <div class="hotel-card">
+            <div class="hotel-card-top">
+              <div>
+                <div class="hotel-date">${escapeHtml(h.checkin_date || "-")} ${escapeHtml(hm(h.checkin_time || ""))}<br>〜 ${escapeHtml(h.checkout_date || "-")} ${escapeHtml(hm(h.checkout_time || ""))}</div>
+                <div class="hotel-pets">${petNames}</div>
+              </div>
+              <span class="hotel-status ${escapeHtml(h.status || "requested")}">${hotelStatusLabel(h.status)}</span>
+            </div>
+            <div class="hotel-action-note">この申込の変更・キャンセル、同じ日程への別ペット追加は、新規申込ではなくサロンへ相談してください。</div>
+            <div class="hotel-card-actions">
+              <button class="btn secondary small" type="button" data-hotel-consult="${escapeAttr(h.id || "current")}">変更・追加相談文をコピー</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function hotelStatusLabel(status){
+      return {
+        requested:"申込受付中",
+        confirmed:"確定済み",
+        checked_in:"お預かり中",
+        checked_out:"お迎え済み",
+        cancelled:"キャンセル",
+        "申込受付中":"申込受付中",
+        "確認待ち":"確認待ち",
+        "確認済み":"確認済み",
+        "確定済み":"確定済み",
+        "お預かり中":"お預かり中",
+        "その場で申込済み":"申込受付中"
+      }[status] || status || "申込受付中";
+    }
+
+    function clearFieldErrors(){
+      document.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error'));
+    }
+
+    function markField(id){
+      const el = $(id);
+      if(el) el.classList.add('field-error');
+    }
+
+    function validationError(message, fieldId){
+      if(fieldId) markField(fieldId);
+      const err = new Error(message);
+      err.fieldId = fieldId;
+      return err;
+    }
+
+    function validatePayload(p){
+      clearFieldErrors();
+      if(!p.owner_name) throw validationError("飼い主さま氏名を入力してください。", "ownerName");
+      if(!p.phone) throw validationError("電話番号を入力してください。", "phone");
+      if(!p.checkin_date) throw validationError("チェックイン日を選択してください。", "checkinDateSelect");
+      if(!p.checkout_date) throw validationError("チェックアウト日を選択してください。", "checkoutDateSelect");
+      if(p.checkout_date < p.checkin_date) throw validationError("チェックアウト日はチェックイン日以降を選択してください。", "checkoutDateSelect");
+      if(!p.emergency_contact_phone) throw validationError("緊急連絡先の電話番号を入力してください。", "emergencyPhone");
+      if(!p.terms_accepted) throw validationError("お預かり確認事項への同意が必要です。", "termsAccepted");
+      if(!p.pets.length) throw validationError("今回お預かりするペットを選び、『選んだペットを申込欄に反映』を押してください。", "registeredPetsBox");
+      p.pets.forEach((pet, i) => {
+        if(!pet.pet_name || !pet.pet_name.trim()) throw new Error(`${i + 1}頭目のペット名を入力してください。`);
+      });
+      if(state.customer && Array.isArray(state.pets) && state.pets.length && !state.selectedRegisteredPetKeys.length){
+        throw new Error("登録済みのお客様です。多頭飼いの誤申込を防ぐため、今回お預かりするペットを選択してください。");
+      }
+      validateNoHotelOverlapOnClient(p);
+    }
+
+    function validateNoHotelOverlapOnClient(payload){
+      const activeHotels = Array.isArray(state.activeHotels)
+        ? state.activeHotels.filter(h => isActiveHotelApplicationStatus(h.status))
+        : [];
+      if(!activeHotels.length) return;
+
+      const newStart = hotelDateTimeMsClient(payload.checkin_date, payload.checkin_time || "10:00");
+      let newEnd = hotelDateTimeMsClient(payload.checkout_date, payload.checkout_time || "10:00");
+      if(!Number.isFinite(newEnd) || newEnd <= newStart) newEnd = newStart + 24 * 60 * 60 * 1000;
+
+      const incomingPetNames = new Set((payload.pets || [])
+        .map(p => normalizePetNameForCompare(p.pet_name))
+        .filter(Boolean));
+
+      for(const hotel of activeHotels){
+        const oldStart = hotelDateTimeMsClient(hotel.checkin_date, hotel.checkin_time || "10:00");
+        let oldEnd = hotelDateTimeMsClient(hotel.checkout_date, hotel.checkout_time || "10:00");
+        if(!Number.isFinite(oldEnd) || oldEnd <= oldStart) oldEnd = oldStart + 24 * 60 * 60 * 1000;
+        if(!hotelPeriodsOverlapClient(newStart, newEnd, oldStart, oldEnd)) continue;
+
+        const pets = Array.isArray(hotel.pets) ? hotel.pets : [];
+        const hitPet = pets.find(p => incomingPetNames.has(normalizePetNameForCompare(p.pet_name)));
+        if(hitPet){
+          throw new Error(`${petDisplayName(hitPet.pet_name || "このペット")}は、すでに ${hotel.checkin_date || "-"} ${hm(hotel.checkin_time || "")}〜${hotel.checkout_date || "-"} ${hm(hotel.checkout_time || "")} のホテル申込があります。期間が重ならない日程を選択してください。`);
+        }
+        if(state.customer){
+          const existingPetNames = pets.length ? pets.map(p => petDisplayName(p.pet_name || "ペット")).join("、") : "別のペット";
+          throw new Error(`同じ期間に既存のホテル申込があります（${hotel.checkin_date || "-"}〜${hotel.checkout_date || "-"} / ${existingPetNames}）。同じ日程で別のペットを追加したい場合は、新規申込ではなくサロンへ追加相談してください。`);
+        }
+      }
+    }
+
+    function hotelDateTimeMsClient(date, time){
+      if(!date) return NaN;
+      const t = hm(time || "00:00") || "00:00";
+      return new Date(`${date}T${t}:00+09:00`).getTime();
+    }
+
+    function hotelPeriodsOverlapClient(startA, endA, startB, endB){
+      return Number.isFinite(startA) && Number.isFinite(endA) && Number.isFinite(startB) && Number.isFinite(endB)
+        && startA < endB && startB < endA;
+    }
+
+    function normalizePetNameForCompare(name){
+      return String(name || "")
+        .replace(/[\s　]/g, "")
+        .replace(/ちゃん$/g, "")
+        .toLowerCase();
+    }
+
+    async function apiGet(path){
+      const url = new URL(CONFIG.WORKER_BASE_URL + path);
+      url.searchParams.set("shop_code", CONFIG.SHOP_CODE);
+      // Product Ready R2: bearer identity never travels in a URL.
+      url.searchParams.delete("line_id_token");
+      url.searchParams.delete("line_user_id");
+      const headers = {};
+      if(state.profile.line_id_token) headers["X-Line-ID-Token"] = state.profile.line_id_token;
+      const res = await fetch(url.toString(), { headers, cache:"no-store" });
+      const json = await res.json().catch(() => null);
+      if(!res.ok || !json || json.ok === false){
+        const detail = typeof json?.detail === "string" ? json.detail : (json?.detail?.message || json?.detail?.hint || "");
+        throw new Error(detail || json?.error || json?.message || `APIエラー ${res.status}`);
+      }
+      return json;
+    }
+
+    async function apiPost(path, body){
+      const payload = { shop_code: CONFIG.SHOP_CODE, ...(body || {}) };
+      delete payload.line_id_token;
+      delete payload.line_user_id;
+      const headers = { "Content-Type":"application/json" };
+      if(state.profile.line_id_token) headers["X-Line-ID-Token"] = state.profile.line_id_token;
+      const res = await fetch(CONFIG.WORKER_BASE_URL + path, {
+        method:"POST",
+        headers,
+        body: JSON.stringify(payload),
+        cache:"no-store"
+      });
+      const json = await res.json().catch(() => null);
+      if(!res.ok || !json || json.ok === false){
+        const detail = typeof json?.detail === "string" ? json.detail : (json?.detail?.message || json?.detail?.hint || "");
+        throw new Error(detail || json?.error || json?.message || `APIエラー ${res.status}`);
+      }
+      return json;
+    }
+
+    function formatApiError(json, status){
+      if(json?.detail?.response?.message) return json.detail.response.message;
+      if(json?.detail?.response?.hint) return json.detail.response.hint;
+      return json?.error || json?.message || `APIエラー ${status}`;
+    }
+
+    function showError(msg){
+      const el = $("errorBox");
+      if(!msg){ el.style.display = "none"; el.textContent = ""; return; }
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function showOk(msg){
+      const el = $("okBox");
+      if(!msg){ el.style.display = "none"; el.textContent = ""; return; }
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+
+    function cacheKey(){
+      return `dpro_pet_salon_customer_cache_${CONFIG.SHOP_CODE}`;
+    }
+
+    function readCustomerCache(){
+      try{
+        const raw = localStorage.getItem(cacheKey());
+        if(!raw) return null;
+        const data = JSON.parse(raw);
+        if(!data || !data.customer) return null;
+        return data;
+      }catch(e){
+        console.warn(e);
+        return null;
+      }
+    }
+
+    function saveCustomerCache(data){
+      try{
+        const customer = data.customer || {};
+        const pets = Array.isArray(data.pets) ? data.pets : [];
+        if(!customer.owner_name && !customer.phone && pets.length === 0) return;
+        localStorage.setItem(cacheKey(), JSON.stringify({
+          saved_at: new Date().toISOString(),
+          source: data.source || "unknown",
+          profile: data.profile || {},
+          customer,
+          pets
+        }));
+      }catch(e){
+        console.warn(e);
+      }
+    }
+
+    function option(value, label, current){
+      return `<option value="${value}" ${String(current ?? "") === String(value) ? "selected" : ""}>${label}</option>`;
+    }
+
+    function todayYmd(){
+      const now = new Date();
+      const jst = new Date(now.toLocaleString("en-US", { timeZone:"Asia/Tokyo" }));
+      return `${jst.getFullYear()}-${String(jst.getMonth()+1).padStart(2,"0")}-${String(jst.getDate()).padStart(2,"0")}`;
+    }
+
+    function addDays(ymd, days){
+      const d = new Date(`${ymd}T00:00:00+09:00`);
+      d.setDate(d.getDate() + days);
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    }
+
+    function hm(v){
+      const s = String(v || "").trim();
+      if(!s) return "";
+      const m = s.match(/^(\d{1,2}):(\d{2})/);
+      if(m){
+        return `${m[1].padStart(2, "0")}:${m[2]}`;
+      }
+      return s;
+    }
+
+    function escapeHtml(value){
+      return String(value ?? "").replace(/[&<>"']/g, s => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[s]));
+    }
+
+    function petDisplayName(name){
+      const raw = String(name || "ペット").trim();
+      if(!raw) return "ペットちゃん";
+      return /(ちゃん|くん|君|さん|様)$/.test(raw) ? raw : `${raw}ちゃん`;
+    }
+
+    function escapeAttr(value){
+      return escapeHtml(value).replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
