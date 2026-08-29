@@ -1,4 +1,4 @@
-// STEP PETSALON-BRUSHUP-7 + DPRO-AUTH-5-R5 + DPRO-TUTORIAL-PHASE4-R2-NO-OVERLAP + DPRO-GUIDE-CENTER-PHASE5-V1 + PRODUCT-READY-R2
+// STEP PETSALON-BRUSHUP-7 + DPRO-AUTH-5-R5 + DPRO-TUTORIAL-BATCH08-R3 + DPRO-GUIDE-CENTER-PHASE5-V1 + PRODUCT-READY-R2
 window.DPRO_PETSALON_CONFIG = Object.freeze({
   SHOP_CODE: "pet_salon_demo",
   LEGACY_WORKER_BASE_URL: "https://dpro-pet-salon-api.dpromstk2000.workers.dev",
@@ -54,9 +54,8 @@ window.DPRO_PETSALON_CONFIG = Object.freeze({
   }
 })();
 
-// DPRO TUTORIAL PHASE 4:
-// owner.html only. The existing owner business logic remains untouched.
-// Guide IDs are bound additively at runtime from stable selectors.
+// DPRO TUTORIAL BATCH-08 R3:
+// owner.html only. Exactly 10 read-only/UI-only First10 steps.
 (() => {
   "use strict";
   const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
@@ -64,7 +63,7 @@ window.DPRO_PETSALON_CONFIG = Object.freeze({
   if (window.__DPRO_PETSALON_TUTORIAL_ASSETS_REQUESTED__) return;
   window.__DPRO_PETSALON_TUTORIAL_ASSETS_REQUESTED__ = true;
 
-  const version = "PETSALON-TUTORIAL-V1.0-PHASE4-R2-NO-OVERLAP-20260822";
+  const version = "PETSALON-B08-R3-FIRST10-V1.0-20260829";
   if (!document.querySelector('link[data-dpro-tutorial-style]')) {
     const link = document.createElement("link");
     link.rel = "stylesheet";
