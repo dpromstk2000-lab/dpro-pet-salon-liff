@@ -1,5 +1,5 @@
 /* DPRO TUTORIAL STANDARD V1.1 / PETSALON BATCH-08 R3
- * Version: PETSALON-B08-R3-FIRST10-RUNTIME-V1.0-20260829
+ * Version: PETSALON-B08-R3-FIRST10-RUNTIME-V1.2-20260829
  * Safety: UI visibility/tab navigation only; no fetch; no form submit; no business-action auto click.
  */
 (() => {
@@ -111,6 +111,8 @@
     box.querySelector("button")?.focus();
   }
   function launcherFocus(){try{document.getElementById("dproTutorialLauncher")?.focus();}catch{}}
+  function rememberReturnFocus(){const active=document.activeElement;state.lastFocus=active?.closest?.("#dproTutorialWelcome")?document.getElementById("dproTutorialLauncher"):active;}
+  function restoreReturnFocus(){try{state.lastFocus?.focus?.();}catch{}const active=document.activeElement;if(!state.lastFocus||active!==state.lastFocus||state.lastFocus.offsetParent===null)launcherFocus();}
   function maybeShowWelcome(){
     const progress=readProgress();
     if(progress.guide_version!==guideVersion){writeProgress({state:"NOT_STARTED",step_index:0,completed_at:null,skipped_at:null});return openWelcome();}
@@ -131,7 +133,7 @@
 
   function startTour(index=0,{replay=false}={}){
     document.getElementById("dproTutorialWelcome").hidden=true;
-    state.lastFocus=document.activeElement;resetCardDrag();
+    rememberReturnFocus();resetCardDrag();
     state.index=Math.max(0,Math.min(Number(index)||0,steps.length-1));
     alignTabForStep(steps[state.index]);
     state.active=true;document.getElementById("dproTutorialLayer").hidden=false;
@@ -142,7 +144,7 @@
     if(!state.active)return;stopCardDrag();cleanupTarget();state.active=false;
     document.getElementById("dproTutorialLayer").hidden=true;
     writeProgress({state:"IN_PROGRESS",step_index:state.index});writeSession(state.index);
-    try{state.lastFocus?.focus?.();}catch{launcherFocus();}
+    restoreReturnFocus();
   }
   function skipTour(){
     if(!state.active)return;stopCardDrag();cleanupTarget();state.active=false;
@@ -236,7 +238,7 @@
     const card=document.getElementById("dproTutorialCard"),handle=document.getElementById("dproTutorialDragHandle");if(!card||!handle||handle.dataset.dproDragReady==="1")return;handle.dataset.dproDragReady="1";
     handle.addEventListener("pointerdown",event=>{if(!event.isPrimary||(event.pointerType==="mouse"&&event.button!==0))return;const r=card.getBoundingClientRect();state.manuallyPlaced=true;card.classList.add("is-dragged","is-dragging");card.style.setProperty("width",`${Math.min(r.width,viewportBox().width-16)}px`,"important");const start=clampDraggedCard(card,r.left,r.top);state.drag={pointerId:event.pointerId,handle,offsetX:event.clientX-start.left,offsetY:event.clientY-start.top};try{handle.setPointerCapture(event.pointerId);}catch{}event.preventDefault();event.stopPropagation();});
     handle.addEventListener("pointermove",event=>{if(!state.drag||state.drag.pointerId!==event.pointerId)return;clampDraggedCard(card,event.clientX-state.drag.offsetX,event.clientY-state.drag.offsetY);event.preventDefault();event.stopPropagation();});
-    const finish=event=>{if(!state.drag||state.drag.pointerId!==event.pointerId)return;clampDraggedCard(card);stopCardDrag(event.pointerId);event.preventDefault();event.stopPropagation();};
+    const finish=event=>{if(!state.drag||state.drag.pointerId!==event.pointerId)return;const left=Number.isFinite(event.clientX)?event.clientX-state.drag.offsetX:null,top=Number.isFinite(event.clientY)?event.clientY-state.drag.offsetY:null;clampDraggedCard(card,left,top);stopCardDrag(event.pointerId);event.preventDefault();event.stopPropagation();};
     handle.addEventListener("pointerup",finish);handle.addEventListener("pointercancel",finish);handle.addEventListener("lostpointercapture",event=>stopCardDrag(event.pointerId));window.visualViewport?.addEventListener("resize",queuePosition,{passive:true});
   }
 
@@ -270,7 +272,7 @@
   async function boot(){
     buildUi();await waitForAuthUi();
     window.DPRO_TUTORIAL=Object.freeze({
-      version:"PETSALON-B08-R3-FIRST10-RUNTIME-V1.0-20260829",product:content.productId,guideVersion,progressKey,stepCount:steps.length,
+      version:"PETSALON-B08-R3-FIRST10-RUNTIME-V1.2-20260829",product:content.productId,guideVersion,progressKey,stepCount:steps.length,
       start:()=>startTour(0),resume:()=>startTour(Math.min(Number(readProgress().step_index)||0,steps.length-1)),replay:()=>startTour(0,{replay:true}),skip:skipTour,open:openWelcome,
       readProgress,diagnostics:()=>({stepCount:steps.length,index:state.index,active:state.active,resolution:state.lastResolution,progress:readProgress()})
     });

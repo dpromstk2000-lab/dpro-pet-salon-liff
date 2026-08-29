@@ -63,7 +63,7 @@ window.DPRO_PETSALON_CONFIG = Object.freeze({
   if (window.__DPRO_PETSALON_TUTORIAL_ASSETS_REQUESTED__) return;
   window.__DPRO_PETSALON_TUTORIAL_ASSETS_REQUESTED__ = true;
 
-  const version = "PETSALON-B08-R3-FIRST10-V1.0-20260829";
+  const version = "PETSALON-B08-R3-FIRST10-V1.2-20260829";
   if (!document.querySelector('link[data-dpro-tutorial-style]')) {
     const link = document.createElement("link");
     link.rel = "stylesheet";
