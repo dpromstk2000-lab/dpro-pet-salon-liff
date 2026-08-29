@@ -1,8 +1,8 @@
-/* DPRO GUIDE CENTER ENTRY / PET SALON / PHASE 5 */
+/* DPRO GUIDE CENTER ENTRY / PET SALON / BATCH-08 R4 */
 (()=>{
   "use strict";
-  if(window.__DPRO_GUIDE_ENTRY_INSTALLED__) return;
-  window.__DPRO_GUIDE_ENTRY_INSTALLED__=true;
+  if(window.__DPRO_GUIDE_CENTER_INSTALLED_ENTRY__) return;
+  window.__DPRO_GUIDE_CENTER_INSTALLED_ENTRY__=true;
   const page=(location.pathname.split("/").pop()||"index.html").toLowerCase();
   const cfg=window.DPRO_PETSALON_CONFIG||{};
   const qs=new URLSearchParams(location.search);
@@ -26,32 +26,31 @@
     ensureStyle();
     if(document.getElementById("dproGuideCenterEntry")) return;
     const a=document.createElement("a");
-    a.id="dproGuideCenterEntry";
-    a.className="dpro-guide-entry";
-    a.href=guideUrl();
-    a.textContent="？ 操作ガイド";
+    a.id="dproGuideCenterEntry";a.className="dpro-guide-entry";a.href=guideUrl();a.textContent="？ 操作ガイド";
     a.setAttribute("aria-label","PET SALON操作ガイドを開く");
     const host=document.querySelector(".hero-actions,.hero .actions");
     if(host){host.appendChild(a);return;}
-    // Never use a floating overlay as fallback. Insert an inline row after the hero.
-    const hero=document.querySelector(".hero");
-    const wrap=document.createElement("div");
-    wrap.className="dpro-guide-inline-wrap";
-    wrap.appendChild(a);
-    if(hero?.parentNode)hero.insertAdjacentElement("afterend",wrap);
-    else document.body.insertAdjacentElement("afterbegin",wrap);
+    const hero=document.querySelector(".hero"),wrap=document.createElement("div");
+    wrap.className="dpro-guide-inline-wrap";wrap.appendChild(a);
+    if(hero?.parentNode)hero.insertAdjacentElement("afterend",wrap);else document.body.insertAdjacentElement("afterbegin",wrap);
   }
   async function startFirst10FromQuery(){
     if(page!=="owner.html"||qs.get("guide")!=="first10")return;
+    const requested=String(qs.get("guide_action")||"start").toLowerCase();
+    const action=new Set(["start","resume","replay"]).has(requested)?requested:"start";
     const start=Date.now();
     while(Date.now()-start<6000){
-      if(window.DPRO_TUTORIAL?.start){
-        window.DPRO_TUTORIAL.start();
-        const u=new URL(location.href);u.searchParams.delete("guide");history.replaceState(null,"",u);
+      const tutorial=window.DPRO_TUTORIAL;
+      if(tutorial?.start){
+        if(action==="resume"&&tutorial.resume)tutorial.resume();
+        else if(action==="replay"&&tutorial.replay)tutorial.replay();
+        else tutorial.start();
+        const u=new URL(location.href);u.searchParams.delete("guide");u.searchParams.delete("guide_action");history.replaceState(null,"",u);
         return;
       }
       await new Promise(r=>setTimeout(r,100));
     }
+    console.error("DPRO GUIDE CENTER: Tutorial action could not start",action);
   }
   function boot(){addEntry();startFirst10FromQuery();}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();

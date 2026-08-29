@@ -7,7 +7,20 @@
   <meta name="theme-color" content="#6f4935">
   <title>DPRO PET SALON｜操作ガイド</title>
   <link rel="stylesheet" href="./dpro-guide-center.css?v=PETSALON-GUIDE-CENTER-V1.0-20260822">
-  <script src="./config.js?v=PETSALON-GUIDE-CENTER-V1.0-20260822"></script>
+  <script src="./config.js?v=PETSALON-B08-R4-GUIDE-V1.0-20260829"></script>
+  <style>
+    .guide-first10-panel{border:1px solid var(--g-line);border-radius:24px;background:#fff;box-shadow:var(--g-shadow);padding:18px}
+    .guide-first10-state{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px;border-radius:18px;background:var(--g-soft);border:1px solid #eaded4}
+    .guide-first10-state-copy{min-width:0}.guide-first10-state-copy span{display:block;color:var(--g-brand);font-size:10px;font-weight:1000;letter-spacing:.08em}.guide-first10-state-copy strong{display:block;margin-top:3px;font-size:18px}.guide-first10-state-copy small{display:block;margin-top:3px;color:var(--g-muted);font-weight:800}
+    .guide-first10-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.guide-first10-actions [hidden]{display:none!important}
+    .guide-first10-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+    .guide-first10-card{border:1px solid var(--g-line);border-radius:18px;background:#fff;padding:15px;box-shadow:0 7px 20px rgba(62,42,29,.05);min-width:0}
+    .guide-first10-card-top{display:flex;gap:10px;align-items:flex-start}.guide-first10-number{flex:none;width:32px;height:32px;border-radius:999px;display:grid;place-items:center;background:var(--g-brand);color:#fff;font-size:11px;font-weight:1000}.guide-first10-card h3{margin:1px 0 0;font-size:16px;line-height:1.4}.guide-first10-card p{margin:8px 0 0;color:var(--g-muted);font-size:12px;line-height:1.65}.guide-first10-card-actions{margin-top:11px;display:flex;gap:7px;flex-wrap:wrap}.guide-first10-route{margin-top:7px;font-size:10px;color:var(--g-muted);overflow-wrap:anywhere}
+    .guide-first10-section :focus-visible{outline:3px solid rgba(49,95,143,.40);outline-offset:2px}
+    @media(max-width:680px){.guide-first10-state{align-items:stretch;flex-direction:column}.guide-first10-actions{display:grid;grid-template-columns:1fr 1fr;justify-content:stretch}.guide-first10-actions .guide-btn{width:100%}.guide-first10-grid{grid-template-columns:1fr}}
+    @media(max-width:390px){.guide-first10-actions{grid-template-columns:1fr}}
+    @media print{.guide-first10-section{display:none!important}}
+  </style>
 </head>
 <body>
 <main class="guide-page" id="guidePage">
@@ -16,20 +29,39 @@
       <div>
         <div class="guide-eyebrow">DPRO PET SALON / OPERATION GUIDE</div>
         <h1>操作ガイド</h1>
-        <p>分からない機能を検索して、必要な操作だけすぐ確認できます。毎日の基本操作から店舗設定、お客様側画面までまとめています。</p>
+        <p>最初の10分ガイドと、日常業務の操作記事・FAQを同じ画面から確認できます。</p>
       </div>
       <div class="guide-hero-actions">
         <a class="guide-btn light" id="guideBackOwner" href="owner.html">管理画面へ戻る</a>
-        <a class="guide-btn ghost" id="guideStartFirst10" href="owner.html?guide=first10">最初の10分ガイド</a>
+        <a class="guide-btn ghost" id="guideStartFirst10" href="owner.html?guide=first10&guide_action=start">最初の10分ガイド</a>
         <button class="guide-btn ghost" type="button" id="guidePrintBtn">印刷する</button>
       </div>
     </div>
     <div class="guide-stats" aria-label="ガイド件数">
+      <div><strong id="guideFirst10Count">10</strong><span>First10</span></div>
       <div><strong id="guideArticleCount">35</strong><span>操作記事</span></div>
       <div><strong id="guideFaqCount">14</strong><span>FAQ</span></div>
-      <div><strong>8</strong><span>カテゴリ</span></div>
     </div>
   </header>
+
+  <section class="guide-section guide-first10-section" id="guideFirst10Section" aria-labelledby="guideFirst10Title">
+    <div class="guide-section-head"><div><span>FIRST 10 / BATCH-08 R4</span><h2 id="guideFirst10Title">最初の10分ガイド</h2></div><p>R3 Tutorialと同じ10ステップ・同じ状態を使います。</p></div>
+    <div class="guide-first10-panel">
+      <div class="guide-first10-state" aria-live="polite">
+        <div class="guide-first10-state-copy">
+          <span>TUTORIAL STATE</span>
+          <strong id="guideFirst10State">確認中</strong>
+          <small id="guideFirst10Progress">状態を確認しています。</small>
+        </div>
+        <div class="guide-first10-actions" aria-label="First10操作">
+          <a class="guide-btn brand" id="guideFirst10Start" href="owner.html?guide=first10&guide_action=start">Start</a>
+          <a class="guide-btn soft" id="guideFirst10Resume" href="owner.html?guide=first10&guide_action=resume" hidden>Resume</a>
+          <a class="guide-btn soft" id="guideFirst10Replay" href="owner.html?guide=first10&guide_action=replay" hidden>Replay</a>
+        </div>
+      </div>
+      <div class="guide-first10-grid" id="guideFirst10Grid" aria-label="First10 10ステップ"></div>
+    </div>
+  </section>
 
   <section class="guide-search-panel" aria-labelledby="guideSearchTitle">
     <div class="guide-search-copy">
@@ -82,7 +114,8 @@
 <section id="guidePrintManual" class="guide-print-manual" aria-hidden="true"></section>
 <div class="guide-toast" id="guideToast" role="status" aria-live="polite"></div>
 
+<script src="./petsalon-tutorial-content.js?v=PETSALON-B08-R3-FIRST10-V1.0-20260829"></script>
 <script src="./petsalon-guide-content.js?v=PETSALON-GUIDE-CENTER-V1.0-20260822"></script>
-<script src="./dpro-guide-center.js?v=PETSALON-GUIDE-CENTER-V1.0-20260822"></script>
+<script src="./dpro-guide-center.js?v=PETSALON-B08-R4-GUIDE-V1.0-20260829"></script>
 </body>
 </html>

@@ -97,7 +97,7 @@ window.DPRO_PETSALON_CONFIG = Object.freeze({
   else boot();
 })();
 
-// DPRO GUIDE CENTER PHASE 5:
+// DPRO GUIDE CENTER BATCH-08 R4:
 // Add a permanent operation-guide entry to protected PET SALON business screens.
 // The Guide Center itself is owner-auth protected by the protectedPages list above.
 (() => {
@@ -114,7 +114,7 @@ window.DPRO_PETSALON_CONFIG = Object.freeze({
   if (window.__DPRO_PETSALON_GUIDE_ENTRY_REQUESTED__) return;
   window.__DPRO_PETSALON_GUIDE_ENTRY_REQUESTED__ = true;
   const script = document.createElement("script");
-  script.src = "./dpro-guide-entry.js?v=PETSALON-GUIDE-CENTER-V1.0-20260822";
+  script.src = "./dpro-guide-entry.js?v=PETSALON-B08-R4-GUIDE-V1.0-20260829";
   script.defer = true;
   script.dataset.dproGuideEntry = "PETSALON-GUIDE-CENTER-V1.0";
   document.head.appendChild(script);
