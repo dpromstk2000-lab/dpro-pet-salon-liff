@@ -1,0 +1,67 @@
+name: DPRO CHAT B R2 PETSALON Public Guide Safety
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository guard
+        shell: bash
+        run: |
+          test "$GITHUB_REPOSITORY" = "dpromstk2000-lab/dpro-pet-salon-liff"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Apply minimal R2 fix
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('guide-center.html')
+          s=p.read_text(encoding='utf-8')
+          def rep(a,b):
+              global s
+              if a not in s: raise SystemExit('expected copy not found: '+a[:100])
+              s=s.replace(a,b)
+          rep('<div><strong id="guideFirst10Count">10</strong><span>First10</span></div>', '<div><strong id="guideFirst10Count">10</strong><span>最初の10項目</span></div>')
+          rep('<span>FIRST 10 / BATCH-08 R4</span>', '<span>はじめに</span>')
+          rep('<p>R3 Tutorialと同じ10ステップ・同じ状態を使います。</p>', '<p>操作ガイドの10項目と同じ進行状況を使います。</p>')
+          rep('<span>TUTORIAL STATE</span>', '<span>進行状況</span>')
+          rep('aria-label="First10操作"', 'aria-label="操作ガイドの操作"')
+          rep('id="guideFirst10Start" href="owner.html?guide=first10&guide_action=start">Start</a>', 'id="guideFirst10Start" href="owner.html?guide=first10&guide_action=start">最初から開始</a>')
+          rep('id="guideFirst10Resume" href="owner.html?guide=first10&guide_action=resume" hidden>Resume</a>', 'id="guideFirst10Resume" href="owner.html?guide=first10&guide_action=resume" hidden>続きから再開</a>')
+          rep('id="guideFirst10Replay" href="owner.html?guide=first10&guide_action=replay" hidden>Replay</a>', 'id="guideFirst10Replay" href="owner.html?guide=first10&guide_action=replay" hidden>もう一度見る</a>')
+          rep('aria-label="First10 10ステップ"', 'aria-label="最初の10項目"')
+          rep('<strong>DPRO PET SALON 操作ガイド</strong><br><span id="guideVersionLabel"></span>', '<strong>DPRO PET SALON 操作ガイド</strong><span id="guideVersionLabel" hidden aria-hidden="true"></span>')
+          p.write_text(s, encoding='utf-8')
+          PY
+
+      - name: Static safety QA
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          s=Path('guide-center.html').read_text(encoding='utf-8')
+          for x in ['FIRST 10 / BATCH-08 R4','R3 Tutorialと同じ10ステップ','TUTORIAL STATE','>Start</a>','>Resume</a>','>Replay</a>']:
+              assert x not in s, x
+          for x in ['最初から開始','続きから再開','もう一度見る','管理画面へ戻る','guide_action=start','guide_action=resume','guide_action=replay','guideVersionLabel" hidden']:
+              assert x in s, x
+          assert 'PETSALON-B08-R4-GUIDE-V1.0-20260829' in s
+          PY
+          git diff --check
+
+      - name: Commit forward-only fix
+        shell: bash
+        run: |
+          git config user.name "DPRO CHAT B R2"
+          git config user.email "actions@users.noreply.github.com"
+          git rm ".github/workflows/dpro-chat-b-r2-public-guide-safety.yml"
+          git add guide-center.html
+          git commit -m "DPRO CHAT B R2: public guide and demo safety"
+          git push
