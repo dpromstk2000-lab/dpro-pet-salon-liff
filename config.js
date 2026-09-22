@@ -1,11 +1,11 @@
-// STEP PETSALON-BRUSHUP-7 + DPRO-AUTH-5-R5 + DPRO-TUTORIAL-BATCH08-R3 + DPRO-GUIDE-CENTER-PHASE5-V1 + PRODUCT-READY-R2
+// STEP PETSALON-BRUSHUP-8-EVERGREEN-V21 + DPRO-AUTH-5-R5 + DPRO-TUTORIAL-BATCH08-R3 + DPRO-GUIDE-CENTER-PHASE5-V1 + PRODUCT-READY-R2
 window.DPRO_PETSALON_CONFIG = Object.freeze({
   SHOP_CODE: "pet_salon_demo",
   LEGACY_WORKER_BASE_URL: "https://dpro-pet-salon-api.dpromstk2000.workers.dev",
   EXTENSION_WORKER_BASE_URL: "https://dpro-pet-salon-next-api.dpromstk2000.workers.dev",
   DEMO_ADMIN_CODE: "1234",
   LIFF_ID: "",
-  FRONTEND_VERSION: "PETSALON-PR-R2-FRONT-20260826",
+  FRONTEND_VERSION: "PETSALON-EVG-R8-FRONT-20260922",
   LEGACY_WORKER_VERSION_EXPECTED: "PETSALON-PR-R2-LEGACY-20260826",
   EXTENSION_WORKER_VERSION_EXPECTED: "PETSALON-PR-R2-EXTENSION-20260826",
   PUBLIC_CHECKIN_PAGE: "checkin.html",
@@ -117,5 +117,21 @@ window.DPRO_PETSALON_CONFIG = Object.freeze({
   script.src = "./dpro-guide-entry.js?v=PETSALON-B08-R4-GUIDE-V1.0-20260829";
   script.defer = true;
   script.dataset.dproGuideEntry = "PETSALON-GUIDE-CENTER-V1.0";
+  document.head.appendChild(script);
+})();
+
+// DPRO PRODUCT EVERGREEN / PET SALON R8:
+// V2.1 Owner settings UX hardening. Additive only; business logic remains in current owner.html.
+(() => {
+  "use strict";
+  const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  if (page !== "owner.html") return;
+  if (window.__DPRO_PETSALON_EVG_R8_REQUESTED__) return;
+  window.__DPRO_PETSALON_EVG_R8_REQUESTED__ = true;
+
+  const script = document.createElement("script");
+  script.src = "./petsalon-evergreen-v21-r8.js?v=PETSALON-EVG-R8-V21-20260922";
+  script.defer = true;
+  script.dataset.dproEvergreen = "PETSALON-EVG-R8-V21";
   document.head.appendChild(script);
 })();
