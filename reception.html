@@ -53,15 +53,15 @@
       <div><h2>QR受付の実機確認</h2><p class="lead">本日の確認用予約だけを追加し、公開QR受付から受付履歴まで安全に試せます。営業用予約・顧客・ペットは変更しません。</p></div>
     </div>
     <div class="demo-grid" style="margin-top:13px">
-      <div><div class="demo-phone" id="qrDemoPhone">確認用電話番号：未準備</div><div class="demo-detail" id="qrDemoDetail">「確認データを準備」を押すと、本日のQR受付確認用予約が1件追加されます。</div></div>
+      <div><div class="demo-phone" id="qrDemoPhone">確認用電話番号：未準備</div><div class="demo-detail" id="qrDemoDetail">公開DEMOでは確認用予約の準備・削除を停止しています。</div></div>
       <div class="demo-actions">
-        <button class="btn" id="qrDemoPrepareBtn" type="button">確認データを準備</button>
+        <button class="btn" id="qrDemoPrepareBtn" type="button" hidden style="display:none!important" aria-hidden="true" tabindex="-1" disabled>確認データを準備</button>
         <button class="btn secondary" id="qrDemoCopyPhoneBtn" type="button" disabled>電話番号コピー</button>
         <button class="btn secondary" id="qrDemoRefreshBtn" type="button">状態を更新</button>
-        <button class="btn danger" id="qrDemoCleanupBtn" type="button" disabled>確認データを削除</button>
+        <button class="btn danger" id="qrDemoCleanupBtn" type="button" disabled hidden style="display:none!important" aria-hidden="true" tabindex="-1">確認データを削除</button>
       </div>
     </div>
-    <div class="demo-status" id="qrDemoStatus">確認データは未準備です。</div>
+    <div class="demo-status" id="qrDemoStatus">確認データは未準備です。公開DEMOでは追加準備できません。</div>
   </section>
 
   <section class="panel">
@@ -116,7 +116,7 @@
   async function refreshCurrent(){if(state.activeTab==='history')await loadHistory();else await loadBoard();}
   async function checkin(id){const row=state.rows.find(x=>String(x.reservation?.id)===String(id));if(!row)return;state.busy.add(String(id));renderBoard();try{await post('/api/admin/reception/checkin',{reservation_snapshot:{...row.reservation,customer:row.customer,pet:row.pet},reservation_id:id,operation_source:'ipad',checkin_channel:'ipad',operated_by:'受付iPad'});msg(`${row.pet?.pet_name||'ペット'}の受付が完了しました。`,'ok');await loadBoard();if(state.activeTab==='history')await loadHistory();}catch(e){msg(e.message||'受付できませんでした。','err');}finally{state.busy.delete(String(id));renderBoard();}}
   function openRecord(petId,reservationId){if(!petId){msg('ペットIDを確認できません。','err');return;}const q=new URLSearchParams({pet_id:petId,reservation_id:reservationId,record_date:today(),from:'ipad'});if(params.get('demo')==='1')q.set('demo','1');location.href=`pet-record.html?${q}`;}
-  function renderQrDemo(){const d=state.demo||{},prepared=d.prepared===true,checked=d.checked_in===true;$('qrDemoPhone').textContent=prepared?`確認用電話番号：${d.phone_display||d.phone||''}`:'確認用電話番号：未準備';$('qrDemoDetail').textContent=prepared?`${d.reservation_time||''} ${d.pet_name||'確認用ペット'} ／ ${d.service_name||'QR受付確認'}${checked?' ／ QR受付済み':''}`:'「確認データを準備」を押すと、本日のQR受付確認用予約が1件追加されます。';$('qrDemoStatus').textContent=!prepared?'確認データは未準備です。':checked?`QR受付確認完了：${d.pet_name||'確認用ペット'}を${formatTime(d.checked_in_at)}にQR受付しました。受付履歴タブで確認できます。`:`確認データ準備済みです。公開受付画面で ${d.phone_display||d.phone} を入力し、「来店受付をする」を押してください。`;$('qrDemoCopyPhoneBtn').disabled=!prepared;$('qrDemoCleanupBtn').disabled=!prepared;}
+  function renderQrDemo(){const d=state.demo||{},prepared=d.prepared===true,checked=d.checked_in===true;$('qrDemoPhone').textContent=prepared?`確認用電話番号：${d.phone_display||d.phone||''}`:'確認用電話番号：未準備';$('qrDemoDetail').textContent=prepared?`${d.reservation_time||''} ${d.pet_name||'確認用ペット'} ／ ${d.service_name||'QR受付確認'}${checked?' ／ QR受付済み':''}`:'公開DEMOでは確認用予約の準備・削除を停止しています。';$('qrDemoStatus').textContent=!prepared?'確認データは未準備です。公開DEMOでは追加準備できません。':checked?`QR受付確認完了：${d.pet_name||'確認用ペット'}を${formatTime(d.checked_in_at)}にQR受付しました。受付履歴タブで確認できます。`:`確認データ準備済みです。公開受付画面で ${d.phone_display||d.phone} を入力し、「来店受付をする」を押してください。`;$('qrDemoCopyPhoneBtn').disabled=!prepared;$('qrDemoCleanupBtn').disabled=!prepared;}
   async function loadQrDemoStatus(){try{state.demo=await get('/api/admin/demo/qr-checkin/status');renderQrDemo();}catch(e){state.demo=null;renderQrDemo();msg(e.message||'QR受付確認状態を取得できませんでした。','err');}}
   async function prepareQrDemo(){if(!confirm('本日のQR受付確認用予約を1件準備しますか？\n営業用予約・顧客・ペットは変更しません。'))return;const b=$('qrDemoPrepareBtn');b.disabled=true;msg('QR受付確認データを準備しています。','info');try{state.demo=await post('/api/admin/demo/qr-checkin/prepare',{});renderQrDemo();await loadBoard();msg('QR受付確認データを準備しました。公開受付画面で確認用電話番号を入力してください。','ok');}catch(e){msg(e.message||'確認データを準備できませんでした。','err');}finally{b.disabled=false;}}
   async function cleanupQrDemo(){if(!confirm('QR受付確認用の候補・受付履歴・進捗履歴だけを削除しますか？'))return;const b=$('qrDemoCleanupBtn');b.disabled=true;msg('QR受付確認データを削除しています。','info');try{await post('/api/admin/demo/qr-checkin/cleanup',{});state.demo=null;renderQrDemo();await loadBoard();if(state.activeTab==='history')await loadHistory();msg('QR受付確認データを削除しました。','ok');}catch(e){msg(e.message||'確認データを削除できませんでした。','err');}finally{b.disabled=false;}}

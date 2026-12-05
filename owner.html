@@ -1155,7 +1155,7 @@
         </div>
         <div class="hero-actions">
           <button class="btn secondary small" type="button" id="reloadBtn">再読み込み</button>
-          <button class="btn small" type="button" id="demoPrepareBtn">営業前デモ準備</button>
+          <button class="btn small" type="button" id="demoPrepareBtn" hidden style="display:none!important" aria-hidden="true" tabindex="-1" disabled>営業前デモ準備</button>
         </div>
       </div>
 
@@ -1247,11 +1247,11 @@
           <div id="nextBoardMessage" class="next-board-message" aria-live="polite"></div>
           <div class="next-demo-tools" style="margin-top:12px;padding:14px;border:1px solid #eadccf;border-radius:15px;background:#fffaf6">
             <div style="display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap">
-              <div><strong style="font-size:16px">STEP5 カルテ実機確認</strong><div id="nextDemoStatus" class="next-connection-status" style="margin-top:4px">確認用データを調べています。</div></div>
+              <div><strong style="font-size:16px">STEP5 カルテ実機確認</strong><div class="next-connection-status">公開DEMOの確認データ準備・削除は停止しています。</div><div id="nextDemoStatus" class="next-connection-status" style="margin-top:4px">確認用データを調べています。</div></div>
               <div class="next-secondary-actions" style="margin-top:0">
-                <button class="btn secondary small" type="button" id="nextDemoPrepareBtn">確認データを準備</button>
+                <button class="btn secondary small" type="button" id="nextDemoPrepareBtn" hidden style="display:none!important" aria-hidden="true" tabindex="-1" disabled>確認データを準備</button>
                 <button class="btn small" type="button" id="nextDemoOpenBtn" disabled>カルテ画面を開く</button>
-                <button class="btn danger small" type="button" id="nextDemoCleanupBtn">確認データを削除</button>
+                <button class="btn danger small" type="button" id="nextDemoCleanupBtn" hidden style="display:none!important" aria-hidden="true" tabindex="-1" disabled>確認データを削除</button>
               </div>
             </div>
           </div>
@@ -1912,7 +1912,7 @@
                 </div>
                 <div class="btns" style="margin-top:14px">
                   <button class="btn" type="button" onclick="activateTab('dashboard')">今日の管理へ戻る</button>
-                  <button class="btn secondary" type="button" onclick="document.getElementById('demoPrepareBtn').click()">営業前デモ準備を実行</button>
+                  <span role="status">公開DEMOでは共有データの準備・初期化・削除を停止しています。</span>
                 </div>
               </div>
             </div>
@@ -5373,7 +5373,7 @@
   }
 
   async function nextLoadDemoStatus(){
-    try{const date=nextEl('nextBoardDate')?.value||nextToday();const result=await nextGet('/api/admin/demo/pet-chart/status',{date});nextState.demo=result;nextSetDemoStatus(result.prepared?`関連付け確認済み：${result.pet?.pet_name||'確認用ペット'}／カルテ${result.linkage?.record_id||result.record?.id||'-'}／写真${result.photo_count||0}枚／ワクチン${result.vaccination_count||0}件`:result.linkage?.prepared?`関連付け異常：${(result.linkage.problems||[]).join('／')||'確認が必要です。'}`:'確認用データは未作成です。',result.prepared);}catch(error){nextState.demo=null;nextSetDemoStatus(`確認状態を取得できません：${error.message}`,false);}
+    try{const date=nextEl('nextBoardDate')?.value||nextToday();const result=await nextGet('/api/admin/demo/pet-chart/status',{date});nextState.demo=result;nextSetDemoStatus(result.prepared?`関連付け確認済み：${result.pet?.pet_name||'確認用ペット'}／カルテ${result.linkage?.record_id||result.record?.id||'-'}／写真${result.photo_count||0}枚／ワクチン${result.vaccination_count||0}件`:result.linkage?.prepared?`関連付け異常：${(result.linkage.problems||[]).join('／')||'確認が必要です。'}`:'確認用データは未作成です。公開DEMOでは追加準備できません。',result.prepared);}catch(error){nextState.demo=null;nextSetDemoStatus(`確認状態を取得できません：${error.message}`,false);}
   }
   async function nextPrepareDemo(){
     if(!confirm('STEP5の確認用予約・カルテ・写真・ワクチンをデモ店舗に作成しますか？'))return;
@@ -5388,7 +5388,7 @@
   }
   function nextOpenDemo(){
     const demo=nextState.demo;
-    if(!demo?.prepared){nextMessage('先に確認データを準備してください。','err');return;}
+    if(!demo?.prepared){nextMessage('確認用データがありません。公開DEMOでは追加準備できません。','err');return;}
     nextSaveInputs();
     const date=demo.date||nextEl('nextBoardDate')?.value||nextToday();
     const query=new URLSearchParams({

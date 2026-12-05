@@ -32,9 +32,9 @@
 <div class="message" id="message"></div>
 
 <section class="panel demo">
-<div class="panel-head"><div><h2>STEP7確認データ</h2><p class="lead">再予約申込の管理画面を安全に確認できます。営業データは変更しません。</p></div></div>
-<div class="demo-actions"><button class="btn" id="demoPrepareBtn">確認データを準備</button><button class="btn secondary" id="demoRefreshBtn">状態を更新</button><button class="btn danger" id="demoCleanupBtn">確認データを削除</button></div>
-<div id="demoStatus" class="box" style="margin-top:10px">確認データは未準備です。</div>
+<div class="panel-head"><div><h2>STEP7確認データ</h2><p class="lead">再予約申込の管理画面を確認できます。公開DEMOの確認データ準備・削除は停止しています。</p></div></div>
+<div class="demo-actions"><button class="btn" id="demoPrepareBtn" hidden style="display:none!important" aria-hidden="true" tabindex="-1" disabled>確認データを準備</button><button class="btn secondary" id="demoRefreshBtn">状態を更新</button><button class="btn danger" id="demoCleanupBtn" hidden style="display:none!important" aria-hidden="true" tabindex="-1" disabled>確認データを削除</button></div>
+<div id="demoStatus" class="box" style="margin-top:10px">確認データは未準備です。公開DEMOでは追加準備できません。</div>
 </section>
 
 <section class="panel">
@@ -68,7 +68,7 @@ function bind(){document.querySelectorAll('[data-copy-registration]').forEach(b=
 function updateCounts(){const c={pending:0,contacted:0,confirmed:0,declined:0,cancelled:0};state.rows.forEach(r=>{if(c[r.status]!=null)c[r.status]++});$('allCount').textContent=state.rows.length;$('pendingCount').textContent=c.pending;$('contactedCount').textContent=c.contacted;$('confirmedCount').textContent=c.confirmed;$('declinedCount').textContent=c.declined+c.cancelled;}
 async function load(){msg('予約希望を読み込んでいます。','info');try{const d=await get('/api/admin/rebook/requests',{status:'all'});state.rows=d.requests||[];render();msg(`予約希望 ${state.rows.length}件を読み込みました。`,'ok');}catch(e){msg(e.message,'err');}}
 async function updateStatus(id,status){const row=state.rows.find(r=>r.id===id),note=document.querySelector(`[data-note="${CSS.escape(id)}"]`)?.value||'';if(!row)return;try{const d=await post('/api/admin/rebook/update',{id,status,owner_note:note});Object.assign(row,d.request);render();msg(`${row.request_no}を「${labels[status]}」に更新しました。`,'ok');}catch(e){msg(e.message,'err');}}
-function renderDemo(){const d=state.demo;$('demoStatus').textContent=d?.prepared?`確認データ準備済み：${d.request_no} ／ 状態 ${labels[d.status]||d.status}`:'確認データは未準備です。';}
+function renderDemo(){const d=state.demo;$('demoStatus').textContent=d?.prepared?`確認データ準備済み：${d.request_no} ／ 状態 ${labels[d.status]||d.status}`:'確認データは未準備です。公開DEMOでは追加準備できません。';}
 async function loadDemo(){try{state.demo=await get('/api/admin/demo/rebook/status');renderDemo();}catch(e){msg(e.message,'err');}}
 async function prepareDemo(){try{state.demo=await post('/api/admin/demo/rebook/prepare',{});renderDemo();await load();msg('STEP7確認データを準備しました。','ok');}catch(e){msg(e.message,'err');}}
 async function cleanupDemo(){if(!confirm('STEP7確認データだけを削除しますか？'))return;try{await post('/api/admin/demo/rebook/cleanup',{});state.demo=null;renderDemo();await load();msg('STEP7確認データを削除しました。','ok');}catch(e){msg(e.message,'err');}}
