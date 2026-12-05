@@ -2997,6 +2997,19 @@
       }
     }
 
+    async function loadPaidManualOptions(){
+      const select=$("manualService"), scope=shopCode();
+      if(!select) return;
+      const host=select.parentElement;
+      host.querySelector('[data-paid-options]')?.remove();
+      try {
+        const status=await apiGet("/api/public/status");
+        if(status.shop_code!==scope||shopCode()!==scope||status.size_pricing_enabled!==true)return;
+        const r=await apiGet("/api/public/services",{category:"option"});
+        if(r.shop_code!==scope||shopCode()!==scope)return;
+        PetSalonPaidOptions.mount(host,r.services||[],scope,()=>select.value,updateManualSummary);
+      }catch(e){console.warn("Paid options unavailable");}
+    }
     async function loadManualServices(){
       try{
         const res = await apiGet("/api/public/services", { category: "salon" });
@@ -3006,6 +3019,7 @@
           ? services.map(s => `<option value="${escapeHtml(s.service_code)}">${escapeHtml(s.service_name)} / ${Number(s.base_price || 0).toLocaleString()}円〜 / ${Number(s.base_minutes || 60)}分</option>`).join("")
           : `<option value="">メニュー未登録</option>`;
 
+        await loadPaidManualOptions();
         await loadManualAvailableTimes();
         updateManualSummary();
       }catch(e){
@@ -3221,6 +3235,7 @@
     }
 
     function fillManualPet(p){
+      PetSalonPaidOptions.clear($("manualService")?.parentElement);
       if($("manualPetId")) $("manualPetId").value = p.id || "";
       $("manualPetName").value = p.pet_name || "";
       $("manualBreed").value = p.breed || "";
@@ -3252,6 +3267,7 @@
         reservation_date: $("manualDate").value,
         reservation_time: $("manualTime").value,
         service_code: $("manualService").value,
+        priced_option_codes: PetSalonPaidOptions.codes($("manualService").parentElement,shopCode(),$("manualService").value),
         request_note: $("manualRequestNote").value.trim()
       };
     }
@@ -3269,6 +3285,7 @@
         `ペット：${p.pet_name || "未入力"}ちゃん / ${p.breed || "犬種未入力"}`,
         `日時：${p.reservation_date || "未選択"} ${p.reservation_time || ""}`,
         `メニュー：${serviceText}`,
+        `有料追加メニュー：${p.priced_option_codes.length}件（参考料金）`,
         `メモ：${p.request_note || "なし"}`,
         "",
         "この内容で予約一覧に「確定済み」として登録します。"
@@ -3289,7 +3306,8 @@
         const res = await apiPost("/api/admin/reservations/manual-create", payload);
 
         showError("");
-        showOk(res.message || "電話・店頭予約を登録しました。");
+        PetSalonPaidOptions.clear($("manualService")?.parentElement);
+        showOk((res.message || "電話・店頭予約を登録しました。")+(res.option_quote ? (res.option_quote.state==="estimated"&&Number.isInteger(res.option_quote.option_total)? "\n参考追加料金："+res.option_quote.option_total.toLocaleString("ja-JP")+"円（確定金額ではありません）":"\n追加料金は要見積") : ""));
         await loadManualAvailableTimes();
         await loadSummary();
         await loadDay();
@@ -3318,6 +3336,7 @@
     }
 
     function clearManualForm(){
+      PetSalonPaidOptions.clear($("manualService")?.parentElement);
       state.manualCustomerPets = [];
       if($("manualPetId")) $("manualPetId").value = "";
       ["manualOwnerName","manualOwnerKana","manualPhone","manualPetName","manualBreed","manualAgeLabel","manualWeight","manualRequestNote"].forEach(id => {
@@ -3529,6 +3548,7 @@
     }
 
     function fillManualFromSearch(customer, pet){
+      PetSalonPaidOptions.clear($("manualService")?.parentElement);
       state.manualCustomerPets = Array.isArray(customer.pets) ? customer.pets : (pet && pet.id ? [pet] : []);
       if($("manualPetId")) $("manualPetId").value = pet.id || "";
       $("manualPhone").value = customer.phone || "";
@@ -5431,5 +5451,8 @@
 
 
 <a class="dpro-chat-b-guide-link" data-dpro-chat-b-guide href="guide-center.html" aria-label="操作ガイドを開く">操作ガイド</a>
+<script src="./petsalon-r1g-owner.js"></script>
+<script src="./petsalon-r1l-owner.js"></script>
+<script src="./petsalon-r1l-paid-options.js"></script>
 </body>
 </html>

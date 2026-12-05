@@ -983,6 +983,7 @@
       try{
         showError("");
         const status = await apiGet("/api/public/status");
+        if (typeof window.r1lMemberLink === "function") window.r1lMemberLink(status);
         $("apiState").textContent = "API接続OK";
         $("shopName").textContent = status.shop_name || "DPROペットサロン";
 
@@ -2188,5 +2189,6 @@ function buildHotelConsultText(h, petNames){
       return /(ちゃん|くん|君|さん|様)$/.test(raw) ? raw : `${raw}ちゃん`;
     }
   </script>
+<script src="./petsalon-r1l-member.js"></script>
 </body>
 </html>

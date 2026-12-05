@@ -759,7 +759,7 @@
         state.hotelServices = services;
         if(!services.length){ box.style.display = "none"; return; }
         box.style.display = "block";
-        box.innerHTML = `<b>ホテル料金目安</b><br>${services.map(s => `${escapeHtml(s.service_name || "ホテル")}: ${Number(s.base_price || 0).toLocaleString()}円〜${s.description ? `（${escapeHtml(s.description)}）` : ""}`).join("<br>")}<br><span style="font-size:11px">実際の料金は犬種・サイズ・日数・オプションにより変わる場合があります。</span>`;
+        box.innerHTML = `<b>ホテル料金目安</b><br>${services.map(s => `${escapeHtml(s.service_name || "ホテル")}: ${state.settings?.size_pricing_enabled && [s.price_small,s.price_medium,s.price_large].some(v=>v!=null) ? [s.price_small,s.price_medium,s.price_large].map((v,i)=>["小型","中型","大型"][i]+"："+(Number.isInteger(v)?v.toLocaleString("ja-JP")+"円":"要見積")).join(" / ") : (Number.isInteger(s.base_price)?s.base_price.toLocaleString("ja-JP")+"円〜":"要見積")}${s.description ? `（${escapeHtml(s.description)}）` : ""}`).join("<br>")}<br><span style="font-size:11px">実際の料金は犬種・サイズ・日数・オプションにより変わる場合があります。</span>`;
       }catch(e){
         console.warn(e);
         box.style.display = "none";
@@ -1588,7 +1588,7 @@
           renderCurrentHotelApplications(state.activeHotels);
         }
         resetReviewState("ホテル申込を受け付けました。次に別日程で申し込む場合は、必要事項を確認してから『内容を再確認』を押してください。");
-        showOk("別日程の新規ホテル申込を受け付けました。上部の『現在のペットホテル申込』とペット会員証で確認できます。");
+        showOk("別日程の新規ホテル申込を受け付けました。上部の『現在のペットホテル申込』とペット会員証で確認できます。" + (res.hotel_quote ? (res.hotel_quote.state === "estimated" && Number.isInteger(res.hotel_quote.stay_base_total) ? "\n参考宿泊基本料金：" + res.hotel_quote.stay_base_total.toLocaleString("ja-JP") + "円（追加料金別・確定金額ではありません）" : "\n料金は店舗でお見積りします。") : ""));
         window.scrollTo({ top:0, behavior:"smooth" });
 
       }catch(e){

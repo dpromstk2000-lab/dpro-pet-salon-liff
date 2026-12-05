@@ -816,6 +816,10 @@
 
         const servicesRes = await apiGet("/api/public/services?category=salon");
         state.services = servicesRes.services || [];
+        state.paidOptions=[];
+        if(status.size_pricing_enabled===true){
+          try {const r=await apiGet("/api/public/services?category=option");if(r.shop_code===CONFIG.SHOP_CODE)state.paidOptions=r.services||[];}catch(e){console.warn("Paid options unavailable");}
+        }
 
         const daysRes = await apiGet("/api/public/available-days?days=28");
         state.days = daysRes.days || [];
@@ -1008,6 +1012,7 @@
 
       fillServiceSelect(node);
       if(preset) fillPetCard(node, preset);
+      if(state.settings?.size_pricing_enabled===true) PetSalonPaidOptions.mount(node,state.paidOptions||[],CONFIG.SHOP_CODE,()=>node.querySelector('[data-field="service_code"]').value,updateSummary);
       refreshPetNumbers();
 
       node.querySelector("[data-remove-pet]").addEventListener("click", () => {
@@ -1066,7 +1071,9 @@
       }
 
       select.innerHTML = `<option value="">選択してください</option>` + state.services.map(s => {
-        const price = s.base_price ? ` / ${Number(s.base_price).toLocaleString()}円〜` : "";
+        const tiers = [s.price_small,s.price_medium,s.price_large];
+        const tierText = tiers.map((v,i)=>`${["小型","中型","大型"][i]}：${Number.isInteger(v)?v.toLocaleString("ja-JP")+"円":"要見積"}`).join(" / ");
+        const price = state.settings?.size_pricing_enabled && tiers.some(v=>v!=null) ? ` / ${tierText}` : (s.base_price ? ` / ${Number(s.base_price).toLocaleString()}円〜` : "");
         return `<option value="${escapeHtml(s.service_code)}">${escapeHtml(s.service_name)}${price}</option>`;
       }).join("");
 
@@ -1102,7 +1109,7 @@
         const disabled = !d.can_reserve;
         const availableLabel = disabled
           ? escapeHtml(d.closed_reason || (d.is_full ? "満枠" : "受付不可"))
-          : `この日あと${d.remaining}件`;
+          : `この日あと${d.remaining}${state.settings?.booking_horizon_months ? "頭" : "件"}`;
 
         return `
           <button type="button" class="day-btn" data-date="${escapeHtml(d.date)}" ${disabled ? "disabled" : ""}>
@@ -1225,6 +1232,7 @@
           service_code: serviceCode,
           service_name: service ? service.service_name : "",
           options: concerns,
+          priced_option_codes: PetSalonPaidOptions.codes(card,CONFIG.SHOP_CODE,serviceCode),
           personality_notes: get("personality_notes"),
           dislike_notes: get("dislike_notes"),
           health_notes: [
@@ -1254,6 +1262,7 @@
         lines.push(`【${p.index}頭目】${p.pet_name || "ペット名未入力"}`);
         lines.push(`犬種：${p.breed || "未入力"} / ${p.age_label || "年齢未入力"} / ${p.weight || "-"}kg`);
         lines.push(`メニュー：${p.service_name || "未選択"}`);
+        if(p.priced_option_codes.length) lines.push(`有料追加メニュー：${p.priced_option_codes.length}件（参考料金）`);
         if(p.options.length) lines.push(`気になること：${p.options.join("、")}`);
         if(p.request_note) lines.push(`要望：${p.request_note}`);
         lines.push("");
@@ -1327,6 +1336,8 @@
           "予約希望を受け付けました。",
           "",
           `${res.reservations_count || pets.length}頭分の予約希望を作成しました。`,
+          ...(res.option_quote ? [res.option_quote.state === "estimated" && Number.isInteger(res.option_quote.option_total) ? `参考追加料金合計：${res.option_quote.option_total.toLocaleString("ja-JP")}円（確定金額ではありません）` : "追加料金は店舗でお見積りします。"] : []),
+          ...(res.base_quote ? [res.base_quote.state === "estimated" && Number.isInteger(res.base_quote.base_total) ? `参考基本料金合計：${res.base_quote.base_total.toLocaleString("ja-JP")}円（追加料金別・確定金額ではありません）` : "料金は店舗でお見積りします。"] : []),
           "",
           res.line_message || "",
           "",
@@ -1500,5 +1511,7 @@
       return /(ちゃん|くん|君|さん|様)$/.test(raw) ? raw : `${raw}ちゃん`;
     }
   </script>
+<script src="./petsalon-r1g-customer.js"></script>
+<script src="./petsalon-r1l-paid-options.js"></script>
 </body>
 </html>
