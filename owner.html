@@ -1139,7 +1139,7 @@
 </style>
 
 
-<link rel="stylesheet" href="petsalon-support-entry-r11.css?v=20261210">
+<link rel="stylesheet" href="petsalon-support-entry-r11.css?v=20261210-r13fix1">
 </head>
 <body>
   <div class="wrap pet-owner-layout">
@@ -1163,7 +1163,8 @@
         <div class="kpi"><b id="kpiHotelCap">-</b><span>ホテル定員目安</span></div>
       </div>
 
-      <div class="tabs">
+    </section>
+      <nav class="tabs pet-owner-nav" aria-label="管理メニュー">
         <button class="tab active" data-tab="dashboard">今日の管理</button>
         <button class="tab" data-tab="manual">電話受付</button>
         <button class="tab" data-tab="customerSearch">顧客検索</button>
@@ -1173,14 +1174,15 @@
         <button class="tab" data-tab="templates">文面テンプレ</button>
         <button class="tab" data-tab="settings">店舗設定</button>
 <a href="#pet-operation-support" class="pet-support-nav">操作サポート</a>
-      </div>
-    </section>
+      </nav>
+    <div class="pet-owner-content">
 
     <div class="alert err" id="errorBox"></div>
     <div class="alert ok" id="okBox"></div>
     <div class="action-feedback hidden" id="actionFeedbackBox"></div>
 
-    <section class="card" style="margin-top:14px">
+    <details class="card pet-connection-settings">
+      <summary>接続設定（管理者用）</summary>
       <div class="row three">
         <div>
           <label>管理コード</label>
@@ -1211,7 +1213,7 @@
         </div>
       </div>
 
-    </section>
+    </details>
 
     <main>
       <section class="section active" id="tab-dashboard">
@@ -1923,6 +1925,7 @@
     <div class="footer">
       DPRO PET SALON LINE SYSTEM / STEP PETSALON-PHOTO-1D owner.html
     </div>
+    </div><!-- pet-owner-content -->
   </div>
 
   <div class="modal" id="completeModal">
@@ -5127,7 +5130,7 @@
     </div>
   </div>
 
-<script src="config.js"></script>
+<script src="config.js?v=20261210-r13fix1"></script>
 
 <script>
 (() => {

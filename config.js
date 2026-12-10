@@ -54,70 +54,15 @@ window.DPRO_PETSALON_CONFIG = Object.freeze({
   }
 })();
 
-// DPRO TUTORIAL BATCH-08 R3:
-// owner.html only. Exactly 10 read-only/UI-only First10 steps.
+// PETSALON R11-R13: support cards replace the former auto-injected First10 and Guide Center launchers.
+// Legacy assets stay in the repository. Explicit older First10 links go to the isolated tutorial.
 (() => {
   "use strict";
   const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-  if (page !== "owner.html") return;
-  if (window.__DPRO_PETSALON_TUTORIAL_ASSETS_REQUESTED__) return;
-  window.__DPRO_PETSALON_TUTORIAL_ASSETS_REQUESTED__ = true;
-
-  const version = "PETSALON-B08-R3-FIRST10-V1.2-20260829";
-  if (!document.querySelector('link[data-dpro-tutorial-style]')) {
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = `./dpro-tutorial.css?v=${encodeURIComponent(version)}`;
-    link.dataset.dproTutorialStyle = version;
-    document.head.appendChild(link);
+  const qs = new URLSearchParams(location.search);
+  if (page === "owner.html" && qs.get("guide") === "first10") {
+    location.replace(new URL("petsalon-support-tutorial.html", location.href).href);
   }
-
-  const loadScript = (src, marker) => new Promise((resolve, reject) => {
-    const existing = document.querySelector(`script[data-dpro-tutorial-script="${marker}"]`);
-    if (existing) return resolve();
-    const script = document.createElement("script");
-    script.src = `${src}?v=${encodeURIComponent(version)}`;
-    script.defer = true;
-    script.dataset.dproTutorialScript = marker;
-    script.onload = resolve;
-    script.onerror = () => reject(new Error(`DPRO_TUTORIAL_ASSET_LOAD_FAILED:${marker}`));
-    document.head.appendChild(script);
-  });
-
-  const boot = async () => {
-    try {
-      await loadScript("./petsalon-tutorial-content.js", "content");
-      await loadScript("./dpro-tutorial.js", "runtime");
-    } catch (error) {
-      console.error("DPRO TUTORIAL LOAD FAILED", error);
-    }
-  };
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
-  else boot();
-})();
-
-// DPRO GUIDE CENTER BATCH-08 R4:
-// Add a permanent operation-guide entry to protected PET SALON business screens.
-// The Guide Center itself is owner-auth protected by the protectedPages list above.
-(() => {
-  "use strict";
-  const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-  const guideEntryPages = new Set([
-    "owner.html",
-    "owner-ipad.html",
-    "reception.html",
-    "rebook-admin.html",
-    "pet-record.html"
-  ]);
-  if (!guideEntryPages.has(page)) return;
-  if (window.__DPRO_PETSALON_GUIDE_ENTRY_REQUESTED__) return;
-  window.__DPRO_PETSALON_GUIDE_ENTRY_REQUESTED__ = true;
-  const script = document.createElement("script");
-  script.src = "./dpro-guide-entry.js?v=PETSALON-B08-R4-GUIDE-V1.0-20260829";
-  script.defer = true;
-  script.dataset.dproGuideEntry = "PETSALON-GUIDE-CENTER-V1.0";
-  document.head.appendChild(script);
 })();
 
 // DPRO PRODUCT EVERGREEN / PET SALON R8:
