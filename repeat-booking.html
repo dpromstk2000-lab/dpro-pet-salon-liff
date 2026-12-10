@@ -23,10 +23,12 @@ button,.button{border:0;border-radius:13px;padding:13px 15px;min-height:49px;bac
 </style>
 <meta name="dpro-frontend-version" content="PETSALON-PR-R2-FRONT-20260826">
 <meta name="dpro-frontend-alignment" content="PETSALON-PR-R2.1-FRONT-ALIGN-20260827">
+<link rel="stylesheet" href="petsalon-support-entry-r11.css?v=20261210">
 </head>
 <body>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">DPRO PET SALON / REPEAT BOOKING</div><h1 id="shopName">次回予約希望</h1><p id="publicMessage">前回の施術内容を確認し、次回予約の希望を送信できます。</p><div class="line-state" id="lineState">通常ブラウザ対応</div></section>
+<nav class="pet-support-entry" aria-label="操作サポート"><a href="guide-center.html?role=web" target="_blank" rel="noopener noreferrer">役割別操作ガイド</a><a href="petsalon-support-print.html" target="_blank" rel="noopener noreferrer">印刷用操作マニュアル</a></nav>
 <section class="card" id="lookupCard"><h2>電話番号でペットを確認</h2><p class="lead">予約時に登録した電話番号を入力してください。登録済みのペットと前回施術内容を表示します。</p><label for="phone">電話番号</label><div class="row"><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="例：09012345678"><button id="lookupBtn" type="button">ペットを確認</button></div><div class="message" id="message"></div></section>
 <section class="card hidden" id="petCard"><h2>予約するペットを選択</h2><p class="lead">複数登録されている場合は、今回予約するペットを1頭選択してください。</p><div class="pet-list" id="petList"></div></section>
 <section class="card hidden" id="requestCard"><h2>希望内容を入力</h2><div class="mode-grid"><label class="mode"><div><input type="radio" name="mode" value="same" checked><strong>前回と同じ内容</strong></div><p>前回カルテのメニューとオプションをそのまま使用します。</p></label><label class="mode"><div><input type="radio" name="mode" value="custom"><strong>内容を変更する</strong></div><p>希望メニューとオプションを入力して店舗へ送ります。</p></label></div><div class="form-grid" style="margin-top:14px"><div class="full"><label for="menu">希望メニュー</label><input id="menu" placeholder="例：シャンプー＋全身カット"></div><div class="full"><label for="options">希望オプション</label><input id="options" placeholder="例：歯磨き、肉球ケア"><div class="options" id="previousOptions"></div></div><div class="full"><label>希望日時（最大3件）</label><div class="slot-list" id="slotList"></div></div><div class="full"><label for="note">店舗への連絡事項</label><textarea id="note" placeholder="例：前回と同じ丸い仕上がりを希望します。"></textarea></div><div class="full"><div class="summary" id="summary">ペットと希望日時を選択してください。</div></div></div><button id="submitBtn" type="button" style="width:100%;margin-top:13px">この内容で予約希望を送る</button><div class="notice">送信時点では予約確定ではありません。店舗が空き状況を確認し、LINEまたは電話でご連絡します。</div></section>

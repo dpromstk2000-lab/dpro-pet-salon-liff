@@ -1,0 +1,1 @@
+(()=>{"use strict";const nav=document.querySelector('.pet-support-nav');if(nav)nav.addEventListener('click',()=>{document.querySelector('.tab[data-tab="dashboard"]')?.click();setTimeout(()=>document.getElementById('pet-operation-support')?.scrollIntoView({block:'start',behavior:'smooth'}),350)});})();

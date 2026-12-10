@@ -1,0 +1,1767 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' 'self'; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'"><title>DPRO PET SALON｜体験型チュートリアル</title><style>
+    :root{
+      --bg:#fffaf4;
+      --card:#ffffff;
+      --ink:#2f2722;
+      --muted:#7d6f66;
+      --line:#eadfd5;
+      --main:#8a5a3c;
+      --main2:#b98055;
+      --soft:#f6eadf;
+      --soft2:#fff4ea;
+      --danger:#b54747;
+      --ok:#2f7d55;
+      --blue:#315f8f;
+      --yellow:#9a6b00;
+      --shadow:0 18px 45px rgba(70,42,25,.10);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(185,128,85,.18), transparent 34%),
+        linear-gradient(180deg,#fffaf4 0%,#fff 44%,#fffaf4 100%);
+      line-height:1.62;
+    }
+    button,input,select,textarea{font:inherit}
+    .wrap{max-width:1180px;margin:0 auto;padding:18px 14px 42px}
+    .hero{
+      background:linear-gradient(135deg,#3f2b22,#8a5a3c 56%,#c99a6b);
+      color:#fff;
+      border-radius:28px;
+      padding:22px 18px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      width:260px;height:260px;border-radius:999px;
+      right:-100px;top:-100px;
+      background:rgba(255,255,255,.13);
+    }
+    .hero-top{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      position:relative;
+      z-index:1;
+    }
+    .badge{
+      display:inline-flex;gap:7px;align-items:center;
+      padding:7px 11px;border-radius:999px;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.25);
+      font-size:12px;
+      letter-spacing:.04em;
+    }
+    h1{margin:10px 0 5px;font-size:25px;line-height:1.25}
+    .hero p{margin:0;color:rgba(255,255,255,.88);font-size:13px}
+    .hero-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .pill{
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--muted);
+      padding:7px 10px;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .pill.dark{
+      color:#fff;
+      border-color:rgba(255,255,255,.25);
+      background:rgba(255,255,255,.12);
+    }
+    .tabs{
+      margin-top:14px;
+      display:flex;
+      gap:8px;
+      overflow:auto;
+      padding-bottom:2px;
+    }
+    .tab{
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--muted);
+      border-radius:999px;
+      padding:9px 12px;
+      font-weight:800;
+      font-size:13px;
+      white-space:nowrap;
+      cursor:pointer;
+    }
+    .tab.active{
+      color:#fff;
+      background:var(--main);
+      border-color:var(--main);
+    }
+    .grid{display:grid;gap:14px;margin-top:14px}
+    @media(min-width:920px){.grid.two{grid-template-columns:1fr 1fr}.grid.sidebar{grid-template-columns:1.15fr .85fr}}
+    .card{
+      background:rgba(255,255,255,.94);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:17px;
+      box-shadow:0 10px 28px rgba(70,42,25,.07);
+    }
+    .card-head{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      justify-content:space-between;
+      margin-bottom:12px;
+    }
+    h2{font-size:18px;margin:0;line-height:1.35}
+    .lead{font-size:12px;color:var(--muted);margin:4px 0 0}
+    .kpis{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      margin-top:14px;
+    }
+    .kpi{
+      background:rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.24);
+      border-radius:18px;
+      padding:12px;
+      position:relative;
+      z-index:1;
+    }
+    .kpi b{display:block;font-size:23px;line-height:1}
+    .kpi span{display:block;font-size:11px;color:rgba(255,255,255,.78);margin-top:5px}
+    label{
+      display:block;
+      font-weight:800;
+      font-size:13px;
+      margin:12px 0 6px;
+    }
+    input,select,textarea{
+      width:100%;
+      border:1px solid #ddd2c9;
+      background:#fff;
+      border-radius:14px;
+      padding:11px 12px;
+      outline:none;
+      color:var(--ink);
+    }
+    textarea{min-height:92px;resize:vertical}
+    input:focus,select:focus,textarea:focus{
+      border-color:var(--main2);
+      box-shadow:0 0 0 4px rgba(185,128,85,.13);
+    }
+    .row{display:grid;gap:10px}
+    @media(min-width:720px){.row.two{grid-template-columns:1fr 1fr}.row.three{grid-template-columns:1fr 1fr 1fr}}
+    .btn{
+      border:0;
+      border-radius:14px;
+      padding:11px 13px;
+      font-weight:900;
+      cursor:pointer;
+      background:var(--main);
+      color:#fff;
+      box-shadow:0 10px 22px rgba(138,90,60,.18);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      text-decoration:none;
+    }
+    .btn.secondary{
+      background:#fff;
+      color:var(--main);
+      border:1px solid var(--line);
+      box-shadow:none;
+    }
+    .btn.ok{background:var(--ok)}
+    .btn.blue{background:var(--blue)}
+    .btn.warn{background:var(--yellow)}
+    .btn.danger{background:var(--danger)}
+    .btn.small{
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:11px;
+      box-shadow:none;
+    }
+    .btn[disabled]{opacity:.55;cursor:not-allowed}
+    .btns{display:flex;gap:8px;flex-wrap:wrap}
+    .notice{
+      padding:12px 13px;
+      border-radius:16px;
+      background:var(--soft2);
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .alert{
+      display:none;
+      padding:13px;
+      border-radius:16px;
+      margin-top:12px;
+      font-weight:800;
+      font-size:13px;
+      white-space:pre-wrap;
+    }
+    .alert.show{display:block}
+    .alert.err{background:#fff1f1;color:var(--danger);border:1px solid #f0caca}
+    .alert.ok{background:#eefaf3;color:var(--ok);border:1px solid #ccebd9}
+    .settings-save-feedback{
+      display:none;
+      margin-top:12px;
+      padding:13px 14px;
+      border-radius:16px;
+      border:1px solid #ccebd9;
+      background:#eefaf3;
+      color:var(--ok);
+      font-size:13px;
+      font-weight:800;
+      white-space:normal;
+    }
+    .settings-save-feedback.show{display:block}
+    .settings-save-feedback.saving{background:#fff8e5;color:#9a6b00;border-color:#ecd9a1}
+    .settings-save-feedback.nochange{background:#f8f5f2;color:#7d6f66;border-color:#e1d8cf}
+    .settings-save-feedback.err{background:#fff1f1;color:var(--danger);border-color:#f0caca}
+    .settings-save-feedback .save-title{font-size:14px;font-weight:1000;margin-bottom:5px}
+    .settings-save-feedback ul{margin:7px 0 0;padding-left:1.25em}
+    .settings-save-feedback li{margin:2px 0}
+    .settings-shell{
+      display:grid;
+      gap:14px;
+      align-items:start;
+    }
+    @media(min-width:920px){
+      .settings-shell{grid-template-columns:240px 1fr}
+      .settings-index{position:sticky;top:12px}
+    }
+    .settings-index{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:12px;
+      box-shadow:0 10px 28px rgba(70,42,25,.06);
+    }
+    .settings-index-title{font-size:12px;color:var(--muted);font-weight:900;margin:0 0 8px}
+    .settings-index-list{display:grid;gap:7px}
+    .settings-index-btn{
+      width:100%;
+      border:1px solid var(--line);
+      background:#fffaf7;
+      color:var(--main);
+      border-radius:14px;
+      padding:10px 11px;
+      text-align:left;
+      font-weight:900;
+      cursor:pointer;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+    }
+    .settings-index-btn small{display:block;color:var(--muted);font-weight:700;font-size:10px;line-height:1.3;margin-top:2px}
+    .settings-index-btn.active{background:var(--main);color:#fff;border-color:var(--main);box-shadow:0 8px 18px rgba(138,90,60,.18)}
+    .settings-index-btn.active small{color:rgba(255,255,255,.78)}
+    .settings-panel{display:none}
+    .settings-panel.active{display:block}
+    .settings-panel .card{margin-top:0}
+    .settings-panel-stack{display:grid;gap:14px}
+    .settings-panel-actions{position:sticky;bottom:10px;background:rgba(255,250,244,.84);backdrop-filter:blur(8px);padding:8px;border-radius:18px;border:1px solid var(--line);margin-top:12px}
+    .menu-settings-card{grid-column:1 / -1}
+    .menu-list-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .menu-category-title{
+      margin:16px 0 8px;
+      font-size:13px;
+      font-weight:1000;
+      color:var(--main);
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .menu-category-title:after{content:"";height:1px;background:var(--line);flex:1}
+    .menu-editor-row{border:1px solid var(--line);background:#fffaf5;border-radius:16px;padding:0;margin-bottom:8px;overflow:hidden}
+    .menu-editor-row.off{opacity:.66}
+    .menu-row-summary{
+      display:grid;
+      grid-template-columns:1fr auto auto auto;
+      gap:8px;
+      align-items:center;
+      padding:12px;
+      cursor:pointer;
+    }
+    .menu-row-title{font-weight:1000;line-height:1.35}
+    .menu-row-sub{font-size:11px;color:var(--muted);margin-top:3px}
+    .menu-chip{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:5px 8px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid var(--line);
+      font-size:11px;
+      font-weight:900;
+      white-space:nowrap;
+      color:var(--main);
+    }
+    .menu-chip.off{background:#f3eeea;color:var(--muted)}
+    .menu-editor-detail{display:none;border-top:1px solid var(--line);padding:12px;background:#fff}
+    .menu-editor-row.open .menu-editor-detail{display:block}
+    .menu-editor-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .menu-editor-grid .wide{grid-column:1 / -1}
+    .menu-code-note{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45}
+    @media(max-width:820px){
+      .settings-index{position:static}
+      .settings-index-list{grid-template-columns:1fr 1fr}
+      .settings-index-btn{font-size:12px;padding:9px}
+      .settings-index-btn small{display:none}
+      .menu-row-summary{grid-template-columns:1fr auto;align-items:start}
+      .menu-row-summary .menu-chip:nth-last-child(n+2){display:none}
+      .menu-editor-grid{grid-template-columns:1fr 1fr}
+      .menu-editor-grid .wide{grid-column:1 / -1}
+    }
+    .setting-changed{
+      animation:settingFlash 2.6s ease;
+      border-color:var(--ok)!important;
+      box-shadow:0 0 0 4px rgba(47,125,85,.15)!important;
+    }
+    @keyframes settingFlash{
+      0%{background:#e9f7ef}
+      70%{background:#e9f7ef}
+      100%{background:#fff}
+    }
+    .section{display:none}
+    .section.active{display:block}
+    .res-card,.follow-card{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:18px;
+      padding:13px;
+      margin-top:10px;
+    }
+    .res-top,.follow-top{
+      display:flex;
+      gap:10px;
+      justify-content:space-between;
+      align-items:flex-start;
+      margin-bottom:8px;
+    }
+    .time{
+      font-size:21px;
+      font-weight:900;
+      color:var(--main);
+      line-height:1;
+      white-space:nowrap;
+    }
+    .name{
+      font-size:16px;
+      font-weight:900;
+      line-height:1.35;
+    }
+    .sub{
+      color:var(--muted);
+      font-size:12px;
+      margin-top:2px;
+    }
+    .status{
+      border-radius:999px;
+      padding:5px 9px;
+      font-size:11px;
+      font-weight:900;
+      background:#f1ebe5;
+      color:var(--main);
+      white-space:nowrap;
+    }
+    .status.requested{background:#fff6dc;color:#8b6100}
+    .status.confirmed{background:#eaf3ff;color:#315f8f}
+    .status.visited{background:#edf7ef;color:#2f7d55}
+    .status.completed{background:#e9f7f0;color:#2f7d55}
+    .status.cancelled,.status.no_show{background:#fff0f0;color:#b54747}
+
+    .multi-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#7a3f2f;
+      color:#fff;
+      font-size:11px;
+      font-weight:1000;
+      white-space:nowrap;
+      box-shadow:0 6px 14px rgba(122,63,47,.18);
+    }
+    .multi-badge.light{
+      background:#fff3e7;
+      color:#7a3f2f;
+      border:1px solid #e6c8b2;
+      box-shadow:none;
+    }
+    .res-card.multi{
+      border-color:#d6a47e;
+      background:
+        linear-gradient(90deg, rgba(255,247,239,.96), #fff 40%),
+        #fff;
+      box-shadow:0 12px 28px rgba(138,90,60,.10);
+      position:relative;
+      overflow:hidden;
+    }
+    .res-card.multi:before{
+      content:"多頭予約";
+      position:absolute;
+      right:-34px;
+      top:16px;
+      transform:rotate(35deg);
+      background:#8a5a3c;
+      color:#fff;
+      padding:4px 42px;
+      font-size:10px;
+      font-weight:1000;
+      letter-spacing:.08em;
+      opacity:.9;
+    }
+    .multi-summary{
+      border:1px solid #e6c8b2;
+      background:#fff6ed;
+      color:#6e4c3b;
+      border-radius:14px;
+      padding:9px 10px;
+      font-size:12px;
+      font-weight:800;
+      margin:8px 0 10px;
+      display:flex;
+      gap:8px;
+      align-items:flex-start;
+      justify-content:space-between;
+      position:relative;
+      z-index:1;
+    }
+    .multi-summary span{
+      display:block;
+      color:#8a5a3c;
+      font-size:11px;
+      font-weight:1000;
+      margin-bottom:2px;
+    }
+
+
+    .history-wrap{
+      margin-top:14px;
+      border:1px solid #eadfd5;
+      background:#fffaf6;
+      border-radius:18px;
+      overflow:hidden;
+    }
+    .history-wrap summary{
+      cursor:pointer;
+      padding:12px 13px;
+      font-weight:1000;
+      color:#8a5a3c;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:center;
+      list-style:none;
+    }
+    .history-wrap summary::-webkit-details-marker{display:none}
+    .history-count{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:26px;
+      height:22px;
+      padding:0 8px;
+      border-radius:999px;
+      background:#8a5a3c;
+      color:#fff;
+      font-size:12px;
+      font-weight:1000;
+    }
+    .history-body{
+      border-top:1px solid #eadfd5;
+      padding:10px;
+      display:grid;
+      gap:8px;
+    }
+    .res-card.history{
+      opacity:.86;
+      background:#fbf8f5;
+      box-shadow:none;
+    }
+    .res-card.history .time{
+      color:#7d6f66;
+    }
+    .history-note{
+      color:#7d6f66;
+      font-size:12px;
+      padding:0 13px 12px;
+    }
+
+    .info-grid{display:grid;gap:8px;margin:10px 0}
+    @media(min-width:720px){.info-grid{grid-template-columns:1fr 1fr}}
+    .info{
+      background:var(--soft2);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:9px 10px;
+      font-size:12px;
+    }
+    .info b{
+      color:var(--main);
+      display:block;
+      font-size:11px;
+      margin-bottom:2px;
+    }
+    .message-box{
+      background:#f8f5f2;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:11px;
+      font-size:13px;
+      white-space:pre-wrap;
+      color:#463b35;
+      margin:8px 0;
+    }
+    .empty{
+      text-align:center;
+      color:var(--muted);
+      border:1px dashed #d8c7ba;
+      border-radius:18px;
+      padding:24px 14px;
+      background:#fff;
+      margin-top:10px;
+    }
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(30,20,14,.42);
+      display:none;
+      place-items:center;
+      z-index:20;
+      padding:14px;
+    }
+    .modal.show{display:grid}
+    .modal-card{
+      background:#fff;
+      border-radius:24px;
+      border:1px solid var(--line);
+      padding:18px;
+      max-width:720px;
+      width:100%;
+      box-shadow:0 24px 70px rgba(0,0,0,.22);
+      max-height:88vh;
+      overflow:auto;
+    }
+    .close-row{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:flex-start;
+      margin-bottom:12px;
+    }
+    .checks{display:grid;gap:8px}
+    @media(min-width:720px){.checks{grid-template-columns:1fr 1fr 1fr 1fr}}
+    .check{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      padding:9px;
+      border:1px solid var(--line);
+      background:var(--soft2);
+      border-radius:14px;
+      font-size:13px;
+      font-weight:800;
+    }
+    .check input{width:auto}
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:11px;
+      margin-top:18px;
+    }
+    .hidden{display:none!important}
+    .copy-note{font-size:12px;color:var(--muted)}
+      .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;filter:grayscale(.2)}
+  
+    .search-result{
+      background:#fff8f0;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      margin-top:12px;
+      font-size:13px;
+      line-height:1.65;
+    }
+    .pet-select-row{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+  
+    .todo-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      margin-top:12px;
+    }
+    .todo-item{
+      border:1px solid var(--line);
+      background:#fffaf6;
+      border-radius:16px;
+      padding:13px;
+      min-height:92px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .todo-item.urgent{
+      background:#fff1ef;
+      border-color:#efc7c0;
+    }
+    .todo-item.good{
+      background:#eefaf5;
+      border-color:#c8eadb;
+    }
+    .todo-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+    }
+    .todo-title{
+      font-size:13px;
+      font-weight:1000;
+      color:#6f4934;
+    }
+    .todo-count{
+      display:inline-flex;
+      min-width:30px;
+      height:28px;
+      border-radius:999px;
+      align-items:center;
+      justify-content:center;
+      background:var(--main);
+      color:white;
+      font-weight:1000;
+      padding:0 9px;
+      font-size:14px;
+    }
+    .todo-sub{
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.55;
+    }
+    .todo-actions{
+      display:flex;
+      gap:7px;
+      flex-wrap:wrap;
+    }
+    .todo-actions .btn{
+      padding:8px 10px;
+      font-size:12px;
+    }
+    @media(max-width:900px){
+      .todo-grid{grid-template-columns:1fr}
+    }
+
+  
+    .search-card{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:white;
+      padding:14px;
+      margin-bottom:12px;
+    }
+    .search-card-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .search-name{
+      font-size:18px;
+      font-weight:1000;
+      color:#5b3526;
+    }
+    .search-meta{
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.55;
+      margin-top:4px;
+    }
+    .pet-chip-row{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .pet-chip{
+      border:1px solid var(--line);
+      background:#fff4ec;
+      border-radius:14px;
+      padding:9px 10px;
+      font-size:12px;
+      line-height:1.55;
+      min-width:180px;
+    }
+
+    /* STEP PETSALON-PHOTO-1D: 店舗側は写真を見るだけ。写真未登録なら従来アイコン表示 */
+    .pet-with-photo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width:0;
+    }
+    .pet-with-photo .pet-copy{
+      min-width:0;
+    }
+    .pet-avatar{
+      width:44px;
+      height:44px;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      flex:0 0 auto;
+      border:1px solid #e5cdbc;
+      background:linear-gradient(135deg,#fff7ef,#ead6c7);
+      color:#8a5a3c;
+      font-size:20px;
+      font-weight:1000;
+      box-shadow:0 8px 18px rgba(80,45,25,.10);
+    }
+    .pet-avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .pet-avatar.small{
+      width:34px;
+      height:34px;
+      font-size:16px;
+      box-shadow:none;
+    }
+    .pet-avatar.large{
+      width:54px;
+      height:54px;
+      font-size:24px;
+    }
+    .pet-chip .pet-with-photo{
+      align-items:flex-start;
+    }
+    .pet-chip .pet-name-line{
+      font-weight:1000;
+      color:#5b3526;
+    }
+    .pet-photo-note{
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      color:#8a5a3c;
+      font-size:11px;
+      font-weight:900;
+      margin-top:4px;
+    }
+    .pet-photo-note.missing{
+      color:var(--muted);
+      font-weight:800;
+    }
+    .mini-list{
+      margin-top:10px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+    }
+    .mini-box{
+      border:1px solid var(--line);
+      background:#fffaf6;
+      border-radius:12px;
+      padding:9px;
+      font-size:12px;
+      line-height:1.55;
+    }
+    @media(max-width:900px){
+      .mini-list{grid-template-columns:1fr}
+    }
+
+  
+    .hotel-board{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+      margin-top:12px;
+    }
+    .hotel-summary-card{
+      border:1px solid var(--line);
+      background:#fffaf6;
+      border-radius:16px;
+      padding:12px;
+      min-height:86px;
+    }
+    .hotel-summary-card.attention{
+      background:#fff1ef;
+      border-color:#efc7c0;
+    }
+    .hotel-summary-card.good{
+      background:#eefaf5;
+      border-color:#c8eadb;
+    }
+    .hotel-summary-title{
+      font-size:12px;
+      font-weight:1000;
+      color:#6f4934;
+      margin-bottom:8px;
+    }
+    .hotel-summary-count{
+      font-size:24px;
+      font-weight:1000;
+      color:#8f5d3d;
+      line-height:1;
+    }
+    .hotel-summary-sub{
+      font-size:11px;
+      color:var(--muted);
+      line-height:1.55;
+      margin-top:8px;
+    }
+    .hotel-section-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin:18px 0 10px;
+      padding-top:8px;
+      border-top:1px solid #f0e2d6;
+    }
+    .hotel-section-title h3{
+      margin:0;
+      font-size:16px;
+    }
+    @media(max-width:900px){
+      .hotel-board{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:560px){
+      .hotel-board{grid-template-columns:1fr}
+    }
+
+  
+    .template-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    .template-card{
+      border:1px solid var(--line);
+      background:white;
+      border-radius:18px;
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .template-card h3{
+      margin:0;
+      font-size:16px;
+      color:#5b3526;
+    }
+    .template-card .lead{
+      min-height:36px;
+    }
+    .template-text{
+      width:100%;
+      min-height:170px;
+      font-size:13px;
+      line-height:1.65;
+      background:#fffaf6;
+      white-space:pre-wrap;
+    }
+    .template-help{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+      margin-top:10px;
+    }
+    .template-help div{
+      border:1px solid var(--line);
+      background:#fff4ec;
+      border-radius:12px;
+      padding:9px;
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.55;
+    }
+    @media(max-width:900px){
+      .template-grid{grid-template-columns:1fr}
+      .template-help{grid-template-columns:1fr}
+    }
+
+
+    /* STEP PETSALON-18Q: 予約確定リアクション強化 */
+    .action-feedback{
+      margin-top:14px;
+      border:1px solid #ccebd9;
+      background:linear-gradient(135deg,#eefaf3,#ffffff 62%);
+      color:#275f43;
+      border-radius:20px;
+      padding:15px;
+      box-shadow:0 16px 36px rgba(47,125,85,.14);
+      position:relative;
+      overflow:hidden;
+    }
+    .action-feedback:before{
+      content:"";
+      position:absolute;
+      width:140px;height:140px;border-radius:999px;
+      right:-52px;top:-58px;
+      background:rgba(47,125,85,.10);
+    }
+    .action-feedback-head{
+      display:flex;
+      gap:10px;
+      justify-content:space-between;
+      align-items:flex-start;
+      position:relative;
+      z-index:1;
+    }
+    .action-feedback-icon{
+      width:42px;height:42px;border-radius:999px;
+      display:flex;align-items:center;justify-content:center;
+      flex:0 0 auto;
+      background:#2f7d55;
+      color:#fff;
+      font-weight:1000;
+      box-shadow:0 10px 22px rgba(47,125,85,.22);
+    }
+    .action-feedback-title{
+      font-size:18px;
+      font-weight:1000;
+      line-height:1.35;
+      margin:0;
+      color:#245a3e;
+    }
+    .action-feedback-body{
+      margin:3px 0 0;
+      color:#4f6d5b;
+      font-size:13px;
+      line-height:1.6;
+    }
+    .action-feedback-grid{
+      display:grid;
+      gap:8px;
+      margin-top:12px;
+      position:relative;
+      z-index:1;
+    }
+    @media(min-width:720px){.action-feedback-grid{grid-template-columns:1fr 1fr 1fr}}
+    .action-feedback-item{
+      background:#fff;
+      border:1px solid #d7ecdf;
+      border-radius:14px;
+      padding:10px;
+      font-size:12px;
+      color:#315f45;
+      min-width:0;
+      overflow-wrap:anywhere;
+    }
+    .action-feedback-item b{
+      display:block;
+      color:#2f7d55;
+      font-size:11px;
+      margin-bottom:2px;
+    }
+    .action-feedback-copy{
+      background:#fff;
+      border:1px solid #d7ecdf;
+      border-radius:16px;
+      padding:11px;
+      margin-top:12px;
+      position:relative;
+      z-index:1;
+    }
+    .action-feedback-copy .message-box{
+      margin:8px 0 10px;
+      background:#f8fdf9;
+      border-color:#d7ecdf;
+    }
+    .feedback-close{
+      border:0;
+      background:rgba(47,125,85,.10);
+      color:#2f7d55;
+      border-radius:999px;
+      width:30px;height:30px;
+      font-weight:1000;
+      cursor:pointer;
+      position:relative;
+      z-index:2;
+    }
+    .res-card.status-updating{
+      opacity:.76;
+      transform:scale(.997);
+    }
+    .res-card.action-success{
+      border-color:#8bd2a9;
+      box-shadow:0 0 0 4px rgba(47,125,85,.12), 0 14px 32px rgba(47,125,85,.12);
+      animation:successFlash 1.25s ease-out 1;
+    }
+    .res-card .confirmed-inline-note{
+      margin-top:10px;
+      border:1px solid #ccebd9;
+      background:#eefaf3;
+      color:#2f7d55;
+      border-radius:14px;
+      padding:10px;
+      font-size:12px;
+      font-weight:900;
+    }
+    .copy-helper-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .copy-helper-row .btn{min-height:34px}
+    .editable-line-message{
+      width:100%;min-height:132px;border:1px solid var(--line);border-radius:16px;
+      background:#fffaf7;padding:12px;resize:vertical;white-space:pre-wrap;
+    }
+    .ops-note{font-size:12px;color:var(--muted);font-weight:800;margin-top:8px}
+    @keyframes successFlash{
+      0%{transform:scale(1);background:#fff}
+      35%{transform:scale(1.01);background:#eefaf3}
+      100%{transform:scale(1);background:#fff}
+    }
+    @media(max-width:640px){
+      .action-feedback-head{align-items:flex-start}
+      .action-feedback-title{font-size:16px}
+      .action-feedback .btns .btn{width:100%}
+    }
+
+  
+    /* =========================================================
+       STEP PETSALON-BRUSHUP-6 / DPRO NEXT 今日の施術ボード
+       ========================================================= */
+    .next-connection-strip{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:minmax(300px,1fr) auto;gap:12px;align-items:end}
+    .next-connection-strip label{display:block;font-size:13px;font-weight:900;margin-bottom:6px}
+    .next-connection-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .next-board-card{border:2px solid #e6d1c1;background:linear-gradient(180deg,#fff,#fffaf6);overflow:hidden}
+    .next-board-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+    .next-board-head h2{font-size:23px;margin:0 0 5px}
+    .next-board-head .lead{font-size:14px;line-height:1.75}
+    .next-board-tools{display:flex;align-items:end;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .next-board-tools label{font-size:12px;font-weight:900;color:var(--muted);display:block;margin-bottom:4px}
+    .next-board-tools input{min-width:150px}
+    .next-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 12px}
+    .next-count{border:1px solid var(--line);border-radius:17px;background:#fff;padding:12px 14px;min-height:80px}
+    .next-count b{display:block;font-size:27px;line-height:1.15;color:var(--main)}
+    .next-count span{font-size:13px;font-weight:900;color:var(--muted)}
+    .next-filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+    .next-filter{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:900;cursor:pointer}
+    .next-filter.active{background:var(--main);border-color:var(--main);color:#fff}
+    .next-workflow-list{display:grid;gap:12px}
+    .next-res-card{border:1px solid var(--line);border-radius:20px;background:#fff;padding:15px;box-shadow:0 8px 20px rgba(70,42,25,.06)}
+    .next-res-top{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px;align-items:start}
+    .next-time{font-size:26px;font-weight:1000;color:var(--main);letter-spacing:.01em}
+    .next-pet-name{font-size:20px;font-weight:1000;line-height:1.35}
+    .next-owner-line{font-size:14px;color:var(--muted);font-weight:800;margin-top:3px}
+    .next-status{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:1000;white-space:nowrap;background:#f2ece7;color:var(--main-dark)}
+    .next-status.checked_in{background:#eaf3ff;color:#315f8f}.next-status.grooming{background:#fff3d8;color:#8c6200}.next-status.pickup_ready{background:#ecf9f2;color:#24754d}.next-status.handed_over{background:#eceff3;color:#54606c}.next-status.requested{background:#fff2d8;color:#8c6200}
+    .next-service-line{margin-top:10px;padding:10px 12px;background:#fff8f2;border-radius:14px;font-size:14px;font-weight:900}
+    .next-alerts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+    .next-alert-tag{border-radius:999px;padding:6px 10px;background:#fff0f0;color:#a53e3e;font-size:12px;font-weight:1000;border:1px solid #f0cccc}
+    .next-alert-tag.behavior{background:#fff8e6;color:#8a6500;border-color:#ead7a2}.next-alert-tag.health{background:#fff0f0}.next-alert-tag.vaccination{background:#f3efff;color:#6943a0;border-color:#dcd0f4}
+    .next-meta-row{display:grid;grid-template-columns:minmax(220px,1fr) minmax(220px,1fr);gap:10px;margin-top:11px}
+    .next-meta-box{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+    .next-meta-box label{display:block;font-size:12px;font-weight:900;color:var(--muted);margin-bottom:5px}
+    .next-staff-row{display:flex;gap:8px}.next-staff-row select{min-width:0;flex:1}.next-staff-row button{flex:0 0 auto}
+    .next-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px}
+    .next-action-btn{border:none;border-radius:14px;min-height:48px;padding:10px 8px;font-size:14px;font-weight:1000;cursor:pointer;background:#eee7e1;color:#89796d}
+    .next-action-btn.ready{background:var(--main);color:#fff;box-shadow:0 8px 16px rgba(80,45,25,.15)}
+    .next-action-btn.done{background:#edf7f1;color:#29734e}.next-action-btn:disabled{cursor:not-allowed;opacity:.62;box-shadow:none}
+    .next-secondary-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .next-secondary-actions .btn{min-height:38px;padding:8px 12px}
+    .next-empty{padding:26px 18px;border:1px dashed var(--line);border-radius:18px;background:#fffaf7;text-align:center;color:var(--muted);font-weight:900}
+    .next-board-message{display:none;margin-top:12px;padding:12px 14px;border-radius:15px;font-weight:900}.next-board-message.show{display:block}.next-board-message.ok{background:#eefaf3;color:#2f7d55;border:1px solid #ccebd9}.next-board-message.err{background:#fff0f0;color:#b54747;border:1px solid #f0cccc}
+    .next-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(35,25,20,.56);z-index:10000}.next-modal.show{display:flex}
+    .next-modal-panel{width:min(820px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:24px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.28)}
+    .next-modal-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}.next-modal-head h3{font-size:21px;margin:0}.next-modal-close{border:none;background:#f2ece7;border-radius:999px;width:40px;height:40px;font-size:20px;font-weight:1000;cursor:pointer}
+    .next-record-item{border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:10px;background:#fffaf7}.next-record-item b{font-size:16px}.next-record-sub{font-size:13px;color:var(--muted);font-weight:800;margin-top:4px;white-space:pre-wrap}
+    .next-notification-text{width:100%;min-height:170px;border:1px solid var(--line);border-radius:16px;padding:13px;background:#fffaf7;font-size:16px;line-height:1.7;resize:vertical}
+    .next-connection-status{font-size:12px;color:var(--muted);font-weight:900;margin-top:6px}
+    @media(max-width:900px){.next-res-top{grid-template-columns:78px minmax(0,1fr)}.next-res-top .next-status{grid-column:1/-1;justify-self:start}.next-counts{grid-template-columns:1fr 1fr}.next-meta-row{grid-template-columns:1fr}.next-actions{grid-template-columns:1fr 1fr}}
+    @media(max-width:640px){.next-connection-strip{grid-template-columns:1fr}.next-board-head{display:block}.next-board-tools{justify-content:flex-start;margin-top:12px}.next-counts{grid-template-columns:1fr 1fr}.next-res-top{grid-template-columns:1fr}.next-time{font-size:22px}.next-actions{grid-template-columns:1fr}.next-action-btn{min-height:52px}.next-staff-row{display:grid;grid-template-columns:1fr}.next-staff-row .btn{width:100%}}
+
+  
+    /* STEP PETSALON-BRUSHUP-6 / QR・iPad受付 */
+    .step6-reception-entry{border:2px solid #dcc2ae;background:linear-gradient(135deg,#fff,#fff6ee);overflow:hidden}
+    .step6-entry-grid{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+    .step6-entry-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+    .step6-entry-actions a{text-decoration:none}
+    @media(max-width:760px){.step6-entry-grid{grid-template-columns:1fr}.step6-entry-actions{justify-content:flex-start}.step6-entry-actions a{flex:1;text-align:center}}
+
+  
+    .step7-rebook-entry{border:2px solid #d7bca7;background:linear-gradient(135deg,#fff,#fff4eb)}
+    .step7-entry-grid{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+    .step7-entry-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+    .step7-entry-actions a{text-decoration:none}
+    @media(max-width:760px){.step7-entry-grid{grid-template-columns:1fr}.step7-entry-actions{justify-content:flex-start}.step7-entry-actions a{flex:1;text-align:center}}
+
+
+#pet-tutorial-banner{padding:14px;background:#fff4d9;color:#3e3023;border:1px solid #b79150;border-radius:12px;margin-bottom:12px}#pet-tutorial-banner button{margin:8px 6px 0 0}#pet-tour-card{position:fixed;z-index:2147480000;width:min(340px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;padding:14px;border:2px solid #315f8f;border-radius:12px;background:white;color:#292421;box-shadow:0 10px 28px #0003}#pet-tour-card h2{margin:8px 0;font-size:18px}#pet-tour-card p{margin:7px 0;font-size:14px;line-height:1.45}#pet-tour-card button{padding:8px 12px;margin:4px;border:1px solid #a68a73;border-radius:8px;background:#fff;color:#302922;font-weight:700}#pet-tour-card button:disabled{opacity:.4}.pet-tour-handle{cursor:grab;touch-action:none;padding:8px;background:#eaf0f7;color:#24486f;border-radius:6px;font-weight:800;font-size:13px;user-select:none}[data-pet-highlight]{outline:3px solid #315f8f!important;outline-offset:3px!important;scroll-margin:12px}button:disabled,input:disabled,select:disabled,textarea:disabled{cursor:not-allowed} @media(max-width:480px){#pet-tour-card{padding:9px}#pet-tour-card p{font-size:13px}} </style></head><body><div class="wrap"><section id="pet-tutorial-banner"><strong>閲覧専用・架空データ｜現行管理画面のHTMLを利用した隔離体験</strong><p>実API・認証・保存・通知・LINEには接続しません。入力や登録ボタンは無効です。業務の場所と流れを覚えるための画面です。通常の管理画面とは別です。</p><button class="btn" id="pet-tour-start" type="button">最初から体験</button><button class="btn secondary" id="pet-tour-close" type="button">終了</button></section><section class="hero">
+<div class="hero-top">
+<div>
+<span class="badge">🐾 DPRO PET SALON / OWNER</span> <span class="badge" id="modeBadge">隔離閲覧版</span>
+<h1 id="shopName">DPROペットサロン｜架空店舗・操作体験</h1>
+<p>予約・ペットカルテ・ホテル定員・次回案内をまとめて管理します。</p>
+</div>
+<div class="hero-actions">
+<button class="btn secondary small" disabled="" id="reloadBtn" type="button">再読み込み</button>
+<button aria-hidden="true" class="btn small" disabled="" hidden="" id="demoPrepareBtn" style="display:none!important" tabindex="-1" type="button">営業前デモ準備</button>
+</div>
+</div>
+<div class="kpis">
+<div class="kpi"><b id="kpiToday">3</b><span>本日の確定予約</span></div>
+<div class="kpi"><b id="kpiNext">1</b><span>新着予約希望</span></div>
+<div class="kpi"><b id="kpiFollow">1</b><span>未送信LINE</span></div>
+<div class="kpi"><b id="kpiHotelCap">2</b><span>ホテル定員目安</span></div>
+</div>
+<div class="tabs">
+<button class="tab active" data-tab="dashboard">今日の管理</button>
+<button class="tab" data-tab="manual">電話受付</button>
+<button class="tab" data-tab="customerSearch">顧客検索</button>
+<button class="tab" data-tab="day">日別予約</button>
+<button class="tab" data-tab="hotel">ホテル申込</button>
+<button class="tab" data-tab="followups">LINE案内</button>
+<button class="tab" data-tab="templates">文面テンプレ</button>
+<button class="tab" data-tab="settings">店舗設定</button>
+</div>
+</section><main>
+<section class="section active" id="tab-dashboard">
+<div class="card next-board-card" id="nextWorkflowCard">
+<div class="next-board-head">
+<div>
+<h2>今日の施術進捗</h2>
+<p class="lead">現場操作は「受付する → 施術開始 → お迎え可能 → お渡し完了」の4つだけです。既存予約・ホテル管理はこの下にそのまま残しています。</p>
+</div>
+<div class="next-board-tools">
+<div><label for="nextBoardDate">表示日</label><input disabled="" id="nextBoardDate" type="date"/></div>
+<button class="btn secondary small" disabled="" id="nextBoardRefreshBtn" type="button">進捗を更新</button>
+</div>
+</div>
+<div class="next-counts">
+<div class="next-count"><b id="nextCountBefore">0</b><span>来店前・受付待ち</span></div>
+<div class="next-count"><b id="nextCountGrooming">0</b><span>施術中</span></div>
+<div class="next-count"><b id="nextCountPickup">0</b><span>お迎え待ち</span></div>
+<div class="next-count"><b id="nextCountDone">0</b><span>お渡し完了</span></div>
+</div>
+<div class="next-filter-row" id="nextFilterRow">
+<button class="next-filter active" data-next-filter="active" disabled="" type="button">対応中</button>
+<button class="next-filter" data-next-filter="all" disabled="" type="button">すべて</button>
+<button class="next-filter" data-next-filter="before" disabled="" type="button">受付前</button>
+<button class="next-filter" data-next-filter="grooming" disabled="" type="button">施術中</button>
+<button class="next-filter" data-next-filter="pickup_ready" disabled="" type="button">お迎え待ち</button>
+<button class="next-filter" data-next-filter="handed_over" disabled="" type="button">完了</button>
+</div>
+<div class="next-workflow-list" id="nextWorkflowBoard"><div class="next-empty">追加Workerへ接続して本日の予約を読み込みます。</div></div>
+<div aria-live="polite" class="next-board-message" id="nextBoardMessage"></div>
+<div class="next-demo-tools" style="margin-top:12px;padding:14px;border:1px solid #eadccf;border-radius:15px;background:#fffaf6">
+<div style="display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap">
+<div><strong style="font-size:16px">STEP5 カルテ実機確認</strong><div class="next-connection-status">公開DEMOの確認データ準備・削除は停止しています。</div><div class="next-connection-status" id="nextDemoStatus" style="margin-top:4px">確認用データを調べています。</div></div>
+<div class="next-secondary-actions" style="margin-top:0">
+<button aria-hidden="true" class="btn secondary small" disabled="" hidden="" id="nextDemoPrepareBtn" style="display:none!important" tabindex="-1" type="button">確認データを準備</button>
+<button class="btn small" disabled="" id="nextDemoOpenBtn" type="button">カルテ画面を開く</button>
+<button aria-hidden="true" class="btn danger small" disabled="" hidden="" id="nextDemoCleanupBtn" style="display:none!important" tabindex="-1" type="button">確認データを削除</button>
+</div>
+</div>
+</div>
+</div>
+<section class="card step6-reception-entry" id="step6ReceptionEntry" style="margin-top:14px">
+<div class="step6-entry-grid">
+<div><h2 style="margin:0 0 5px">QR来店受付・店舗iPad受付</h2><p class="lead" style="margin:0">店頭QR、スタッフ受付、受付履歴を専用画面で管理します。通常の4段階施術進捗へ自動反映されます。</p></div>
+<div class="step6-entry-actions"><span aria-disabled="true" class="btn" id="step6ReceptionLink">受付専用iPadを開く</span><span aria-disabled="true" class="btn secondary" id="step6PublicCheckinLink" rel="noopener">お客様用QR受付を確認</span></div>
+</div>
+</section>
+<section class="card step7-rebook-entry" id="step7RebookEntry" style="margin-top:14px">
+<div class="step7-entry-grid">
+<div><h2 style="margin:0 0 5px">次回来店・前回と同じ内容で予約希望</h2><p class="lead" style="margin:0">ペット別の前回施術と次回来店目安を使い、予約希望の確認・連絡・確定管理を行います。</p></div>
+<div class="step7-entry-actions"><span aria-disabled="true" class="btn" id="step7RebookAdminLink">予約希望を管理</span><span aria-disabled="true" class="btn secondary" id="step7RebookPublicLink" rel="noopener">お客様画面を確認</span></div>
+</div>
+</section>
+<div class="card">
+<div class="card-head">
+<div>
+<h2>今日やること（未対応タスク）</h2>
+<p class="lead">予約希望・変更/キャンセル希望・ホテル申込・LINE送信待ちだけを表示します。確定済み予約は下の一覧へ移動します。</p>
+</div>
+<button class="btn secondary small" disabled="" id="refreshTodayTasksBtn" type="button">今日やること更新</button>
+</div>
+<div id="todayTasksBox">架空データ：確認待ちの予約希望があります。</div>
+</div>
+<div class="card">
+<div class="card-head">
+<div>
+<h2>新着予約希望・確認待ち</h2>
+<p class="lead" id="pendingLabel">お客様から入った予約希望です。確認して問題なければ「予約確定」を押します。</p>
+</div>
+</div>
+<div id="pendingReservations"></div>
+</div>
+<div class="grid sidebar">
+<div class="card">
+<div class="card-head">
+<div>
+<h2>本日の確定予約</h2>
+<p class="lead" id="todayLabel">今日来店する確定済み予約だけを表示します。</p>
+</div>
+<button class="btn secondary small" disabled="" type="button">更新</button>
+</div>
+<div id="todayReservations"></div>
+</div>
+<div class="card">
+<div class="card-head">
+<div>
+<h2>本日やるLINE案内</h2>
+<p class="lead">次回予約・お礼・休眠対策の文面をコピーできます。</p>
+</div>
+</div>
+<div id="pendingFollowups"></div>
+</div>
+</div>
+<div class="card">
+<div class="card-head">
+<div>
+<h2>次営業日の予約</h2>
+<p class="lead" id="nextDayLabel">次営業日の予約を表示します。</p>
+</div>
+</div>
+<div id="nextReservations"></div>
+</div>
+</section>
+<section class="section" id="tab-manual">
+<div class="grid sidebar">
+<div class="card">
+<div class="card-head">
+<div>
+<h2>電話受付・店頭予約登録</h2>
+<p class="lead">電話・店頭で受けた予約を、LINE予約と同じ一覧に登録します。</p>
+</div>
+</div>
+<div class="row two">
+<div>
+<label>受付区分</label>
+<select disabled="" id="manualReceptionType">
+<option value="phone">電話受付</option>
+<option value="store">店頭受付</option>
+</select>
+</div>
+<div>
+<label>電話番号<span style="color:#b94444"> 必須</span></label>
+<div style="display:flex;gap:8px">
+<input disabled="" id="manualPhone" inputmode="tel">
+<button class="btn secondary small" disabled="" id="manualSearchBtn" type="button">検索</button>
+</input></div>
+</div>
+</div>
+<div id="manualSearchResult"></div>
+<div class="row two">
+<div>
+<label>飼い主名<span style="color:#b94444"> 必須</span></label>
+<input disabled="" id="manualOwnerName"/>
+</div>
+<div>
+<label>ふりがな</label>
+<input disabled="" id="manualOwnerKana"/>
+</div>
+</div>
+<div class="row two">
+<div>
+<label>ペット名<span style="color:#b94444"> 必須</span></label>
+<input disabled="" id="manualPetName"/>
+<input disabled="" id="manualPetId" type="hidden"/>
+<div class="notice" id="manualPetDuplicateHint" style="display:none;margin-top:8px"></div>
+</div>
+<div>
+<label>犬種</label>
+<input disabled="" id="manualBreed"/>
+</div>
+</div>
+<div class="row three">
+<div>
+<label>年齢</label>
+<input disabled="" id="manualAgeLabel"/>
+</div>
+<div>
+<label>体重 kg</label>
+<input disabled="" id="manualWeight" inputmode="decimal"/>
+</div>
+<div>
+<label>性別</label>
+<select disabled="" id="manualSex">
+<option value="unknown">未選択</option>
+<option value="male">男の子</option>
+<option value="female">女の子</option>
+</select>
+</div>
+</div>
+<div class="row three">
+<div>
+<label>予約日<span style="color:#b94444"> 必須</span></label>
+<input disabled="" id="manualDate" type="date"/>
+</div>
+<div>
+<label>予約時間<span style="color:#b94444"> 必須</span></label>
+<select disabled="" id="manualTime"></select>
+</div>
+<div>
+<label>メニュー<span style="color:#b94444"> 必須</span></label>
+<select disabled="" id="manualService"></select>
+</div>
+</div>
+<label>予約メモ</label>
+<textarea disabled="" id="manualRequestNote" placeholder="例：電話で受付。前回と同じ丸め。足先は苦手。"></textarea>
+<div class="notice" style="margin-top:12px">
+              電話受付・店頭受付は、その場で確認済みとして登録します。予約日は空き時間だけ選べるようにしています。1日の予約上限・同じ時間の満枠チェックも反映されます。
+            </div>
+<div class="btns" style="margin-top:14px">
+<button class="btn" disabled="" id="manualCreateBtn" type="button">電話・店頭予約を登録</button>
+<button class="btn secondary" disabled="" id="manualClearBtn" type="button">入力をクリア</button>
+</div>
+</div>
+<div class="card">
+<div class="card-head">
+<div>
+<h2>登録前確認</h2>
+<p class="lead">電話口で読み上げ確認しやすい内容です。</p>
+</div>
+</div>
+<div class="summary" id="manualSummary"></div>
+</div>
+</div>
+</section>
+<section class="section" id="tab-customerSearch">
+<div class="card">
+<div class="card-head">
+<div>
+<h2>顧客検索・ペット検索</h2>
+<p class="lead">電話番号・飼い主名・LINE名・ペット名・犬種で探せます。検索結果からサロン電話予約・ホテル電話受付へ進めます。</p>
+</div>
+</div>
+<div class="row two">
+<div>
+<label>検索キーワード</label>
+<input disabled="" id="customerSearchQuery"/>
+</div>
+<div style="align-self:end">
+<button class="btn" disabled="" id="customerSearchBtn" type="button">検索する</button>
+<button class="btn secondary" disabled="" id="recentCustomersBtn" type="button">最近のお客様</button>
+</div>
+</div>
+<div class="notice" style="margin-top:12px">
+            電話番号は、ハイフンあり・なし・スペース入り・全角数字・+81形式でも同じお客様を探せるようにしています。検索結果から「サロン電話予約」または「ホテル電話受付」へ進めます。LINE名・飼い主名・電話番号もコピーできます。
+          </div>
+<div id="customerSearchResults" style="margin-top:14px"></div>
+</div>
+</section>
+<section class="section" id="tab-day">
+<div class="card">
+<div class="card-head">
+<div>
+<h2>日別予約確認</h2>
+<p class="lead">日付を選んで予約状況を確認できます。</p>
+</div>
+</div>
+<div class="row two">
+<div>
+<label>表示日</label>
+<input disabled="" id="dayDate" type="date"/>
+</div>
+<div style="align-self:end">
+<button class="btn" disabled="" id="loadDayBtn" type="button">この日の予約を見る</button>
+</div>
+</div>
+<div id="dayReservations" style="margin-top:12px"></div>
+</div>
+</section>
+<section class="section" id="tab-hotel">
+<div class="card">
+<div class="card-head">
+<div>
+<h2>ペットホテル申込</h2>
+<p class="lead">未完了・本日対応・退店済み履歴を分けて表示します。ホテル定員と確認チェックもここで見ます。</p>
+</div>
+</div>
+<div class="row two">
+<div>
+<label>開始日</label>
+<input disabled="" id="hotelFrom" type="date"/>
+</div>
+<div>
+<label>終了日</label>
+<input disabled="" id="hotelTo" type="date"/>
+</div>
+</div>
+<div class="btns" style="margin-top:14px">
+<button class="btn" disabled="" id="loadHotelBtn" type="button">ホテル申込を更新</button>
+<button class="btn secondary" disabled="" type="button">ホテル申込画面を開く</button>
+</div>
+<div class="action-feedback" id="hotelActionFeedback" style="display:none;margin-top:14px"></div>
+<details class="history-wrap" open="" style="margin-top:14px">
+<summary>
+<span>ホテル電話・店頭受付</span>
+<span class="history-count">19I</span>
+</summary>
+<div style="padding:0 12px 12px">
+<div class="notice" style="margin-bottom:12px">
+                基本はお客様にLINEから申し込んでもらいます。電話で受けた場合だけ、ここからホテル申込を代理登録します。
+              </div>
+<div class="row two">
+<div>
+<label>電話番号で顧客検索</label>
+<div style="display:flex;gap:8px">
+<input disabled="" id="hotelManualPhone" inputmode="tel"/>
+<button class="btn secondary small" disabled="" id="hotelManualSearchBtn" type="button">検索</button>
+</div>
+</div>
+<div>
+<label>登録ステータス</label>
+<select disabled="" id="hotelManualStatus">
+<option value="confirmed">その場で確定済み</option>
+<option value="requested">確認待ちで登録</option>
+</select>
+</div>
+</div>
+<div id="hotelManualSearchResult"></div>
+<div class="row two">
+<div><label>飼い主名</label><input disabled="" id="hotelManualOwnerName"/></div>
+<div><label>LINE名</label><input disabled="" id="hotelManualLineName"/></div>
+</div>
+<div class="row two">
+<div><label>ペット名</label><input disabled="" id="hotelManualPetName"/><input disabled="" id="hotelManualPetId" type="hidden"/><div class="notice" id="hotelManualPetDuplicateHint" style="display:none;margin-top:8px"></div></div>
+<div><label>犬種</label><input disabled="" id="hotelManualBreed"/></div>
+</div>
+<div class="row two">
+<div><label>チェックイン日</label><input disabled="" id="hotelManualCheckinDate" type="date"/></div>
+<div><label>チェックイン時間</label><input disabled="" id="hotelManualCheckinTime" type="time"/></div>
+</div>
+<div class="row two">
+<div><label>チェックアウト日</label><input disabled="" id="hotelManualCheckoutDate" type="date"/></div>
+<div><label>チェックアウト時間</label><input disabled="" id="hotelManualCheckoutTime" type="time"/></div>
+</div>
+<div class="row two">
+<div><label>緊急連絡先</label><input disabled="" id="hotelManualEmergencyPhone" inputmode="tel"/></div>
+<div><label>ごはん量</label><input disabled="" id="hotelManualMeal"/></div>
+</div>
+<div class="row two">
+<div><label>お薬</label><input disabled="" id="hotelManualMedicine"/></div>
+<div><label>アレルギー</label><input disabled="" id="hotelManualAllergy"/></div>
+</div>
+<div class="row two">
+<div>
+<label>健康状態</label>
+<textarea disabled="" id="hotelManualHealth" placeholder="例：食欲あり。現在は良好。"></textarea>
+</div>
+<div>
+<label>性格・過ごし方</label>
+<textarea disabled="" id="hotelManualPersonality" placeholder="例：寂しがり。夜は人の気配があると安心。"></textarea>
+</div>
+</div>
+<label>その他希望・注意事項</label>
+<textarea disabled="" id="hotelManualRequest" placeholder="例：できれば静かな場所でお願いします。"></textarea>
+<div class="notice" style="margin-top:10px">
+<b>ホテル受付チェック</b><br/>
+                電話・店頭受付では、確認できた項目にチェックを入れてから登録します。
+              </div>
+<div class="checks" id="hotelManualChecks" style="margin-top:10px">
+<label class="check"><input checked="" disabled="" id="hotelManualVaccine" type="checkbox"/>混合ワクチン確認</label>
+<label class="check"><input checked="" disabled="" id="hotelManualRabies" type="checkbox"/>狂犬病確認</label>
+<label class="check"><input disabled="" id="hotelManualFoodCheck" type="checkbox"/>ごはん持参確認</label>
+<label class="check"><input disabled="" id="hotelManualMedicineCheck" type="checkbox"/>薬・投薬確認</label>
+<label class="check"><input checked="" disabled="" id="hotelManualEmergencyCheck" type="checkbox"/>緊急連絡先確認</label>
+</div>
+<div class="btns" style="margin-top:12px">
+<button class="btn ok" disabled="" id="hotelManualCreateBtn" type="button">ホテル電話受付を登録</button>
+<button class="btn secondary" disabled="" id="hotelManualClearBtn" type="button">入力をクリア</button>
+</div>
+<div class="summary" id="hotelManualSummary" style="margin-top:12px"></div>
+</div>
+</details>
+<div id="hotelTodayBoard"></div>
+<div id="hotelCapacityBoard"></div>
+<div class="hotel-section-title">
+<h3>未完了のホテル申込</h3>
+<span class="history-count" id="hotelActiveCount">0</span>
+</div>
+<div id="hotelActiveApplications"></div>
+<details class="history-wrap" id="hotelHistoryWrap">
+<summary>
+<span>退店済み・キャンセル履歴を見る</span>
+<span class="history-count" id="hotelHistoryCount">0</span>
+</summary>
+<div style="padding:0 12px 12px">
+<div id="hotelHistoryApplications"></div>
+</div>
+</details>
+</div>
+</section>
+<section class="section" id="tab-followups">
+<div class="card">
+<div class="card-head">
+<div>
+<h2>LINE案内一覧</h2>
+<p class="lead">コピー済み・送信済み管理ができます。</p>
+</div>
+</div>
+<div class="row three">
+<div>
+<label>状態</label>
+<select disabled="" id="followStatus">
+<option value="pending">未対応</option>
+<option value="copied">コピー済み</option>
+<option value="sent">送信済み</option>
+<option value="completed">完了</option>
+<option value="skipped">スキップ</option>
+</select>
+</div>
+<div>
+<label>開始日</label>
+<input disabled="" id="followFrom" type="date">
+</input></div>
+<div>
+<label>終了日</label>
+<input disabled="" id="followTo" type="date">
+</input></div>
+</div>
+<div class="btns" style="margin-top:12px">
+<button class="btn" disabled="" id="loadFollowupsBtn" type="button">LINE案内を表示</button>
+</div>
+<div id="followupsList" style="margin-top:12px"></div>
+</div>
+</section>
+<section class="section" id="tab-templates">
+<div class="card">
+<div class="card-head">
+<div>
+<h2>LINE文面テンプレート</h2>
+<p class="lead">電話対応・予約確定・ホテル連絡など、よく使う文面をここからコピーできます。</p>
+</div>
+</div>
+<div class="notice">
+            本番では自動送信にしすぎず、まずは「コピーしてLINE公式チャットに貼る」運用が安全です。
+            お客様名・ペット名・日時だけ直して使える文面にしています。
+          </div>
+<div class="template-help">
+<div><b>基本の使い方</b><br/>文面を確認 → 必要箇所を少し直す → コピー → LINE公式チャットへ貼り付け。</div>
+<div><b>注意</b><br/>予約確定・ホテル確定は、必ず日時や内容を確認してから送ってください。</div>
+</div>
+<div class="template-grid" id="templateList"></div>
+</div>
+</section>
+<section class="section" id="tab-settings">
+<div class="settings-shell">
+<aside aria-label="店舗設定メニュー" class="settings-index">
+<p class="settings-index-title">店舗設定メニュー</p>
+<div class="settings-index-list">
+<button class="settings-index-btn active" data-settings-panel="basic" disabled="" type="button"><span>基本設定<small>店舗名・営業時間・定休日</small></span><span>›</span></button>
+<button class="settings-index-btn" data-settings-panel="rules" disabled="" type="button"><span>予約ルール<small>予約上限・予約枠・多頭予約</small></span><span>›</span></button>
+<button class="settings-index-btn" data-settings-panel="hotel" disabled="" type="button"><span>ホテル設定<small>定員・受付チェック</small></span><span>›</span></button>
+<button class="settings-index-btn" data-settings-panel="menus" disabled="" type="button"><span>メニュー・料金<small>一覧から必要な行だけ編集</small></span><span>›</span></button>
+<button class="settings-index-btn" data-settings-panel="closed" disabled="" type="button"><span>臨時休業日<small>休業日・営業日戻し</small></span><span>›</span></button>
+
+</div>
+</aside>
+<div class="settings-panel-stack">
+<div aria-live="polite" class="settings-save-feedback" id="settingsSaveFeedback"></div>
+<div class="settings-panel active" id="settings-panel-basic">
+<div class="card">
+<div class="card-head">
+<div>
+<h2>基本設定</h2>
+<p class="lead">店舗名・営業時間・定休日を変更します。</p>
+</div>
+</div>
+<label>店舗名</label>
+<input disabled="" id="setShopName">
+<div class="row two">
+<div>
+<label>開店時間</label>
+<input disabled="" id="setOpenTime" type="time">
+</input></div>
+<div>
+<label>閉店時間</label>
+<input disabled="" id="setCloseTime" type="time">
+</input></div>
+</div>
+<label>定休日</label>
+<div class="checks" id="holidayChecks">
+<label class="check"><input disabled="" type="checkbox"/>日</label>
+<label class="check"><input disabled="" type="checkbox"/>月</label>
+<label class="check"><input disabled="" type="checkbox"/>火</label>
+<label class="check"><input disabled="" type="checkbox"/>水</label>
+<label class="check"><input disabled="" type="checkbox"/>木</label>
+<label class="check"><input disabled="" type="checkbox"/>金</label>
+<label class="check"><input disabled="" type="checkbox"/>土</label>
+</div>
+<div class="settings-panel-actions">
+<div class="btns">
+<button class="btn" disabled="" id="saveSettingsBtn" type="button">店舗設定を保存</button>
+<button class="btn secondary" disabled="" id="loadSettingsBtn" type="button">設定を再取得</button>
+</div>
+</div>
+</input></div>
+</div>
+<div class="settings-panel" id="settings-panel-rules">
+<div class="card">
+<div class="card-head">
+<div>
+<h2>予約ルール</h2>
+<p class="lead">1日の予約上限・同時受付数・予約枠を調整します。</p>
+</div>
+</div>
+<label>予約受付ルール</label>
+<select disabled="" id="setRulePreset">
+<option value="solo">1人サロン向け</option>
+<option value="two_staff">2人サロン向け</option>
+<option value="relaxed">ゆったり営業向け</option>
+<option value="multi_pet">多頭予約多め向け</option>
+<option value="custom">自由設定</option>
+</select>
+<div class="notice" id="rulePresetNote" style="margin-top:10px">
+                  プリセットを選んだ後でも、下の数字を少しだけ変更できます。
+                </div>
+<div class="row three">
+<div>
+<label>1日の予約上限</label>
+<input disabled="" id="setMaxReservations" max="100" min="1" type="number">
+</input></div>
+<div>
+<label>同じ時間に受けられる予約数</label>
+<input disabled="" id="setMaxReservationsPerSlot" max="20" min="1" type="number">
+</input></div>
+<div>
+<label>多頭予約の同時受付</label>
+<input disabled="" id="setMaxPetsPerGroup" max="10" min="1" type="number">
+</input></div>
+</div>
+<div class="row two">
+<div>
+<label>予約枠の分数</label>
+<select disabled="" id="setSlotMinutes">
+<option value="30">30分</option>
+<option value="60">60分</option>
+<option value="90">90分</option>
+<option value="120">120分</option>
+</select>
+</div>
+<div>
+<label>多頭予約の同時間受付</label>
+<select disabled="" id="setAllowMultiPetSameTime">
+<option value="true">同じ飼い主さまならOK</option>
+<option value="false">通常予約と同じ制限にする</option>
+</select>
+</div>
+</div>
+<div class="notice" style="margin-top:10px">
+                  例：1人サロン向けを選んだ後に、1日の予約上限だけ 4 → 5 に変えることもできます。
+                </div>
+<div class="settings-panel-actions">
+<div class="btns">
+<button class="btn" disabled="" type="button">予約ルールを保存</button>
+<button class="btn secondary" disabled="" type="button">設定を再取得</button>
+</div>
+</div>
+</div>
+</div>
+<div class="settings-panel" id="settings-panel-hotel">
+<div class="card">
+<div class="card-head">
+<div>
+<h2>ホテル設定</h2>
+<p class="lead">ホテル定員と受付時の確認事項を管理します。</p>
+</div>
+</div>
+<div class="row two">
+<div>
+<label>ペットホテル定員</label>
+<input disabled="" id="setHotelMaxPetsPerDay" max="50" min="1" type="number">
+</input></div>
+<div class="notice" style="margin-top:0">
+<b>1日に受け入れ可能な頭数</b><br/>
+                    店舗の部屋数・スタッフ数に合わせて変更できます。例：小規模店は2頭、余裕がある店舗は4〜5頭。
+                  </div>
+</div>
+<div class="notice" style="margin-top:10px">
+<b>ホテル定員の判定</b><br/>
+                  保存した店舗設定をWorkerが優先して確認します。未設定の場合だけ、Cloudflare Workerの環境変数 <b>HOTEL_MAX_PETS_PER_DAY</b>、それも無ければ3頭を使います。
+                </div>
+<div class="notice" style="margin-top:10px">
+<b>ホテル受付チェック</b><br/>
+                  混合ワクチン・狂犬病・ごはん・お薬・緊急連絡先などは、ホテル電話受付カードで確認できます。
+                </div>
+<div class="settings-panel-actions">
+<div class="btns">
+<button class="btn" disabled="" type="button">ホテル設定を保存</button>
+<button class="btn secondary" disabled="" type="button">設定を再取得</button>
+</div>
+</div>
+</div>
+</div>
+<div class="settings-panel" id="settings-panel-menus">
+<div class="card menu-settings-card">
+<div class="card-head">
+<div>
+<h2>メニュー・料金設定</h2>
+<p class="lead">普段は一覧だけ表示し、編集したいメニューだけ開きます。</p>
+</div>
+</div>
+<div class="notice">
+<b>本番導入時の考え方</b><br/>
+                  初期構築時はDPRO側でメニュー・料金を入れておき、導入後はオーナーが必要な時だけ変更できます。表示ON/OFFを切れば、お客様予約画面には出ません。
+                </div>
+<div class="menu-list-tools">
+<button class="btn secondary small" data-menu-filter="all" disabled="" type="button">すべて</button>
+<button class="btn secondary small" data-menu-filter="salon" disabled="" type="button">サロン</button>
+<button class="btn secondary small" data-menu-filter="hotel" disabled="" type="button">ホテル</button>
+<button class="btn secondary small" data-menu-filter="option" disabled="" type="button">オプション</button>
+</div>
+<div id="menuSettingsList"></div>
+<div class="settings-panel-actions">
+<div class="btns">
+<button class="btn secondary" disabled="" id="addMenuRowBtn" type="button">＋メニュー追加</button>
+<button class="btn" disabled="" id="saveMenuSettingsBtn" type="button">メニュー・料金を保存</button>
+<button class="btn secondary" disabled="" id="loadMenuSettingsBtn" type="button">メニュー再取得</button>
+</div>
+</div>
+<div aria-live="polite" class="settings-save-feedback" id="menuSettingsFeedback"></div>
+</div>
+</div>
+<div class="settings-panel" id="settings-panel-closed">
+<div class="card">
+<div class="card-head">
+<div>
+<h2>臨時休業日</h2>
+<p class="lead">年末年始・急な休みなどを予約フォームへ反映します。</p>
+</div>
+</div>
+<label>臨時休業日</label>
+<input disabled="" id="closedDate" type="date">
+<label>理由</label>
+<input disabled="" id="closedReason">
+<div class="btns" style="margin-top:14px">
+<button class="btn danger" disabled="" id="saveClosedBtn" type="button">休業日にする</button>
+<button class="btn secondary" disabled="" id="openClosedBtn" type="button">営業日に戻す</button>
+</div>
+<div class="notice" style="margin-top:12px">
+                  臨時休業日はお客様予約フォームの希望日選択に反映されます。
+                </div>
+</input></input></div>
+</div>
+
+</div>
+</div>
+</section>
+</main></div><script src="petsalon-support-tutorial-r11.js"></script></body></html>
