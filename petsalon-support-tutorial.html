@@ -1112,7 +1112,7 @@
     @media(max-width:760px){.step7-entry-grid{grid-template-columns:1fr}.step7-entry-actions{justify-content:flex-start}.step7-entry-actions a{flex:1;text-align:center}}
 
 
-#pet-tutorial-banner{padding:14px;background:#fff4d9;color:#3e3023;border:1px solid #b79150;border-radius:12px;margin-bottom:12px}#pet-tutorial-banner button{margin:8px 6px 0 0}#pet-tour-card{position:fixed;z-index:2147480000;width:min(340px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;padding:14px;border:2px solid #315f8f;border-radius:12px;background:white;color:#292421;box-shadow:0 10px 28px #0003}#pet-tour-card h2{margin:8px 0;font-size:18px}#pet-tour-card p{margin:7px 0;font-size:14px;line-height:1.45}#pet-tour-card button{padding:8px 12px;margin:4px;border:1px solid #a68a73;border-radius:8px;background:#fff;color:#302922;font-weight:700}#pet-tour-card button:disabled{opacity:.4}.pet-tour-handle{cursor:grab;touch-action:none;padding:8px;background:#eaf0f7;color:#24486f;border-radius:6px;font-weight:800;font-size:13px;user-select:none}[data-pet-highlight]{outline:3px solid #315f8f!important;outline-offset:3px!important;scroll-margin:12px}button:disabled,input:disabled,select:disabled,textarea:disabled{cursor:not-allowed} @media(max-width:480px){#pet-tour-card{padding:9px}#pet-tour-card p{font-size:13px}} </style></head><body><div class="wrap"><section id="pet-tutorial-banner"><strong>閲覧専用・架空データ｜現行管理画面のHTMLを利用した隔離体験</strong><p>実API・認証・保存・通知・LINEには接続しません。入力や登録ボタンは無効です。業務の場所と流れを覚えるための画面です。通常の管理画面とは別です。</p><button class="btn" id="pet-tour-start" type="button">最初から体験</button><button class="btn secondary" id="pet-tour-close" type="button">終了</button></section><section class="hero">
+#pet-tutorial-banner{padding:14px;background:#fff4d9;color:#3e3023;border:1px solid #b79150;border-radius:12px;margin-bottom:12px}#pet-tutorial-banner button{margin:8px 6px 0 0}#pet-tour-card{position:fixed;z-index:2147480000;width:min(340px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;padding:14px;border:2px solid #315f8f;border-radius:12px;background:white;color:#292421;box-shadow:0 10px 28px #0003}#pet-tour-card h2{margin:8px 0;font-size:18px}#pet-tour-card p{margin:7px 0;font-size:14px;line-height:1.45}#pet-tour-card button{padding:8px 12px;margin:4px;border:1px solid #a68a73;border-radius:8px;background:#fff;color:#302922;font-weight:700}#pet-tour-card button:disabled{opacity:.4}.pet-tour-handle{cursor:grab;touch-action:none;padding:8px;background:#eaf0f7;color:#24486f;border-radius:6px;font-weight:800;font-size:13px;user-select:none}[data-pet-highlight]{outline:3px solid #315f8f!important;outline-offset:3px!important;scroll-margin:12px}button:disabled,input:disabled,select:disabled,textarea:disabled{cursor:not-allowed} @media(max-width:480px){#pet-tour-card{padding:9px}#pet-tour-card p{font-size:13px}} </style><link rel="stylesheet" href="petsalon-support-entry-r11.css?v=R13C-20261210"></head><body><div class="wrap"><section id="pet-tutorial-banner"><strong>閲覧専用・架空データ｜現行管理画面のHTMLを利用した隔離体験</strong><p>実API・認証・保存・通知・LINEには接続しません。入力や登録ボタンは無効です。業務の場所と流れを覚えるための画面です。通常の管理画面とは別です。</p></section><section class="hero">
 <div class="hero-top">
 <div>
 <span class="badge">🐾 DPRO PET SALON / OWNER</span> <span class="badge" id="modeBadge">隔離閲覧版</span>
@@ -1139,9 +1139,9 @@
 <button class="tab" data-tab="followups">LINE案内</button>
 <button class="tab" data-tab="templates">文面テンプレ</button>
 <button class="tab" data-tab="settings">店舗設定</button>
-</div>
+<button type="button" class="pet-support-nav" data-pet-support-open>操作サポート</button></div>
 </section><main>
-<section class="section active" id="tab-dashboard">
+<section class="section active" id="tab-dashboard"><section id="pet-operation-support" class="pet-support-box" aria-label="操作サポート"></section>
 <div class="card next-board-card" id="nextWorkflowCard">
 <div class="next-board-head">
 <div>
@@ -1764,4 +1764,4 @@
 </div>
 </div>
 </section>
-</main></div><script src="petsalon-support-tutorial-r11.js"></script></body></html>
+</main></div><script src="petsalon-support-tutorial-r11.js?v=R13C-20261210"></script><script src="petsalon-support-entry-r11.js?v=R13C-20261210" defer></script></body></html>

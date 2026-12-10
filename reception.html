@@ -22,7 +22,7 @@
     @media(max-width:560px){.wrap{padding:0 10px 38px}.hero{border-radius:0;margin:0 -10px}.hero-top{flex-direction:column}.connection,.summary,.qr-grid{grid-template-columns:1fr}.qr-box{max-width:230px;margin:auto}.search{grid-template-columns:1fr}.item-top{grid-template-columns:1fr}.actions .btn{width:100%}.hero-actions{width:100%}.hero-actions a,.hero-actions button{flex:1;text-align:center}}
     @media print{body{background:#fff}.hero,.connection,.panel:not(#qrPanel){display:none!important}#qrPanel{border:0;box-shadow:none;margin:0}.qr-grid{grid-template-columns:360px 1fr}.qr-box{border:0}.wrap{max-width:900px}}
   </style>
-<link rel="stylesheet" href="petsalon-support-entry-r11.css?v=20261210">
+<link rel="stylesheet" href="petsalon-support-entry-r11.css?v=R13C-20261210">
 </head>
 <body>
 <main class="wrap">
@@ -38,7 +38,7 @@
       <button type="button" id="saveBtn">接続保存</button>
     </div>
   </section>
-<nav class="pet-support-entry" aria-label="操作サポート"><a href="guide-center.html?role=reception" target="_blank" rel="noopener noreferrer">役割別操作ガイド</a><a href="petsalon-support-print.html" target="_blank" rel="noopener noreferrer">印刷用操作マニュアル</a></nav>
+<nav class="pet-support-entry" aria-label="操作サポート"><button type="button" class="pet-support-nav" data-pet-support-open>操作サポート</button></nav>
 
   <div class="message" id="message"></div>
 
@@ -131,5 +131,7 @@
   restore();renderQr();renderQrDemo();$('saveBtn').onclick=save;$('refreshBtn').onclick=refreshCurrent;$('todayRefreshBtn').onclick=loadBoard;$('historyDate').onchange=loadHistory;$('historyTodayBtn').onclick=()=>{$('historyDate').value=today();updateHistoryDateLabel();loadHistory();};$('search').oninput=renderBoard;$('clearSearchBtn').onclick=()=>{$('search').value='';renderBoard();};$('toggleQrBtn').onclick=toggleQr;$('copyUrlBtn').onclick=copyUrl;$('printQrBtn').onclick=()=>window.print();$('qrDemoPrepareBtn').onclick=prepareQrDemo;$('qrDemoCopyPhoneBtn').onclick=copyQrDemoPhone;$('qrDemoRefreshBtn').onclick=refreshQrDemo;$('qrDemoCleanupBtn').onclick=cleanupQrDemo;document.querySelectorAll('.tab').forEach(x=>x.onclick=()=>setTab(x.dataset.tab));Promise.all([loadBoard(),loadQrDemoStatus()]);
 })();
 </script>
+
+<script src="petsalon-support-entry-r11.js?v=R13C-20261210" defer></script>
 </body>
 </html>
